@@ -1,0 +1,24 @@
+name = "maxrank444"
+version = "0.1.0"
+defaultTargets = ["Maxrank444", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "TensorRankCore"
+git = "https://github.com/kejace/tensor-rank-core"
+rev = "15f04a48e9641ff3be3d3258fc39fd1ca8a3a4d0"
+
+[[lean_lib]]
+name = "Maxrank444"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
