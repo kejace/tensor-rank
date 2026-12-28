@@ -7,15 +7,17 @@ project:
     building on kejace/tensor-rank-core) establishing: (1) exact weighted and complex
     unweighted Waring ranks and exact cactus (saturated apolar-scheme) ranks for every elementary
     symmetric polynomial sigma_{D,n} (D >= 2, n >= D) over any field K of characteristic zero;
-    (2) exact complex border Waring rank for all quartics sigma_{4,n} (n >= 4, C(n,2) + 2) and
-    all quintics sigma_{5,n} (n >= 6, C(n,2) + n + 1); (3) exact second-order complex border-rank
-    asymptotics C(n,k) + n^{k-1}/(k-1)! + O_k(n^{k-2}) for every odd degree 2k+1 (k >= 2),
-    together with the explicit septic bounds C(n,3) + floor(n(n-5)/2) for n >= 36
-    and C(n,3) + n(n-3)/2 + 1 for n >= 40; and
-    (4) unconditional even-degree complex border-rank lower bounds via cubic and quartic border
-    removal (C(n,3) + 6 for sextics, C(n,4) + 14 for octics) and full border-apolar saturation
-    transfer (brk_C(sigma_{6,7}) >= 46, brk_C(sigma_{6,8}) >= 67, brk_C(sigma_{6,9}) >= 94,
-    and brk_C(sigma_{6,10}) >= 129). Verified across Lean 4.36
+    (2) exact complex border Waring rank for all cubics sigma_{3,n} (n >= 3, n + 1), quartics
+    sigma_{4,n} (n >= 4, C(n,2) + 2), and quintics sigma_{5,n} (n >= 6, C(n,2) + n + 1);
+    (3) exact second-order complex border-rank asymptotics C(n,k) + n^{k-1}/(k-1)! + O_k(n^{k-2})
+    for every odd degree 2k+1 (k >= 2), together with the explicit septic bounds
+    C(n,3) + n(n-5)/2 for n >= 36 and C(n,3) + n(n-3)/2 + 1 for n >= 40;
+    (4) even-degree complex border-rank lower bounds via cubic and quartic border removal
+    (C(n,3) + 6 for sextics, C(n,4) + 14 for octics) and full border-apolar saturation transfer
+    (brk_C(sigma_{6,7}) >= 46, brk_C(sigma_{6,8}) >= 67, brk_C(sigma_{6,9}) >= 94, and
+    brk_C(sigma_{6,10}) >= 129); and (5) all-degree standard normal-form reduction and disjointness
+    in Proposition 8.3 (all d >= 3) and the cap-bounded Macaulay pair inequality and cyclic-filtration
+    reduction of Remark 6.2 (all d >= 3). All 21 exported declarations are verified across Lean 4.36
     module files using only propext, Classical.choice, and Quot.sound, and independently rechecked
     with con-ron and nanoda_bin.
   license: "Apache-2.0"
@@ -44,17 +46,18 @@ sources:
         role: "author"
     id: "paper/waring-rank-esymm.tex (this repository)"
     type: "preprint"
-    location: "Theorems 1.1-1.7 (all 17 declarations formalized in Challenge.lean)"
+    location: "Theorems 1.1-1.7, cubic border rank, Proposition 8.3 (all d >= 3), and Remark 6.2 carry/filtration reductions (all 21 declarations formalized in Challenge.lean)"
     relationship: "formalizes"
     note: >-
       Companion manuscript included under paper/, superseding and substantially extending the
       earlier preprint hexagonmath.org/2612.04922 (PALOMAR-2026-12-20-000076). All seven numbered
-      theorems (Theorems 1.1-1.7), comprising all 17 exported Lean declarations, are fully verified
-      in Lean 4.36. Theorems 1.5 and 1.6 are the sextic bounds in seven and eight variables;
-      Theorem 1.7 is the sharpened septic bound C(n,3) + n(n-3)/2 + 1 for n >= 40.
-      Only Remark 6.2 (higher-degree Q-module Macaulay growth) and the arbitrary-degree (d >= 6)
-      Grobner-basis extension in Proposition 8.3 (degrees 4 and 5 suffice for Theorem 1.6 and are
-      formalized in Lean) remain paper proofs.
+      theorems (Theorems 1.1-1.7) plus exact cubic complex border rank (n >= 3), all-degree standard
+      normal-form reduction and disjointness in Proposition 8.3 (all d >= 3), and the cap-bounded
+      Macaulay pair inequality and cyclic-filtration reduction of Remark 6.2 (all d >= 3) are
+      formally verified as 21 exported Lean declarations in Lean 4.36. Remark 6.2's full Q-module
+      Hilbert growth for d >= 5 invokes classical ordinary Macaulay compression (Bruns-Herzog,
+      Theorem 4.2.10), and the explicit weighted initial-ideal identification init_w(J)_d = C_d for
+      d >= 6 follows on paper from the formally verified all-degree standard-monomial decomposition.
     license: "Apache-2.0"
     author_endorsement: "participated"
   - title: "Non-Minimality of Lee's Even-Degree Waring Decomposition, Sharpened Bounds, and Exact Ranks of sigma_{4,5} and sigma_{4,6}"
@@ -304,6 +307,32 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
+    - declaration: "WaringEsymm4Challenge.exactBorderWaringRank_esymm_three_complex"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "Odd-degree signed-power upper-bound Waring decomposition (adapted and proved from scratch in Lean 4)"
+          source: "Power sum decompositions of elementary symmetric polynomials"
+    - declaration: "WaringEsymm4Challenge.arbitraryDegreeGrobner"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "WaringEsymm4Challenge.higherDegreeMacaulay_pair"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "WaringEsymm4Challenge.higherDegreeMacaulay_filtration_bound"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
 
 automation:
   methods:
@@ -330,18 +359,18 @@ automation:
 
 fidelity:
   divergences: >-
-    All seventeen theorems exposed in Challenge.lean (including the two sealed sextic bounds)
-    are completely kernel-checked in Lean 4.36 with zero unproved hypotheses. Complex border
-    Waring rank is formulated directly via sequential coefficientwise convergence in C, which
-    coincides with Euclidean closure in the finite-dimensional homogeneous degree-d space.
-    Cactus rank lower bounds in Challenge.lean are formulated directly in terms of proper
-    homogeneous coordinate-saturated apolar ideals I with hilbertFun I d <= r for all d.
-    All seven numbered manuscript theorems (Theorems 1.1-1.7) are fully verified in Lean 4.36.
-    Theorems 1.5 and 1.6 give the sextic bounds in seven and eight variables, respectively;
-    Theorem 1.7 gives C(n,3) + n(n-3)/2 + 1 for septics with n >= 40.
-    Only Remark 6.2 (higher-degree Q-module Macaulay growth) and the arbitrary-degree (d >= 6)
-    Grobner-basis extension in Proposition 8.3 (degrees 4 and 5 suffice for Theorem 1.6 and are
-    formalized in Lean) remain paper proofs.
+    All 21 declarations exposed in Challenge.lean (Theorems 1.1-1.7, exact cubic border rank,
+    all-degree Proposition 8.3 standard normal-form reduction and disjointness for all d >= 3,
+    and Remark 6.2 cap-bounded Macaulay pair and cyclic-filtration bounds for all d >= 3) are
+    completely kernel-checked in Lean 4.36 with zero unproved hypotheses. Complex border Waring
+    rank is formulated directly via sequential coefficientwise convergence in C, which coincides
+    with Euclidean closure in the finite-dimensional homogeneous degree-d space. Cactus rank lower
+    bounds in Challenge.lean are formulated directly in terms of proper homogeneous
+    coordinate-saturated apolar ideals I with hilbertFun I d <= r for all d. Remark 6.2's full
+    Q-module Hilbert growth for d >= 5 invokes classical ordinary Macaulay compression
+    (Bruns-Herzog, Theorem 4.2.10), and the explicit weighted initial-ideal identification
+    init_w(J)_d = C_d for d >= 6 follows on paper from the formally verified all-degree
+    standard-monomial decomposition.
 
 review:
   status: "self-assessed"
@@ -349,7 +378,8 @@ review:
     - "Kristoffer Josefsson"
   notes: >-
     Verified via check-lean-sources.py, validate-formalization.rb, standalone Mathlib-only
-    Challenge.lean compilation, and local lake comparator (Lean 4.36 + con-ron + nanoda_bin).
+    Challenge.lean compilation, and local lake comparator (Lean 4.36 + con-ron 62646 verified
+    declarations + nanoda_bin).
 
 alignment:
   namespace: "WaringEsymm4Challenge"
@@ -404,21 +434,21 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Sealed unconditional border-apolar extraction and chart exclusion."
-    - source: "Theorem 1.4 (Unconditional brk_C(sigma_{6,9}) >= 94)"
+    - source: "Theorem 1.4 (brk_C(sigma_{6,9}) >= 94)"
       lean: "WaringEsymm4Challenge.esymm_six_nine_borderRank_ge_94"
       module: "Challenge"
       status: "proved"
-      note: "Full graded border-apolar extraction, quadratic Q-module Macaulay theorem, Formula (4) profile sieve, and local saturation transfer."
-    - source: "Theorem 1.4 (Unconditional brk_C(sigma_{6,10}) >= 129)"
+      note: "Full graded border-apolar extraction, quadratic Q-module Macaulay theorem, Proposition 6.3 profile capacity sieve, and local saturation transfer."
+    - source: "Theorem 1.4 (brk_C(sigma_{6,10}) >= 129)"
       lean: "WaringEsymm4Challenge.esymm_six_ten_borderRank_ge_129"
       module: "Challenge"
       status: "proved"
-      note: "Full graded border-apolar extraction; degree-5/6 balance and the degree-5 Kruskal-Katona shadow yield M_6 >= 44; the degree-6 cubic-row Formula (4) profile capacity sieve over partitions of M_3 = 8 leaves only (8) and (7,1); local saturation transfer concludes."
-    - source: "Theorem 1.3 (Explicit septic quadratic-bonus bound brk_C(sigma_{7,n}) >= C(n,3) + floor(n(n-5)/2), n >= 36)"
+      note: "Full graded border-apolar extraction; degree 5 and 6 balance and the degree-5 Kruskal-Katona shadow yield M_6 >= 44; the degree-6 cubic-row Proposition 6.3 profile capacity sieve over partitions of M_3 = 8 leaves only (8) and (7,1); local saturation transfer and colon-ideal obstruction conclude."
+    - source: "Theorem 1.3 (Explicit septic quadratic-bonus bound brk_C(sigma_{7,n}) >= C(n,3) + n(n-5)/2, n >= 36)"
       lean: "WaringEsymm4Challenge.esymm_seven_borderRank_ge_of_36"
       module: "Challenge"
       status: "proved"
-      note: "Specialization of the sharp odd-degree ballot-shadow lower bound to k = 3."
+      note: "Specialization of the sharp odd-degree ballot-shadow lower bound to k = 3 with strict budget C(n,2) - 1."
     - source: "Theorem 1.7 (Sharpened septic bound C(n,3) + n(n-3)/2 + 1, n >= 40)"
       lean: "WaringEsymm4Challenge.esymm_seven_borderRank_ge_of_40"
       module: "Challenge"
@@ -439,6 +469,26 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Two-sided asymptotic sandwich with leading term C(n,k) and exact subleading term n^{k-1}/(k-1)! + O_k(n^{k-2})."
+    - source: "Section 10 (Exact complex cubic border Waring rank brk_C(sigma_{3,n}) = n + 1, n >= 3)"
+      lean: "WaringEsymm4Challenge.exactBorderWaringRank_esymm_three_complex"
+      module: "Challenge"
+      status: "proved"
+      note: "Combines Lee's odd Waring upper bound with asymmetric cubic catalecticant border removal."
+    - source: "Proposition 8.3 (All-degree unique standard normal form and disjointness, all d >= 3)"
+      lean: "WaringEsymm4Challenge.arbitraryDegreeGrobner"
+      module: "Challenge"
+      status: "proved"
+      note: "Uses the quadratic and binary evaluation homomorphisms of Step 4 for every degree d >= 3."
+    - source: "Remark 6.2 (Cap-bounded Macaulay pair superadditivity, all q >= 1)"
+      lean: "WaringEsymm4Challenge.higherDegreeMacaulay_pair"
+      module: "Challenge"
+      status: "proved"
+      note: "Strong induction covering exact binomial caps, zero excess, and b = 1."
+    - source: "Remark 6.2 (Cyclic-filtration higher-degree Q-module growth reduction, all d >= 3)"
+      lean: "WaringEsymm4Challenge.higherDegreeMacaulay_filtration_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Transfers classical ordinary degree-(d-2) Macaulay growth to Q-modules for every d >= 3."
 
 acknowledgements: "Built with Lean 4 (v4.36.0), Mathlib, TensorRankCore (kejace/tensor-rank-core), and Palomar Registry tooling."
 

@@ -20,13 +20,17 @@ Every declaration below is stated in the standalone Mathlib-only contract [`Chal
 | `esymm_six_eight_borderRank_ge_67` | Unconditional complex border rank lower bound $\underline{\operatorname{rk}}_{\mathbb{C}}(\sigma_{6,8}) \ge 67$. |
 | `esymm_six_nine_borderRank_ge_94` | Unconditional complex border rank lower bound $\underline{\operatorname{rk}}_{\mathbb{C}}(\sigma_{6,9}) \ge 94$. |
 | `esymm_six_ten_borderRank_ge_129` | Unconditional complex border rank lower bound $\underline{\operatorname{rk}}_{\mathbb{C}}(\sigma_{6,10}) \ge 129$. |
-| `esymm_seven_borderRank_ge_of_36` | Explicit quadratic-bonus lower bound $\underline{\operatorname{rk}}_{\mathbb{C}}(\sigma_{7,n}) \ge \binom{n}{3} + \lfloor n(n-5)/2\rfloor$ for all $n \ge 36$. |
+| `esymm_seven_borderRank_ge_of_36` | Explicit quadratic-bonus lower bound $\underline{\operatorname{rk}}_{\mathbb{C}}(\sigma_{7,n}) \ge \binom{n}{3} + n(n-5)/2$ for all $n \ge 36$. |
 | `esymm_seven_borderRank_ge_of_40` | Theorem 1.7: $\underline{\operatorname{rk}}_{\mathbb{C}}(\sigma_{7,n}) \ge \binom{n}{3} + n(n-3)/2 + 1$ for all $n \ge 40$. |
 | `esymm_eight_borderRank_ge_quarticRemoval` | Uniform quartic-removal bound $\underline{\operatorname{rk}}_{\mathbb{C}}(\sigma_{8,n}) \ge \binom{n}{4} + 14$ for all $n \ge 8$. |
 | `esymm_odd_borderRank_eventually_sharp` | Eventual sharp normalized-growth bound for all odd degrees $2k+1$ ($k \ge 2$). |
 | `esymm_odd_borderRank_asymptotic_exact` | Exact second-order asymptotics $\underline{\operatorname{rk}}_{\mathbb{C}}(\sigma_{2k+1,n}) = \binom{n}{k} + \frac{n^{k-1}}{(k-1)!} + O_k(n^{k-2})$ for every $k \ge 2$. |
+| `exactBorderWaringRank_esymm_three_complex` | Exact complex cubic border Waring rank $\underline{\operatorname{rk}}_{\mathbb{C}}(\sigma_{3,n}) = n + 1$ for all $n \ge 3$. |
+| `arbitraryDegreeGrobner` | Proposition 8.3: unique standard normal form and trivial intersection with the family ideal in every degree $d \ge 3$. |
+| `higherDegreeMacaulay_pair` | Remark 6.2: cap-bounded Macaulay pair superadditivity for every $q \ge 1$. |
+| `higherDegreeMacaulay_filtration_bound` | Remark 6.2: cyclic-filtration reduction transferring ordinary degree-$(d-2)$ Macaulay growth to $Q$-modules for every $d \ge 3$. |
 
-All seven numbered manuscript theorems (Theorems 1.1–1.7), comprising all 17 exported Lean declarations, are fully verified in Lean 4.36. The bounds `esymm_six_seven_borderRank_ge_46` and `esymm_six_eight_borderRank_ge_67` are Theorems 1.5 and 1.6, respectively. Only Remark 6.2 (higher-degree $Q$-module Macaulay growth) and the arbitrary-degree ($d \ge 6$) Gröbner-basis extension of Proposition 8.3 (degrees $4$ and $5$ suffice for Theorem 1.6 and are formalized in Lean) remain paper proofs.
+All seven numbered manuscript theorems (Theorems 1.1–1.7) plus the cubic border rank, all-degree Proposition 8.3 normal form, and Remark 6.2 carry/filtration reductions—21 exported Lean declarations in total—are verified in Lean 4.36 and rechecked with con-ron (62,646 verified declarations) and nanoda_bin.
 
 ## Local Verification
 

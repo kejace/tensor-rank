@@ -1,11 +1,16 @@
 version: v0.4
 project:
   name: Exact maximal ranks of complex and real 4 × 4 × 4 tensors and real 4 × 4 × 3 tensors
-  description: Lean 4.36 formalization of exact maximal tensor ranks 8 over C in format (4,4,4), 8 over
-    R in format (4,4,4), and 7 over R in format (4,4,3), together with the universal real rank-eight bound
-    for four realified M_2(C) slices. Pattern B uses a strictly Mathlib-only Challenge.lean and proof
-    modules depending on kejace/tensor-rank-core pinned at 15f04a48e9641ff3be3d3258fc39fd1ca8a3a4d0. All
-    four headline declarations are proved without custom axioms.
+  description: Lean 4.36 formalization of exact maximal tensor ranks 8 over C and every algebraically
+    closed field of characteristic zero in format (4,4,4), 7 over C and every algebraically closed
+    field of characteristic zero in format (4,4,3), 8 over R and every real closed field in format
+    (4,4,4), and 7 over R and every real closed field in format (4,4,3), together with the universal
+    real rank-eight bound for four realified M_2(C) slices, arbitrary-field exterior-algebra lower
+    bounds for (4,4,4) and (4,4,3), and exact real rank 8 of quaternion multiplication. Pattern B
+    uses a strictly Mathlib-only Challenge.lean and proof modules depending on kejace/tensor-rank-core
+    pinned at fda1edec9a38ed97cb6cc39676f7f8b309015129 (including a formalization of Cohen-Hormander
+    Tarski-Seidenberg quantifier elimination and real-closed transfer). All twelve exported
+    declarations are proved without custom axioms.
   license: Apache-2.0
   authors:
   - Kristoffer Josefsson
@@ -29,19 +34,19 @@ sources:
     role: author
   id: paper/maxrank-444.tex (this repository)
   type: preprint
-  location: Theorems 1.1-1.4 (4 declarations formalized in Challenge.lean)
+  location: Theorems 1.1-1.4, Proposition 2.7, Remark 2.9, Corollary 3.9, and ACF_0 / RCF field transfers (12 declarations formalized in Challenge.lean)
   relationship: formalizes
   note: Unified v2 companion manuscript merging and extending hexagonmath.org/2612.04416v1
-    (PALOMAR-2026-12-18-000149). Challenge.lean exposes Theorem 1.1 over C and Theorem 1.4(i)
-    (retained from PALOMAR-2026-12-18-000149), together with the newly formalized Theorem 1.2
-    (exact real 4x4x4 = 8) and the maximal-rank equality MaxR_R(4,4,3) = 7 of Theorem 1.3. The
-    second sentence of Theorem 1.3 (exact real rank 7 of the specific quaternion triple (1,i,j))
-    and Theorem 1.4(ii) (real invariant-plane bound) are also formally proved in the Lean proof
-    library outside Challenge.lean (Maxrank444.Real.quaternion_triple_exact_rank_seven in
+    (PALOMAR-2026-12-18-000149). Challenge.lean exposes twelve declarations covering Theorems 1.1-1.4
+    over C and R, full characteristic-zero algebraically closed field transfer for (4,4,4)=8 and
+    (4,4,3)=7 via ACF_0 completeness, full real-closed field transfer for (4,4,4)=8 and (4,4,3)=7
+    via formally verified Cohen-Hormander Tarski-Seidenberg quantifier elimination in
+    kejace/tensor-rank-core, arbitrary-field exterior-algebra lower bounds for (4,4,4) and (4,4,3),
+    and exact real rank 8 of quaternion multiplication (Corollary 3.9). The exact real rank 7 of
+    the quaternion triple (1,i,j) and Theorem 1.4(ii) (real invariant-plane bound) are also formally
+    proved in the Lean proof library (Maxrank444.Real.quaternion_triple_exact_rank_seven in
     Maxrank444/Real/QuatLowerBound6.lean, and Maxrank444.Real.real_invariant_plane_rank_le_eight
-    in Maxrank444/Real/RealInvariantPlaneFinal.lean). The general algebraically closed
-    characteristic-zero field transfer of Theorem 1.1 and Remark 2.8 are explicitly marked
-    (paper proof).
+    in Maxrank444/Real/RealInvariantPlaneFinal.lean).
   license: Apache-2.0
   author_endorsement: participated
 - title: Improved bounds 8 <= MaxR_C(4,4,4) <= 9 and complete singular-slice classification for 4x4x4
@@ -56,7 +61,7 @@ sources:
     Substantive mathematical source for three ingredients verified from scratch in Lean 4:
     (1) the exterior-algebra lower-bound witness and substitution argument (Lemmas 4.1-4.2)
     establishing MaxR_C(4,4,4) >= 8 and MaxR_R(4,4,4) >= 8 (proved in
-    TensorRankCore.Tensor3.ExteriorAlgebra inside kejace/tensor-rank-core@15f04a48e9641ff3be3d3258fc39fd1ca8a3a4d0,
+    TensorRankCore.Tensor3.ExteriorAlgebra inside kejace/tensor-rank-core@fda1edec9a38ed97cb6cc39676f7f8b309015129,
     re-exported by Maxrank444/LowerBound/ExteriorAlgebra.lean);
     (2) the diagonal-pencil rank-four perturbation (Lemma 3.1, proved in
     TensorRankCore.Tensor3.DiagonalizablePencil, re-exported by Maxrank444/UpperBound/DiagonalizablePencil.lean);
@@ -155,6 +160,78 @@ status:
     - Quot.sound
     comparator_config: comparator.json
     literature_dependencies: []
+  - declaration: Maxrank444Challenge.exists_444_not_hasRankLe_seven
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: Maxrank444Challenge.exists_443_exact_rank_seven
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: Maxrank444Challenge.maxRankLe_of_complex
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: Maxrank444Challenge.exactMaxRank_444_eight_algClosed
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: Maxrank444Challenge.exactMaxRank_443_seven_algClosed
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: Maxrank444Challenge.quatMulTensor_exact_rank_eight
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: Maxrank444Challenge.exactMaxRank_444_eight_realClosed
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: Maxrank444Challenge.exactMaxRank_443_seven_realClosed
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
 automation:
   methods:
   - method: agent
@@ -170,52 +247,95 @@ automation:
       spend_usd: subscription quota
       hardware: Linux x86_64 workstation (40 cores, 250 GB RAM)
     prompting_notes: Migration of the unified complex and real tensor-rank proof library to Pattern B;
-      shared tensor definitions, complex pencils, and exterior lower bounds are in TensorRankCore. Four
-      independent Mathlib-only statements are compared against Solution.lean.
+      shared tensor definitions, complex pencils, exterior lower bounds, and Cohen-Hormander
+      Tarski-Seidenberg real-closed transfer are in TensorRankCore. Twelve independent Mathlib-only
+      statements (plus quatMulTensor) are compared against Solution.lean.
   spend_usd: subscription quota
   notes: Zero custom axioms, zero sorry outside Challenge.lean, zero native_decide.
 fidelity:
-  divergences: All four headline statements in Challenge.lean (Theorem 1.1 over C, Theorem 1.2,
-    the maximal-rank equality MaxR_R(4,4,3) = 7 of Theorem 1.3, and Theorem 1.4(i)) are formalized
-    unconditionally without custom axioms. The second sentence of Theorem 1.3 (exact real rank 7
-    of the specific quaternion triple (1,i,j)) and Theorem 1.4(ii) (real invariant-plane bound) are
-    proved in the Lean proof library outside the 4-theorem Challenge.lean contract
-    (Maxrank444.Real.quaternion_triple_exact_rank_seven in Maxrank444/Real/QuatLowerBound6.lean,
-    and Maxrank444.Real.real_invariant_plane_rank_le_eight in Maxrank444/Real/RealInvariantPlaneFinal.lean).
-    General algebraically closed characteristic-zero field transfer for Theorem 1.1, Lickteig's complex
-    generic rank 7, and Remark 2.8 (three-slice sharpness) are paper-only / literature inputs
-    explicitly disclosed in paper/maxrank-444.tex. Challenge.lean duplicates only elementary
-    tensor-rank and realification definitions using Mathlib alone; Solution.lean bridges to the
-    pinned Git dependency kejace/tensor-rank-core@15f04a48e9641ff3be3d3258fc39fd1ca8a3a4d0.
+  divergences: All twelve statements in Challenge.lean (Theorems 1.1-1.4 over C and R, full
+    characteristic-zero algebraically closed field transfer for (4,4,4)=8 and (4,4,3)=7, full
+    Tarski-Seidenberg real-closed field transfer for (4,4,4)=8 and (4,4,3)=7, arbitrary-field
+    exterior-algebra lower bounds for (4,4,4) and (4,4,3), and exact real rank 8 of quaternion
+    multiplication) are formalized unconditionally without custom axioms. The exact real rank 7
+    of the quaternion triple (1,i,j) and Theorem 1.4(ii) (real invariant-plane bound) are also
+    proved in the Lean proof library (Maxrank444.Real.quaternion_triple_exact_rank_seven in
+    Maxrank444/Real/QuatLowerBound6.lean, and Maxrank444.Real.real_invariant_plane_rank_le_eight
+    in Maxrank444/Real/RealInvariantPlaneFinal.lean). Only external literature attributions (such
+    as Lickteig's generic complex rank 7) sit outside the formal proofs; several intermediate case
+    analyses in Part III and Section 11 are outlined in paper/maxrank-444.tex and proved in full
+    in the companion formalization. Challenge.lean duplicates only elementary tensor-rank,
+    realification, and quaternion-tensor definitions using Mathlib alone; Solution.lean bridges to
+    the pinned Git dependency kejace/tensor-rank-core@fda1edec9a38ed97cb6cc39676f7f8b309015129.
 review:
   status: self-assessed
   reviewers:
   - Kristoffer Josefsson
   notes: Final full aimax build completed with zero errors and zero warnings. Whole-repo
-    check-lean-sources.py and validate-formalization.rb exited zero. All four Solution declarations
+    check-lean-sources.py and validate-formalization.rb exited zero. All twelve Solution declarations
     depend strictly on propext, Classical.choice, and Quot.sound. Full lake comparator exited zero
-    with con-ron (87321 verified declarations), nanoda_bin (8 MB stack), and Lean 4.36 default kernel.
+    with con-ron (92219 verified declarations), nanoda_bin (8 MB stack), and Lean 4.36 default kernel.
 alignment:
   namespace: Maxrank444Challenge
   statements:
-  - source: Exact complex maximal rank (4,4,4) = 8
+  - source: Exact complex maximal rank (4,4,4) = 8 (Theorem 1.1 over C)
     lean: Maxrank444Challenge.exactMaxRank_444_eight
     module: Challenge
     status: proved
     note: Discharged in Solution.lean from the unified proof library.
-  - source: Exact real maximal rank (4,4,4) = 8
+  - source: Exact real maximal rank (4,4,4) = 8 (Theorem 1.2)
     lean: Maxrank444Challenge.exactMaxRank_real_444_eight
     module: Challenge
     status: proved
     note: Discharged in Solution.lean from the unified proof library.
-  - source: Exact real maximal rank (4,4,3) = 7
+  - source: Exact real maximal rank (4,4,3) = 7 (Theorem 1.3)
     lean: Maxrank444Challenge.exactMaxRank_real_443_seven
     module: Challenge
     status: proved
     note: Discharged in Solution.lean from the unified proof library.
-  - source: Universal real rank at most eight for four realified M_2(C) slices
+  - source: Universal real rank at most eight for four realified M_2(C) slices (Theorem 1.4(i))
     lean: Maxrank444Challenge.m2c_universal_real_rank_le_eight
     module: Challenge
     status: proved
     note: Discharged in Solution.lean from the unified proof library.
+  - source: Arbitrary-field lower bound MaxR_K(4,4,4) >= 8 (Proposition 2.7)
+    lean: Maxrank444Challenge.exists_444_not_hasRankLe_seven
+    module: Challenge
+    status: proved
+    note: Field-agnostic exterior-algebra witness T* over any field K.
+  - source: Arbitrary-field three-slice sharpness (I,N,D) of exact rank 7 (Remark 2.9)
+    lean: Maxrank444Challenge.exists_443_exact_rank_seven
+    module: Challenge
+    status: proved
+    note: Explicit 7-term decomposition and rank > 6 lower bound over any field K.
+  - source: General characteristic-zero algebraically closed upper-bound transfer (Section 1)
+    lean: Maxrank444Challenge.maxRankLe_of_complex
+    module: Challenge
+    status: proved
+    note: First-order ACF_0 completeness transfer in arbitrary universes.
+  - source: Exact maximal rank (4,4,4) = 8 over every algebraically closed field of char 0 (Theorem 1.1)
+    lean: Maxrank444Challenge.exactMaxRank_444_eight_algClosed
+    module: Challenge
+    status: proved
+    note: Combines complex upper bound via ACF_0 transfer with arbitrary-field witness T*.
+  - source: Exact maximal rank (4,4,3) = 7 over every algebraically closed field of char 0 (Table 1)
+    lean: Maxrank444Challenge.exactMaxRank_443_seven_algClosed
+    module: Challenge
+    status: proved
+    note: Combines complex 3-slice upper bound via ACF_0 transfer with arbitrary-field witness (I,N,D).
+  - source: Exact real rank 8 of quaternion multiplication (Corollary 3.9)
+    lean: Maxrank444Challenge.quatMulTensor_exact_rank_eight
+    module: Challenge
+    status: proved
+    note: Combines Theorem 1.4(i) upper bound with quaternion-triple lower bound 7.
+  - source: Exact maximal rank (4,4,4) = 8 over every real closed field (Section 19)
+    lean: Maxrank444Challenge.exactMaxRank_444_eight_realClosed
+    module: Challenge
+    status: proved
+    note: Via formally verified Cohen-Hormander Tarski-Seidenberg QE in TensorRankCore.
+  - source: Exact maximal rank (4,4,3) = 7 over every real closed field (Section 19)
+    lean: Maxrank444Challenge.exactMaxRank_443_seven_realClosed
+    module: Challenge
+    status: proved
+    note: Via formally verified Cohen-Hormander Tarski-Seidenberg QE in TensorRankCore.
 acknowledgements: Built with Lean 4 (v4.36.0), Mathlib, and Palomar Registry tooling.
