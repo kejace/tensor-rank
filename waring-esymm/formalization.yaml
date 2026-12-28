@@ -175,8 +175,6 @@ sources:
     note: "Monomial border-rank boundary case n = D."
     author_endorsement: "not-contacted"
 
-related_formalizations: []
-
 status:
   scope: "complete-core"
   sorry_count: 0

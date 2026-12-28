@@ -525,7 +525,7 @@ For an upper-closed monomial set $L \subset Q$, its \emph{cubic graph} is the di
 \end{definition}
 
 \begin{proof}[Proof of Theorem~\ref{thm:border-4-5} ($D = 5$)]
-The upper bound $\brk_{\CC}(\sigma_{5,n}) \le U_{\mathrm{odd}}(n,2) = \binom{n}{2}+n+1$ follows from Theorem~\ref{thm:waring-cactus}. For $6 \le n \le 10$, exact border rank $\binom{n}{2}+n+1$ (namely $22, 29, 37, 46, 56$) is established by combining the cubic-graph classification with colon-ideal Hilbert obstructions and the single-row weight filtration.
+The upper bound $\brk_{\CC}(\sigma_{5,n}) \le U_{\mathrm{odd}}(n,2) = \binom{n}{2}+n+1$ follows from Theorem~\ref{thm:waring-cactus}. For $6 \le n \le 10$, exact border rank $\binom{n}{2}+n+1$ (namely $22, 29, 37, 46, 56$) is established by combining cubic-graph $P_6/P_4$ capacity bounds, a kernel-checked finite ballot-cone certificate (for $7 \le n \le 10$), and fixed-cutoff colon-ideal Hilbert obstructions.
 
 Assume $n \ge 11$ and suppose for contradiction that $\brk_{\CC}(\sigma_{5,n}) \le r := \binom{n}{2} + n$. Extract a weak border-apolar ideal $I \subseteq \sigma_{5,n}^{\perp}$ of length $r$, with initial $Q$-ideal $L = \init(I \cap Q)$ and squarefree leading families $\mathcal{F}_3 \subseteq \mathcal{A} := \mathcal{B}(n,5,3)$, $\mathcal{F}_4 \subseteq \mathcal{A}' := \mathcal{B}(n,5,4)$.
 
@@ -545,7 +545,7 @@ The cubic graph $G = G(L)$ has $|G| = M_3 = n$ arcs, and the number $M_4 = \bino
 
 \medskip
 \noindent\textbf{Step 3 (Single-row weight-filtration obstruction).}
-Assign weight $1$ to $y_a$ and weight $2$ to $y_i$ ($i \ne a$). Because $y_i^2 y_j \in L$ for all $i \ne a$, the reduced cubic generators of $I_3 \cap Q_3$ carry tails supported on the single-row cubics $y_a^2 y_j$ and squarefree cubics. Filtering $I$ by this grading forces the lowest-weight projections of $I_3$ and $I_4$ onto the $(n-1)$-variable polynomial ring $\CC[y_i : i \ne a]$ to satisfy an apolarity-vs-dimension contradiction against $\sigma_{5,n}$ at $M_3 = n$, $M_4 = \binom{n}{2}$. Hence no length-$\bigl(\binom{n}{2}+n\bigr)$ weak border-apolar ideal exists, proving $\brk_{\CC}(\sigma_{5,n}) = \binom{n}{2} + n + 1$.
+Because $A_1 E_4 = E_5$ forces $B_5 = E_5$ and hence $M_5 = \binom{n}{2} + n - 1$, assign weight $w_a(u) := 2\deg(u) - u_a$ to monomials $u \in Q$ (so $y_a$ has weight $1$ and $y_i$ has weight $2$ for $i \ne a$), and filter $K = I \cap Q$ by its highest-weight initial slices. Because $y_i^2 y_j \in L$ for all $i \ne a$, reducing $Q_4$ modulo $S_1 K_3$ and lifting a subspace $W$ of dimension $\binom{n-1}{3} - (n-1)$ via multiplication by $y_a$ into weight~$8$ of $G_5$ saturates the tight degree-$5$ weight-split budget to force a $1$-dimensional low-weight piece; transverse multiplication and injectivity of the quadratic catalecticant of $\sigma_{4,n-1}$ then eliminate each possible weight $4 + e$ ($e \in \{0, 1, 2\}$). Hence no length-$\bigl(\binom{n}{2}+n\bigr)$ weak border-apolar ideal exists, proving $\brk_{\CC}(\sigma_{5,n}) = \binom{n}{2} + n + 1$.
 \end{proof}
 
 \section{Unconditional sextic lower bounds for \texorpdfstring{$n = 9$ and $n = 10$}{n = 9 and n = 10}}\label{sec:sextic-9-10}
