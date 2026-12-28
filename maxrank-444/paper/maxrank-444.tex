@@ -59,9 +59,9 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Every $4\times4\times4$ tensor over $\mathbb C$ and every $4\times4\times4$
-tensor over $\mathbb R$ is a sum of eight simple tensors, and over both
-fields multiplication in the exterior algebra on two generators needs all
+Every $4\times4\times4$ tensor over $\mathbb C$ or $\mathbb R$
+is a sum of at most eight simple tensors. Over both fields,
+multiplication in the exterior algebra on two generators needs all
 eight; the maximal rank is therefore eight, one more than the generic
 complex rank. Over an algebraically closed field of characteristic zero
 the upper bound comes from a rank-one perturbation of a cyclic slice,
@@ -69,13 +69,15 @@ which yields five terms, and a binary Pfaffian selecting a plane on which
 the remaining pencil reduces to three. Over $\mathbb R$ neither step is
 automatic, since the two spectra involved need not be real, and real
 four-dimensional spaces of invertible matrices exist. We organize the
-real proof by the determinant quartic of the slice space: it vanishes
-identically, has a real linear factor or a line with four real zeros, is
-semidefinite, is the product of an indefinite and a semidefinite quadric,
-or is irreducible, and in the last case it is a cone or bounds a convex
-body. Each case is reduced to eight terms. We also prove that the maximal
-rank of a real $4\times4\times3$ tensor is seven, attained by three
-quaternion units, and that every four-slice family of realified
+real proof by the determinant quartic of the slice space. After the
+elementary cases, including a line with four distinct real zeros, and
+the semidefinite cases, we treat a product of an indefinite and a
+semidefinite quadric and an irreducible sign-changing quartic with no
+four-root line. In the latter case the quartic is a cone or its zero
+surface bounds a convex region in a projective affine chart. Each case
+is reduced to eight terms. We also prove that the maximal rank of a real
+$4\times4\times3$ tensor is seven, attained by left multiplication by
+the quaternions $1,i,j$, and that every four-slice family of realified
 $2\times2$ complex matrices has real rank at most eight.
 \end{abstract}
 
@@ -87,6 +89,8 @@ $2\times2$ complex matrices has real rank at most eight.
 The rank of a tensor in $\kk^m\otimes\kk^n\otimes\kk^p$ is the least
 number of simple tensors $u\otimes v\otimes w$ summing to it. Write
 $\MaxR_{\kk}(m,n,p)$ for the largest rank in this format.
+We write $\Rk(T)$ for tensor rank and $\rk A$ for the ordinary rank
+of a matrix or linear map.
 
 \begin{theorem}\label{thm:main}
 Over the complex numbers,
@@ -129,15 +133,19 @@ tensor rank of $(U_1,\dots,U_4)$ is at most eight.
 The generic rank of a complex $4\times4\times4$ tensor is
 $\lceil64/10\rceil=7$ by Lickteig's formula \cite{Lick}, so the complex
 maximum exceeds the generic rank by one. The classical
-estimates \cite{AS,AL,SMS} give an upper bound of ten, using the
-even-slice bound of Atkinson and Lloyd \cite{AL}. An unpublished manuscript \cite{OMR} proposes the interval $[8,9]$ over $\mathbb C$. We
+estimates of Atkinson--Stephens and Atkinson--Lloyd \cite{AS,AL},
+together with their real counterparts in \cite[Theorem 3.7]{SMS}, give
+$\MaxR_{\mathbb C}(4,4,4)\le10$ and
+$\MaxR_{\mathbb R}(4,4,4)\le10$. An unpublished manuscript \cite{OMR} proposes the interval $[8,9]$ over $\mathbb C$. We
 adapt three ingredients from that manuscript: its exterior-algebra lower-bound
 example and substitution argument establishing $\MaxR_{\kk}(4,4,4)\ge8$ over
 every field (Proposition~\ref{prop:witness}; its Lemmas~4.1--4.2), its
 diagonal-pencil perturbation lemma (Lemma~\ref{lem:pencil}; its Lemma~3.1), and
 its identically singular complex slice-space reduction and rank-eight
 certificates (Proposition~\ref{prop:sing}; its Section~5, Subcases~3B.1--3B.2).
-The complex rank-eight closure lowering $[8,9]$ to exact equality~$8$, the real
+We give self-contained proofs of these three ingredients.
+The step from the interval $[8,9]$ to the exact value~$8$ over
+$\mathbb C$, the real
 $(4,4,3)$ quaternion lower bound, and all real upper bounds (Theorems~\ref{thm:real},
 \ref{thm:real443}, and~\ref{thm:m2c-real}) are independent of that manuscript.
 
@@ -145,9 +153,14 @@ The exterior algebra on two generators is local of dimension $n=4$.
 Its multiplication has rank one above the Alder--Strassen lower bound
 $2n-1$ for local algebras \cite{AlderStrassen}; see also \cite{Blaser}.
 For comparison, Yang \cite{Yang} reports
-a maximum of nine over $\mathbb F_2$ in the same format. In large
-complex cubic formats, Buczyński and Michałek \cite{BM} give the
-bound $n^2/3+O(n^{3/2})$.
+a maximum of nine over $\mathbb F_2$ in the same format.
+Buczy\'nski and Micha{\l}ek \cite[Theorem 1.1]{BM} prove
+$\MaxR_{\mathbb F}(n,n,n)=n^2/3+O(n^{3/2})$ for
+$\mathbb F=\mathbb R$ and for every algebraically closed field.
+The complex three-slice bound seven was asserted by Atkinson--Stephens
+\cite{AS} and proved in \cite[Theorem 4.1]{SMS}; its real analogue in
+Theorem~\ref{thm:real443} treats the even-dimensional division-space
+case not covered by \cite[Theorem 4.5]{SMS}.
 
 \begin{table}[t]
 \centering
@@ -156,21 +169,23 @@ bound $n^2/3+O(n^{3/2})$.
  & over $\mathbb C$ & over $\mathbb R$ & extremal tensors\\
 \midrule
 $\MaxR(4,4,3)$ & $7$ & $7$ &
- three slices of $T^*$; over $\mathbb R$ also $(1,i,j)\subset\mathbb H$\\
+ $(I,N,D)$ from $T^*$; over $\mathbb R$ also $(L_1,L_i,L_j)$\\
 $\MaxR(4,4,4)$ & $8$ & $8$ & exterior multiplication $T^*$\\
-division four-spaces & none & rank $\le8$ & quaternion multiplication\\
+division four-spaces & none & rank $\le8$ & quaternion multiplication (rank $8$)\\
 \bottomrule
 \end{tabular}
 \caption{Maximal ranks over the two fields. The tensor $T^*$ is
 multiplication in the exterior algebra on two generators
 (Proposition~\ref{prop:witness}). The complex entry in the first row
 combines Proposition~\ref{prop:seven} with Remark~\ref{rem:seven-sharp};
-the real entries are Theorems~\ref{thm:real443} and~\ref{thm:real}.}
+the real three-slice entry is Theorem~\ref{thm:real443}. The second row
+is Theorems~\ref{thm:main} and~\ref{thm:real}; the third is
+Theorem~\ref{thm:division} and Corollary~\ref{cor:quat8}.}
 \label{tab:fields}
 \end{table}
 
 \paragraph{Formal verification.}
-Four statements have been verified in Lean~4.36 against a standalone
+Four statements have been verified in Lean~4 (v4.36.0) against a standalone
 statement contract that depends only on Mathlib:
 Theorem~\ref{thm:main} over $\mathbb C$, Theorem~\ref{thm:real},
 the equality $\MaxR_{\mathbb R}(4,4,3)=7$ of Theorem~\ref{thm:real443},
@@ -183,36 +198,49 @@ rechecked by the independent external kernels con-ron and nanoda, use
 only propositional extensionality, classical choice and quotient
 soundness, and contain no unproved placeholders and no trusted external
 evaluation.
-Two assertions of this paper rest on written proofs only: the transfer
-of Theorem~\ref{thm:main} from $\mathbb C$ to an arbitrary algebraically
-closed field of characteristic zero, given below, and the sharpness of
-the three-slice bound of Proposition~\ref{prop:seven} over an arbitrary
-field, Remark~\ref{rem:seven-sharp}.
+The companion sources and build and audit instructions are available at
+\url{https://github.com/kejace/tensor-rank}; the
+\href{https://github.com/kejace/tensor-rank/tree/2660ea2ace0bd198dc213bacc8e766e0a05247f4/maxrank-444}{versioned proof package}
+uses Mathlib v4.36.0 and pins its shared core.
 
 \paragraph{Scope of the formal statements.}
-The four formal statements concern the maximal rank over $\mathbb C$ and
-$\mathbb R$ as defined above. Inputs quoted from the literature, such as
-the generic rank seven \cite{Lick}, and the form of
-Proposition~\ref{prop:witness} over an arbitrary field are separate from
-them and rest on the cited sources and on the written proofs. The
-complex part of this paper, with Theorem~\ref{thm:main} and
-Theorem~\ref{thm:m2c-real}(i), first appeared in the preprint
-\cite{JosC}; the present paper unifies it with the real results.
+Further assertions outside these formal statements rely on written
+proofs here: the characteristic-zero field transfer below; the
+arbitrary-field lower bound in Proposition~\ref{prop:witness}; the
+complex three-slice equality in Table~\ref{tab:fields}; and the
+arbitrary-field sharpness in Remark~\ref{rem:seven-sharp}.
+Conversely, several intermediate case analyses are outlined here and
+proved in full in the companion formalization: the exceptional
+Pfaffian reductions in Section~\ref{sec:pf}, both parts of
+Theorem~\ref{thm:m2c-real} in Section~\ref{sec:real}, and the finite
+normal-form, spectral and geometric verifications identified in
+Part~III. The written exposition is therefore not a self-contained
+proof of every intermediate assertion. Literature inputs are credited
+separately.
 
-\paragraph{Field transfer (paper proof).}
+The generic-rank input is from \cite{Lick}. The complex result of
+Theorem~\ref{thm:main} and both parts of
+Theorem~\ref{thm:m2c-real} first appeared in \cite{JosC}; the present
+paper combines them with the real maximal-rank results of
+Theorems~\ref{thm:real} and~\ref{thm:real443}.
+
+\paragraph{Field transfer (written proof only).}
 The lower bound works over any field. For the upper bound in
-Theorem~\ref{thm:main}, embed the field generated over $\mathbb Q$ by
-the tensor entries into $\mathbb C$ by sending a transcendence basis to
-algebraically independent numbers. The equations for eight summands then
+Theorem~\ref{thm:main}, let $K_0$ be the finitely generated extension
+of $\mathbb Q$ generated by the tensor entries. Embed its purely
+transcendental subfield into $\mathbb C$ using algebraically independent
+images of a transcendence basis, then extend over the finite algebraic
+extension $K_0$. The equations for eight summands then
 have a complex solution. By the weak Nullstellensatz they have one over
 the algebraic closure of the coefficient field, hence over $\kk$.
 
 \paragraph{Two fields, two geometries.}
 A tensor with slices $T_1,\dots,T_4$ has rank at most $r$ exactly when
 the slice space $W=\spn{T_1,\dots,T_4}$ lies in the span of $r$ rank-one
-matrices. Over $\mathbb C$ the determinant restricted to $W$ always has
-zeros, and for a slice space in general position a general pencil in $W$
-has four distinct eigenvalues, so that the eight terms can be read off
+matrices. Over $\mathbb C$ every slice space of dimension at least two
+contains a nonzero singular matrix. For a four-dimensional slice space
+in general position a general regular pencil has four distinct
+projective determinant zeros, so that the eight terms can be read off
 from eigenvectors. (Special slice spaces, such as that of the exterior
 algebra, contain no such pencil.) Over $\mathbb R$ the determinant need
 not vanish anywhere on $W\setminus\{0\}$, and distinct eigenvalues need
@@ -314,8 +342,8 @@ $\mathbb R[M]$ generated by a slice $M$, and at most three further ones
   \draw[arr] (cx.south) -- (cx.south |- tc.north);
 \end{tikzpicture}
 \caption{Architecture of the proofs. Both fields share the reductions of
-Part~I. Over $\mathbb C$ a single construction on a cyclic slice gives
-the upper bound. Over $\mathbb R$ the determinant quartic
+Part~I. Over $\mathbb C$, cyclic-slice absorption and the
+exceptional-case reductions give the upper bound. Over $\mathbb R$ the determinant quartic
 $f_T=\det(\sum_kx_kT_k)$ falls into one of five branches
 (Theorem~\ref{thm:branches}), each of which yields eight terms.}
 \label{fig:architecture}
@@ -325,13 +353,15 @@ $f_T=\det(\sum_kx_kT_k)$ falls into one of five branches
 Part~I contains what the two fields share: slice spaces and pencils, the
 bound for three slices, the exterior-algebra example, and the proof of
 Theorem~\ref{thm:real443}. Part~II proves the upper bound of
-Theorem~\ref{thm:main}. Part~III proves Theorems~\ref{thm:m2c-real}
-and~\ref{thm:real}: Section~\ref{sec:real} treats realified complex
+Theorem~\ref{thm:main}. Part~III derives Theorem~\ref{thm:real} using
+Theorem~\ref{thm:m2c-real}, whose proof is outlined in
+Section~\ref{sec:real} and given in full in the companion formalization.
+Section~\ref{sec:real} treats realified complex
 slice spaces and invariant planes, Section~\ref{sec:quartic} the five
 branches, Section~\ref{sec:nets} the rigidity of Pfaffian nets, and
 Sections~\ref{sec:elementary}--\ref{sec:ovaloid} the branches one by
 one. Throughout, general means on a nonempty Zariski
-open set. All pairings are bilinear.
+open set, except where a Euclidean open sign region is specified. All pairings are bilinear.
 
 \part{Shared foundations and lower bounds}
 
@@ -389,7 +419,7 @@ $sG^{-1}B_1$ and $tG^{-1}B_2$ are complementary projections:
 their images span four-space and they sum to $I$.
 \end{proof}
 
-\begin{proposition}[Three slices]\label{prop:seven}
+\begin{proposition}[Three slices; \cite{AS,SMS}]\label{prop:seven}
 $\MaxR_{\kk}(4,4,3)\le7$. Thus a deficient mode gives at most seven
 terms and a rank-one slice in any mode gives at most eight.
 \end{proposition}
@@ -488,19 +518,20 @@ Then
   +\bigl(d\,e_2(A)-c^T(\tr(A)I-A)\,b\bigr)t+\det X ,
 \]
 where $e_2(A)$ is the second elementary symmetric function of the
-eigenvalues of $A$. Hence $\det(X+tP)$ is independent of $t$ if and only
-if
+eigenvalues of $A$. Hence $\det(X+tP)$ is constant as a polynomial
+in the indeterminate $t$ if and only if
 \[
               d=0,\qquad c^Tb=0,\qquad c^TAb=0,
 \]
 and then $\det X=-c^T\adj(A)\,b$. If $b=By$ and $c=Cy$ depend linearly on
-$y\in\kk^3$ and $c^Tb=0$ identically, then $\det B\cdot\det C=0$.
+$y\in\kk^3$ and $y^TC^TBy$ is the zero polynomial, then
+$\det B\cdot\det C=0$.
 \end{lemma}
 \begin{proof}
 Expanding along the last row and column,
 $\det(X+tP)=d\det(A+tI)-c^T\adj(A+tI)\,b$, and for a $3\times3$ matrix
 $\adj(A+tI)=t^2I+t(\tr(A)I-A)+\adj(A)$. This gives the formula and the
-three conditions. For the last statement, $y^TC^TBy=0$ for all $y$ says
+three conditions. For the last statement, the polynomial identity $y^TC^TBy=0$ says
 that $C^TB$ is alternating, that is, skew-symmetric with zero diagonal.
 An alternating matrix of odd size is singular over every field,
 including characteristic two, so $\det C\cdot\det B=0$.
@@ -551,26 +582,27 @@ Renaming $t'$ gives
 \begin{equation}\label{eq:sing}
                     \mat{tI_2+zB&0&p\\-rB&t&0\\r&z&0}.
 \end{equation}
-Conjugating on the first two coordinates by $G\in\SL_2$ and replacing
-$p$ by $G^{-1}p$ conjugates $B$ by $G$, since $G$ preserves the
-alternating form. Rescale a conjugating matrix to take Jordan form.
-For diagonal $B$ the diagonal positions and $(4,3)$ account for
-$t,z$ with four terms. Each of $x,y$ needs one last-column term
-and one column supported on rows three and four.
-For $B=J_2(\lambda)$ subtract $\lambda$ times the $t$ slice from
-the $z$ slice and add $\lambda$ times row four to row three, reducing to
-$B=J_2(0)$ with $x,y,z,t$ slices
+In \eqref{eq:sing} the third column is $(0,0,t,z)^T$ and the fourth is
+$(x,y,0,0)^T$, whatever $B$ is. Collecting the $j$th columns into the
+column-mode slices $B_j$, with columns indexed by $x,y,z,t$, gives
 \[
- E_{14}+E_{42},\quad E_{24}+E_{32}-E_{41},\quad E_{12}+E_{43},
- \quad E_{11}+E_{22}+E_{33}.
+ B_3=E_{34}+E_{43},\qquad B_4=E_{11}+E_{22}.
 \]
-In the paper proof, collecting the $j$th columns into $B_j$ gives
-$B_2=[e_4,e_3,e_1,e_2]$ and $B_2^{-1}(B_3+B_4)=\smat{0&I_2\\I_2&0}$, a
-nonscalar involution to which Lemma~\ref{lem:pencil} applies; in the Lean
-formalization (adapting \cite{OMR}, Section~5), this reduced $B=J_2(0)$
-normal form is discharged directly by an explicit kernel-checked
-eight-term integer decomposition certificate.
+These have rank two and invertible sum, so the last assertion of
+Lemma~\ref{lem:pencil} applies in the column mode. No normal form of
+$B$ is needed. The complex formal proof follows \cite[Section 5]{OMR},
+using Jordan form and an explicit kernel-checked eight-term integer
+certificate for $B=J_2(0)$.
 \end{proof}
+
+\begin{remark}[Real form]\label{rem:sing-real}
+Proposition~\ref{prop:sing} holds over $\mathbb R$ with the same proof,
+using Theorem~\ref{thm:real443} and Corollary~\ref{cor:real-line} in
+place of Proposition~\ref{prop:seven}, and
+Lemma~\ref{lem:real-pencil} in place of Lemma~\ref{lem:pencil}.
+The reduction to \eqref{eq:sing} uses only linear algebra over
+$\kk(x)$ and unique factorization in the polynomial ring.
+\end{remark}
 
 \begin{proposition}[Exterior multiplication]\label{prop:witness}
 Over any field the tensor
@@ -581,6 +613,8 @@ Over any field the tensor
 is equivalent to multiplication in the exterior algebra on two
 generators and has rank eight.
 \end{proposition}
+The superscript in $T^*$ names this witness and does not denote an
+adjoint; operator adjoints are introduced separately below.
 \begin{proof}
 In the basis $(yx,x,-y,1)$ these matrices are left multiplication
 by $1,x,yx,y$, respectively. Here $x^2=y^2=xy+yx=0$.
@@ -627,9 +661,11 @@ $0\ne D_0 y=Zy\in H_0\subset\ker D_0$, a contradiction. Hence at
 least six terms remain after the two eliminations.
 \end{proof}
 
-\begin{remark}[Three slices, sharpness \textup{(paper proof)}]\label{rem:seven-sharp}
-The bound of Proposition~\ref{prop:seven} is sharp: over every field
-the three slices $(I,N,D)$ of $T^*$ have rank at least seven. In a
+\begin{remark}[Three slices, sharpness \textup{(written proof only)}]\label{rem:seven-sharp}
+Over every field the three-slice tensor $(I,N,D)$ has rank exactly
+seven. This establishes sharpness of Proposition~\ref{prop:seven} in
+its stated field scope; it does not give a seven-term bound for all
+tensors over arbitrary fields. In a
 decomposition some term has a nonzero coefficient in $D$, and adding
 multiples of $D$ to $I,N$ removes it from the first two slices. The span
 of the remaining terms contains $X=I+bD$ and $Y=N+dD$. Multiplying these
@@ -637,6 +673,9 @@ terms by $X^{-1}=I-bD$ on the left, we see that $I$ and
 $Z=X^{-1}Y=N-bP+dD$ lie in the span of as many rank-one matrices, and
 $Z^2=0$, $\rk Z=2$. The last paragraph of the preceding proof shows that
 $I,Z$ need six terms, so $(I,N,D)$ has rank at least seven.
+For the matching upper bound, delete the $P$ coordinate from the third
+factors of the certificate in Proposition~\ref{prop:witness}: the last
+summand vanishes, leaving seven summands over every field.
 \end{remark}
 
 \section{Three real slices and the quaternion triple}\label{sec:three-real}
@@ -651,6 +690,10 @@ Let $f$ be a real quartic form on a real vector space. A
 is not identically zero and vanishes at four pairwise non-proportional
 vectors.
 \end{definition}
+When discussing homogeneous forms, a projective line is the
+projectivization of a two-dimensional vector subspace. An affine line
+is identified explicitly when an affine chart is used. Projective
+points are taken modulo all nonzero scalars.
 
 \begin{lemma}[Real pencils with split spectrum]\label{lem:real-pencil}
 Let $W\subset M_4(\mathbb R)$ have dimension at most four and contain
@@ -698,7 +741,12 @@ $C_0^2=\lambda I$, $\lambda\le0$; there the two blocks are changed
 separately. For a singular pencil the binary forms $r^Tv$ and $w^Tu$ in
 that proof are chosen with distinct real zeros, which is possible
 because a two-dimensional space of real binary quadratics always
-contains a form of positive discriminant. For the last assertion, the
+contains a form of positive discriminant. Indeed, on the coefficient
+space of $as^2+bst+ct^2$ the discriminant $b^2-4ac$ has signature
+$(2,1)$. A two-dimensional subspace cannot be nonpositive for this
+form, so it contains a quadratic of positive discriminant; avoidance
+of finitely many roots removes only proper linear conditions.
+For the last assertion, the
 traceless shift of $C+\tau uv^T$ is $C_0+\tau N$ with
 $N=uv^T-\tfrac14(v^Tu)I$, and its square is scalar for every $\tau$.
 The coefficient of $\tau^2$ is
@@ -747,9 +795,10 @@ orthogonal to $1$, so $J=L_{\bar pq}$ satisfies $J^2=-I$, and
 \]
 lies in the span of the five rank-one matrices $L_p^{-1}u_lv_l^T$. This
 contradicts Lemma~\ref{lem:complex-structure}. The upper bound is part
-of Theorem~\ref{thm:real443}, proved next; it can also be read off from
-any eight-term decomposition of quaternion multiplication by restricting
-to a hyperplane of slices, as in the proof below.
+of Theorem~\ref{thm:real443}, proved next. Alternatively, restrict an
+eight-term decomposition of quaternion multiplication to the kernel
+of one nonzero slice coefficient, then use the equivalence of
+quaternion hyperplanes explained below.
 \end{proof}
 
 \subsection{Seven terms for a real division triple}
@@ -796,8 +845,9 @@ $u^*x\ne0$, and both $u$ and $x$ are cyclic for $F$.
 Let $m$ be the characteristic polynomial of $M$ and
 $R=\mathbb R[z]/(m)$. Since $m$ has no real root it is a product of two
 irreducible quadratics, so $R$ is $\mathbb C\times\mathbb C$ or
-$\mathbb C[\epsilon]/(\epsilon^2)$; in both, every real linear polynomial
-is a unit and every unit has a square root. As in
+$\mathbb C[\epsilon]/(\epsilon^2)$; in both, every nonzero real
+polynomial of degree at most one represents a unit, and every unit has
+a square root. As in
 Section~\ref{sec:absorb}, $\omega(x,y)=\phi(xy)$ with
 $\phi(y)=c_3(hy)$ for a unit $h$, where $c_3$ extracts the cubic
 coefficient of the representative of degree at most three, and the
@@ -848,8 +898,9 @@ four.
 \smallskip\noindent\emph{Singular members of rank three.}
 Suppose every nonzero member has rank at least three and some member is
 singular. Put it in the form $\diag(I_3,0)$ and write the remaining
-pencil as $\smat{D&p\\q&d}$. We follow the third paragraph of the proof
-of Proposition~\ref{prop:seven}, with real choices. When $d\ne0$ add
+pencil as $\smat{D&p\\q&d}$. We follow the rank-three-slice paragraph
+of the proof of Proposition~\ref{prop:seven}, making all choices over
+$\mathbb R$. When $d\ne0$ add
 $h\ell_i$ to the first three diagonal entries, with real linear forms
 $\ell_i$ making $\ell_1\ell_2\ell_3d$ square-free. As in
 Lemma~\ref{lem:real-pencil}, for $|h|$ large the determinant of the
@@ -870,9 +921,12 @@ $X^2=-n(X)I$ with $n$ positive definite, and polarization gives
 traceless $X,Y\in W$ with $X^2=Y^2=-I$ and $XY=-YX$. For any $v\ne0$ the
 vectors $v,Xv,Yv,XYv$ form a basis in which $X,Y$ act as $L_i,L_j$. So
 $W$ is equivalent to $\spn{I,L_i,L_j}$. Now quaternion multiplication
-$(L_1,L_i,L_j,L_k)$ has real rank at most eight by
-Theorem~\ref{thm:m2c-real}\textup{(i)}, because left multiplications are
-realified complex $2\times2$ matrices. In an eight-term decomposition
+$(L_1,L_i,L_j,L_k)$ has real rank at most eight classically
+\cite{deGroote}, and also by Theorem~\ref{thm:m2c-real}\textup{(i)},
+since left multiplications are realified complex $2\times2$ matrices.
+The latter proof uses real pencil bounds and invariant-plane
+decompositions, independently of Theorem~\ref{thm:real443} and
+Corollary~\ref{cor:real-line}. In an eight-term decomposition
 the slices $L_c$ with $c$ orthogonal to a nonzero coefficient vector lie
 in the span of seven terms. They form the space $L_U$ of a hyperplane
 $U\subset\mathbb H$, and $U=\spn{1,i,j}\,q$ for a nonzero quaternion
@@ -907,6 +961,19 @@ cyclic. Multiplying by $J_x^{-1}$,
 \]
 where the first term lies in $\mathbb R[F]$ and the last has rank at
 most two. This gives $4+1+2=7$ terms.
+\end{proof}
+
+\begin{corollary}\label{cor:quat8}
+Quaternion multiplication $(L_1,L_i,L_j,L_k)$ has real rank exactly
+eight \cite{deGroote}.
+\end{corollary}
+\begin{proof}
+The upper bound is Theorem~\ref{thm:m2c-real}\textup{(i)}.
+In any $r$-term decomposition, the kernel of a nonzero slice coefficient
+defines a quaternion hyperplane contained in the span of the other
+$r-1$ terms.
+It is equivalent to $\spn{I,L_i,L_j}$ as above, so
+Proposition~\ref{prop:quat7} gives $r-1\ge7$.
 \end{proof}
 
 \begin{corollary}[Rank-one contractions over $\mathbb R$]\label{cor:real-line}
@@ -1104,7 +1171,7 @@ identify $R$ with $V$ by $h\mapsto h(M)v$. Write $L_h$ for
 multiplication by $h$ on $R$, so $M=L_z$.
 \end{definition}
 A vector $h$ is cyclic precisely when $hR=R$, that is, when $h$ is a unit.
-The centralizer of $M$ consists of these operators, since a commuting
+The centralizer of $M$ consists of the operators $L_h$, $h\in R$, since a commuting
 operator is determined by its value at $1$. For an eigenvalue $\theta$ set
 \[
  g_\theta=z-\theta,\qquad e_\theta=m/g_\theta\bmod m,\qquad
@@ -1147,7 +1214,8 @@ Since $S_\omega(A)(x,y)=\phi(xAy-yAx)$, the common kernel of
 $A\mapsto S_\omega(A)$ over all forms is $\kk[M]$: take $x=1$ and
 vary $\phi$.
 
-When nonzero, take a representative $A$ of a projective root, including
+Fix a nonsingular $\omega\in\Sigma_M$. When $q_\omega$ is nonzero,
+take a representative $A$ of a projective root, including
 a possible root at infinity, and choose $D$ transverse with
 $\Pf S_\omega(D)\ne0$. At a simple root $S_\omega(A)$ has rank two,
 as the Pfaffian has zero derivative at the zero matrix. Whenever the
@@ -1259,7 +1327,10 @@ $\det(sI-T_x)/s=\det(sI-T_x|_{u^\perp})$ has three distinct roots.
 \end{description}
 \end{definition}
 Scaling $x$ scales $T_x$ and preserves the tests. A simple zero of
-the quotient cubic is allowed.
+the quotient cubic is allowed. Division by $s$ removes exactly one
+forced zero eigenvalue; any additional zero remains a root of the
+quotient cubic. All discriminants are ordinary polynomial
+discriminants.
 
 \begin{proposition}[Rank-one absorption]\label{prop:abs}
 If the three conditions hold simultaneously, $\Rk(W)\le8$.
@@ -1401,20 +1472,20 @@ basis changes gives the promised eight terms.
 \begin{proposition}\label{prop:pf}
 Under the standing exclusions and generic cyclicity, either
 $\Rk(W)\le8$ or for general $M$ and general nonsingular
-$\omega\in\Sigma_M$ there is a root satisfying (C1) or (C1$'$),
-with \eqref{eq:b} in the latter case nonzero for general admissible
+$\omega\in\Sigma_M$ there is a root satisfying (C1),
+with \eqref{eq:b} in the double-root case nonzero for general admissible
 $(u,[x])\in V\times\PP(K)$.
 \end{proposition}
 
 Write $q_\omega(s,t)=as^2+2b_0st+dt^2$ over the polynomial ring on
 $\Sigma_M$. If $b_0^2-ad\not\equiv0$, a general $\omega$ yields simple
 roots and (C1) holds. Otherwise every degeneracy falls into one of the
-regimes summarized in Table~\ref{tab:pfaffian}. Two conceptual
-mechanisms drive the entire analysis: the hyperplane characterization of
+regimes summarized in Table~\ref{tab:pfaffian}. The analysis uses the hyperplane characterization of
 an identically zero Pfaffian (Lemma~\ref{lem:zero}) and the trilinear
-double-root criterion (Lemma~\ref{lem:coef}). We prove both
-line-by-line after establishing an auxiliary block construction used
-repeatedly when varying $M$.
+double-root criterion (Lemma~\ref{lem:coef}). We first establish an
+auxiliary block construction used when varying $M$. The exceptional
+Schur calculations and the lift selection are outlined below; their
+full verifications are in the companion formalization.
 
 \begin{table}[t]
 \centering
@@ -1429,7 +1500,7 @@ Decomposable pencil $\Rightarrow$ multiplication plus rank~$1$, or exceptional f
 Lagrange bound or Schur splitting (Lemma~\ref{lem:zero}) \\
 Moving double root $q_\omega=(s\ell_1+t\ell_2)^2$ &
 Finite rank-$2$ lifts~\eqref{eq:finite}; generator $u_*\in U$ forces $\kk e_\lambda\subset K$ &
-Common eigenline $\Rightarrow$ (C1$'$) \\
+Failure of (C1$'$) forces a forbidden common eigenline \\
 Fixed commuting root $[M,A]=0$ &
 $\dim\ker([\cdot,\cdot])\ge2$ on $\bigwedge^2(W/\spn{I})$ yields central $H\in W\setminus\kk I$ &
 Eigenline, pencil, or Lemma~\ref{lem:block} \\
@@ -1473,7 +1544,8 @@ $\diag(1,-1)$). Taking a square root via block-diagonal conjugation
 makes the two diagonal blocks identical while keeping $B$ supported in
 the upper right block as an invertible $H\in\GL_2$.
 
-A linear section $W\to\Sym_2$ then puts $W$ in the form
+A linear section $\Sym_2\to W$ of the diagonal-block map puts $W$
+in the form
 \[
 \begin{pmatrix}X&Y(X)+tH\\0&X\end{pmatrix},
  \qquad X=X^T,\quad H\in\GL_2.
@@ -1491,10 +1563,7 @@ the six rank-one matrices
  \binom{u_i}{v_i}\begin{pmatrix}0&v_i^T\end{pmatrix}
  \qquad (1\le i\le3)
 \]
-together with $H_1,H_2$ in the upper right block span $W$. (In the Lean
-formalization, the same equal-block linear system is solved using a fixed
-$12\times12$ rational Vandermonde lift matrix, a kernel-checked
-$11\times11$ rational inverse, and a kernel-checked left-null functional.)
+together with $H_1,H_2$ in the upper right block span $W$.
 \end{proof}
 
 \subsection{The identically zero Pfaffian}
@@ -1505,8 +1574,8 @@ cyclic $M$, then $\Rk(W)\le8$.
 \begin{proof}
 For each $A\in W$ the skew forms $S_{\omega_\phi}(A)$ are decomposable,
 so by polarization any two wedge to zero. Their supporting planes meet
-pairwise and therefore either lie in a common three-space or share a
-common line. Translated to multiplication in $R$, every $A\in W$
+pairwise and therefore either share a common line or lie in a
+common three-space. Translated to multiplication in $R$, every $A\in W$
 satisfies one of two alternatives:
 \begin{align*}
  &xAy=yAx\quad(x,y\in E)\quad\text{for some hyperplane }E,\\
@@ -1572,8 +1641,10 @@ into the $\mu$-block and by $r$ the row from the $\mu$-block to the
 first coordinate of the $\lambda$-block. Eliminating the other blocks
 at $\mu+td+s^jy$ with $t=s^m$ ($j=2$ if $n_\lambda=1$; $j=3$ if
 $n_\lambda=m=2$) reduces the local determinant to
-$y^m-\gamma_0(0,0)\,r_1p_m$ with $\gamma_0(0,0)\ne0$; the explicit
-block-by-block coordinate verification is routine. Hence either all
+$y^m-\gamma_0(0,0)\,r_1p_m$ with $\gamma_0(0,0)\ne0$; the
+block-by-block leading-term verification for these three block sizes
+is supplied in the companion formalization and is omitted from this
+outline. Hence either all
 multiple clusters split via ramified lifting in $\kk[[s]]$ (giving a
 forbidden pencil), or $r_1p_m\equiv0$ on $W$, which produces a common
 right or left eigenline at $\mu$ and finishes by
@@ -1586,9 +1657,7 @@ with $b_0^2=ad$. If $ad=0$ the double root is fixed; otherwise
 $g=\gcd(a,d)$ divides $b_0$ and unique factorization gives
 $q_\omega=g(\ell_1 s+\ell_2 t)^2$ up to scale, leaving either a fixed
 root or a moving double root $q_\omega=(s\ell_1(\omega)+t\ell_2(\omega))^2$
-with independent linear forms $\ell_1,\ell_2$. (Direct substitution of
-the anti-diagonal symmetrizer basis shows that moving roots arise only
-for Jordan block lengths $4$ and $2,2$.)
+with independent linear forms $\ell_1,\ell_2$.
 
 Suppose $\dim K=2$ and use the notation of Section~\ref{sec:absorb}.
 Define a symmetric trilinear form
@@ -1743,10 +1812,19 @@ $U=\Ann K$, so both $K$ and $U$ are $M$-invariant ideals.
 Now vary the cyclic slice $M\in W$ while keeping $I$ fixed. Choosing
 cyclic coordinates and a basis of $\Sigma_M$ rationally on a dense open
 set by Gaussian elimination, all Pfaffian, double-root, and linear
-consistency tests \eqref{eq:kill} become polynomial conditions; by
-\eqref{eq:finite}, a persistent fixed noncommuting lift $B=B(M)$ is
-rational in $M$ (and the coefficient test \eqref{eq:kill} is open in
-the symmetrizer parameters). Two generic failure modes remain.
+consistency tests \eqref{eq:kill} become polynomial conditions.
+Finiteness in \eqref{eq:finite} alone does not give a rational selection.
+Instead, on a chart with a nonzero skew entry, a two-column kernel
+basis is rational. For this fixed kernel, \eqref{eq:kill} is a linear
+system for $\alpha,\beta$ with at most one solution: the difference
+of two solutions would make $M$ scalar on a plane, contradicting
+cyclicity. A nonzero two-by-two pivot therefore gives $B(M)$ rationally
+by Cramer's rule. For fixed $M$, finiteness in \eqref{eq:finite}
+makes this rational map constant on the irreducible open symmetrizer
+fiber, so it descends to a rational function of $M$. If every skew
+entry vanishes on the chart, the root
+commutes and belongs to the next case. The chart and coverage
+verification is supplied in the companion formalization. Two generic failure modes remain.
 
 \smallskip\noindent\emph{Commuting root for general $M$.}
 On $E=W/\spn{I}$ (dimension three), the commutator defines a linear map
@@ -1785,8 +1863,12 @@ linear-or-constant matrix family, so Lemma~\ref{lem:one} and
 Corollary~\ref{cor:line} give a common null line.
 \item $\dim H=2$: write $H=\spn{B_1,B_2}$ and $W=\spn{I,N}\oplus H$;
 all nonzero elements of $H$ have rank two. Setting
-$K_*=\ker B_1\cap\ker B_2$ and $U_*=\im B_1+\im B_2$, density and
-\eqref{eq:preserve} force $NK_*\subset K_*$ and $NU_*\subset U_*$.
+$K_*=\ker B_1\cap\ker B_2$ and $U_*=\im B_1+\im B_2$, write a
+general $M=aI+bN+C$ with $C\in H$ and $b\ne0$. For $v\in K_*$,
+\eqref{eq:preserve} gives $B(M)Nv=0$, since $Cv=0$. The $B(M)$ span
+$H$, so $Nv\in K_*$. Similarly, for $v\in\im B(M)$, preservation and
+$Cv\in U_*$ give $Nv\in U_*$; these images span $U_*$. Thus
+$NK_*\subset K_*$ and $NU_*\subset U_*$.
 If $K_*\ne0$ or $U_*\ne V$, an eigenvector of $N|_{K_*}$ or
 $N^T|_{U_*^\perp}$ is common to $W$; otherwise $B_1+B_2$ is invertible,
 contradicting singularity of $H$.
@@ -1843,9 +1925,11 @@ gives $\J_y=J_y$.
 Set $\TT=\J_xA-\J_{Ax}$ (so $\TT x=0$) and consider the irreducible
 locus
 \begin{equation}\label{eq:inc}
-    \mathcal X=\{(u,f):u\in R^\times,\ f=(c-Q(u,u))/u,\ c\in\kk\},
+    \mathcal X=\{(u,f):u\in R^\times,\ uf+Q(u,u)\in\kk 1\},
 \end{equation}
-on which $u^*\TT=c\,x^*(A-A^*)=0$. Scaling $(u,f)$ by $c^{-1/2}$ for
+where $c$ is the unique scalar with $uf+Q(u,u)=c1$. Thus
+$\mathcal X$ is parametrized by $(u,c)\in R^\times\times\kk$, and
+$u^*\TT=c\,x^*(A-A^*)=0$. Scaling $(u,f)$ by $c^{-1/2}$ for
 $c\ne0$ recovers the actual perturbation. By linearity of \eqref{eq:J}
 and Lemma~\ref{lem:C2}, identical failure of~(C3) on admissible data is
 equivalent to identical vanishing of the quotient discriminant of $\TT$
@@ -1935,8 +2019,14 @@ is square-free, ruling out a repeated linear root.
 quotient eigenvalues of $L_sG$ are those of $V_0^*L_sU_0$. Setting
 $\ker G=\spn{x,y}$ and $\ker G^*=\spn{x,w}$, singularity at a unit $s$
 has determinant $\phi(hx^2)\phi(hwy)-\phi(hxy)\phi(hwx)$ ($h=s^{-1}$),
-which is nonzero since $x$ is a unit. Hence every $V_0^*L_sU_0$ has a
-repeated root, so its traceless part is a linear space of nilpotents
+which is not identically zero as a polynomial in $h$. Indeed, putting
+$a=y/x$ and $b=w/x$, a zero identity would read
+$L(1)L(ab)=L(a)L(b)$ for every functional $L$ on $R$, since $x^2$ is a
+unit. On $L(1)=0$ this forces $L(a)L(b)=0$ identically, whereas neither
+factor vanishes identically, by independence of $x,y$ and of $x,w$.
+Thus for general $s$ the two nonzero quotient eigenvalues coincide;
+polynomial continuation gives the repeated-root identity for every
+$V_0^*L_sU_0$, and so its traceless part is a linear space of nilpotents
 and simultaneously upper-triangularizes:
 \begin{equation}\label{eq:triangular}
 G=ab'{}^*+hd^*,\qquad
@@ -2128,12 +2218,14 @@ holds for left kernels.
 \begin{proof}
 The annihilator $\{X\in W:Xe(B)=0\}$ has dimension at least two and
 lies in $F=0$; since $B$ lies on no other component, it lies in $L$.
-Hence the nonconstant rational kernel map on $\PP(L)$ (represented by a
-primitive adjugate column, with finite base locus) is constant along a
-line through a general point. Two lines for distinct values must meet
-in the base locus, so all general points lie on lines through finitely
-many base points on a fixed line. Thus a fixed representative $B_0$
-kills $e(B)$ generically; as $\rk B_0\ge2$ and $e(B)$ varies, the
+If the rational kernel map were constant, its image would be a common
+eigenline for $W$, already excluded. Otherwise its primitive adjugate
+coordinates have a finite base locus on $\PP(L)$, and its general
+fibers contain projective lines. Lines for distinct values meet only
+in that base locus. Fixing one fiber line, a general fiber line meets
+it at one fixed base point, since the family is irreducible and the
+base locus is finite. Thus these lines form a pencil through that point
+$[B_0]$, and $B_0$ kills $e(B)$ generically; as $\rk B_0\ge2$ and $e(B)$ varies, the
 kernels span the fixed plane $K=\ker B_0$.
 \end{proof}
 
@@ -2334,10 +2426,11 @@ If $\rk Q=4$, both $P$ and $Z$ are isomorphisms. On any ruling line of
 $\mathcal Q$, both blocks have rank one, and choosing primitive null
 vectors $l$ (left for $P$) and $v$ (right for $Z$) of degree at most
 one gives rank two whenever $lYv=0$, which always has a zero. Thus
-every line of a ruling carries a rank-two point; yet a totally
-isotropic subspace for a nondegenerate quaternary form has dimension at
-most two and cannot meet every line of a disjoint ruling,
-contradiction.
+every line of either ruling carries a rank-two point. The linear span
+of all rank-two points is totally isotropic, so its projectivization
+is a point or is contained in one ruling line. A point misses some
+ruling line, and a ruling line misses every other line of its own
+ruling. Both possibilities contradict the preceding conclusion.
 
 \subsection{Lines with both null vectors fixed}
 In the remaining case of Section~\ref{sec:fixed}, a general
@@ -2435,25 +2528,54 @@ unchanged by invertible changes of basis in each factor; in particular
 we may multiply all slices by an invertible matrix on either side and
 replace them by any basis of $W$. When $W$ contains an invertible
 matrix we normalize $I\in W$.
+For the subsequent branch arguments, a deficient mode is first disposed
+of by Theorem~\ref{thm:real443}, giving at most seven terms. Thus each
+slice map is injective and its parameter space is identified with its
+four-dimensional image. Every projective point of $W$ represents a
+nonzero matrix. Whenever four independent slices are chosen, this
+reduction has already been made.
+A real matrix is called \emph{simple} when its characteristic polynomial
+is square-free over $\mathbb C$; its eigenvalues need not be real.
+The independent proof of Theorem~\ref{thm:m2c-real} below does not use
+the deficient-mode reduction or Theorem~\ref{thm:real443}.
+
+\paragraph{Scope of the outlines.}
+The companion formalization cited in the introduction supplies the
+normal forms and certificates in Section~\ref{sec:real}; the terminal
+bounded-rank and border cases in Section~\ref{sec:elementary}; the
+simultaneous-spectra and division-space block calculations in
+Section~\ref{sec:division}; the support enumeration and alternative
+closures in Section~\ref{sec:nets}; the semidefinite block and
+repeated-family analyses in Section~\ref{sec:semidef}; the graded-module,
+Kronecker and quaternion-model calculations in Section~\ref{sec:mixed};
+and the moving-frame and exterior-locus classifications in
+Section~\ref{sec:ovaloid}. These steps are outlined, rather than proved
+in full, in the text. Their hypotheses and roles are stated at their
+uses below.
 
 \section{Complex \texorpdfstring{$2\times2$}{2 x 2} slice spaces and invariant planes}\label{sec:real}
 
-This section describes the proof of Theorem~\ref{thm:m2c-real}. Both of
+This section outlines Theorem~\ref{thm:m2c-real}; its complete proof,
+including the singular normal forms, decomposition certificates,
+two-frame construction and invariant-plane case analysis, is supplied
+by the companion formalization cited in the introduction. Both of
 its parts are used repeatedly below: a real slice space that commutes
 with a complex structure is a realified space of complex $2\times2$
 matrices, and invariant planes arise from eigenspaces of commuting
 operators. The proof of part~\textup{(i)} assembles four components, the
 last of which is part~\textup{(ii)}.
 \begin{enumerate}
-\item[(i)] \emph{Hat duality and singular reduction.}
+\item[(a)] \emph{Hat duality and singular reduction.}
 The sixteen products $L_{e_h}R_{e_k}$ of left and right multiplications
 by the basis quaternions $(e_0,e_1,e_2,e_3)=(1,i,j,k)$ form an orthogonal
 basis of $M_4(\mathbb R)$ with Frobenius Gram matrix $4I_{16}$. The
-resulting coordinate map $X\mapsto\widehat X$ (an orthogonal linear
-isomorphism of $M_4(\mathbb R)$ after scaling by $2$) satisfies
+coordinate map is defined by
+$X=\sum_{h,k}\widehat X_{hk}L_{e_h}R_{e_k}$.
+Then $X\mapsto2\widehat X$ is an orthogonal linear isomorphism,
+and the unscaled coordinate map satisfies
 \[
- \widehat{uv^T}=\tfrac14 J(L_{Jv}R_u)^T,
- \qquad J=\diag(1,-1,-1,-1),
+ \widehat{uv^T}=\tfrac14 C_{\HH}(L_{C_{\HH}v}R_u)^T,
+ \qquad C_{\HH}=\diag(1,-1,-1,-1),
 \]
 and therefore sends the cone of nonzero real rank-one matrices bijectively
 onto $\mathbb R_{>0}\cdot O^-(4)$, the cone of positively scaled
@@ -2461,15 +2583,18 @@ negative-determinant orthogonal matrices (using $-I_4\in\mathrm{SO}(4)$).
 Thus a real slice space $W\subset M_4(\mathbb R)$ has real rank at most eight
 if and only if $\widehat W$ lies in the span of eight elements of $O^-(4)$
 (Figure~\ref{fig:hat-duality}).
-Every four-space $W\subset M_2(\mathbb C)$ containing a nonzero singular
-matrix either splits via two singular slices with invertible sum (giving a
-real diagonalizable $4+4$ decomposition), lies in the $d=2$ invariant-plane
-stratum, or reduces to the singular $d=1$ normal form $W_{\mathrm{nf}}(f_1,f_2)$
-(including the residual space $W_0$ at $f_1=0$). Hat duality and complex
-outer-product doublets supply three explicit eight-term certificates
-covering all parameter regimes of $W_{\mathrm{nf}}(f_1,f_2)$ and $W_0$.
+For a four-space $W\subset M_2(\mathbb C)$ containing a nonzero singular
+matrix, the singular reduction either finds two singular slices with
+invertible sum, finds a fixed invariant complex line (a real plane),
+or reaches one of the remaining parameter families. The first case
+gives a real diagonalizable $4+4$ decomposition; the second uses
+component \textup{(d)}. In the remaining families, hat duality and pairs
+of real rank-one matrices obtained from complex outer products give
+eight-term certificates. The parameter families, exceptional values and
+three certificates are supplied in the formalization and are not
+defined or verified in this outline.
 
-\item[(ii)] \emph{Finsler--Calabi definite reduction and division spaces.}
+\item[(b)] \emph{Finsler--Calabi definite reduction and division spaces.}
 If $W\subset M_2(\mathbb C)$ is a division four-space (no nonzero real
 combination has zero complex determinant), the real and imaginary parts of
 $\det|_W$ form two real symmetric $4\times4$ quadratic forms with no common
@@ -2486,7 +2611,11 @@ six, hence the identity component. Transposition preserves the
 determinant, fixes the symmetric matrices and negates the skew ones, so
 it is a reflection and lies in the other component. Every
 determinant-preserving map is therefore $X\mapsto AXB$ or
-$X\mapsto AX^TB$ with $\det(AB)=1$. With this, every division four-space
+$X\mapsto AX^TB$ with $\det(AB)=1$. These maps preserve real tensor
+rank after realification. For transposition, with
+$C=\diag(1,-1,1,-1)$, one has
+$\operatorname{realify}_2(X^T)=C\operatorname{realify}_2(X)^TC$.
+With this, every division four-space
 is equivalent to the four-phase normal form
 \[
  \operatorname{span}_{\mathbb R}\{L_{e_j}R_{q_j}:0\le j\le 3\}
@@ -2494,21 +2623,24 @@ is equivalent to the four-phase normal form
 with nonzero complex right phases $q_j\in\mathbb C^\times\subset\mathbb H$.
 Any four nonzero complex phases are covered columnwise by two real orthogonal
 $4\times4$ quaternion frames, yielding an explicit eight-term real
-decomposition.
+decomposition. The phase normalization and construction of the two
+frames are supplied in full in the formalization.
 
-\item[(iii)] \emph{Real pencils and perturbation escape.} This is
+\item[(c)] \emph{Real pencils and perturbation escape.} This is
 Lemma~\ref{lem:real-pencil5}.
 
-\item[(iv)] \emph{Invariant planes.}
+\item[(d)] \emph{Invariant planes.}
 Normalizing an invertible slice to $I$ puts $W$ in block upper-triangular
 form $\smat{P&Y\\0&Z}$ with $P(I)=Z(I)=I_2$. Exhausting all real linear
 regimes of the $2\times2$ block maps $(P,Z)$---combining an explicit
 transpose-block certificate, equal and proportional full-block reductions,
 nonproportional invertible block pairs, and rank-deficient reductions driven
-by Lemma~\ref{lem:real-pencil5}---proves
-Theorem~\ref{thm:m2c-real}\textup{(ii)}. Applied to the $d=2$ singular
-stratum in $M_2(\mathbb C)$, this completes the proof of
-Theorem~\ref{thm:m2c-real}\textup{(i)}.
+by Lemma~\ref{lem:real-pencil5}---gives
+Theorem~\ref{thm:m2c-real}\textup{(ii)}. These block certificates and
+the exhaustive case split are supplied in the formalization. Applied
+to the invariant-line singular case in $M_2(\mathbb C)$, they complete
+Theorem~\ref{thm:m2c-real}\textup{(i)} independently of
+Theorem~\ref{thm:real443}.
 \end{enumerate}
 
 \begin{figure}[t]
@@ -2526,13 +2658,14 @@ Theorem~\ref{thm:m2c-real}\textup{(i)}.
     \arrow[u, hook]
 \end{tikzcd}
 \caption{Hat duality for realified $2\times2$ complex slice spaces. Under
-the orthogonal isomorphism $X \mapsto \widehat X$ in the quaternion basis
-$\{L_{e_h}R_{e_k}\}$, nonzero real rank-one matrices correspond
+the coordinate isomorphism $X\mapsto\widehat X$ in the quaternion
+basis $\{L_{e_h}R_{e_k}\}$, which is orthogonal after scaling by $2$,
+nonzero real rank-one matrices correspond
 bijectively to positively scaled negative-determinant orthogonal matrices
 $\mathbb R_{>0}\cdot O^-(4)$, reducing
 Theorem~\ref{thm:m2c-real}\textup{(i)} to spanning $\widehat W$ by eight
-elements of $O^-(4)$ (via two orthogonal frames in the division stratum
-and four doublet pairs in the singular $d=1$ stratum).}
+elements of $O^-(4)$. The two-frame construction and the singular
+certificates are supplied in the companion formalization.}
 \label{fig:hat-duality}
 \end{figure}
 
@@ -2667,6 +2800,9 @@ it lands in one of the other four branches. No branch depends on
 \section{Elementary reductions}\label{sec:elementary}
 
 The following conditions are tested throughout, in all three modes.
+We retain the standing non-deficiency reduction of Part~III; otherwise
+Theorem~\ref{thm:real443} already gives seven terms. In particular,
+under this reduction a contraction at a nonzero parameter cannot be zero.
 
 \begin{proposition}[Elementary reductions]\label{prop:elementary}
 A real $4\times4\times4$ tensor $T$ has $\Rk(T)\le8$ as soon as one of
@@ -2698,14 +2834,19 @@ Let $U\subset M_4(\mathbb R)$ be a three-dimensional space on which the
 determinant vanishes identically, and let $G\in M_4(\mathbb R)$ be
 arbitrary. Then $\Rk(U+\mathbb RG)\le8$.
 \end{theorem}
-\begin{proof}
+\begin{proof}[Proof outline]
 If every member of $U+\mathbb RG$ is singular,
-Proposition~\ref{prop:sing} applies, so let the fourth slice $G$ be
-invertible. If all members of $U$ have rank at most two, a member of
+Proposition~\ref{prop:sing} applies in its real form
+(Remark~\ref{rem:sing-real}), so let the fourth slice $G$ be invertible.
+If every member of $U$ has rank at most one, a basis of three rank-one
+matrices for $U$ and at most four terms for $G$ give seven terms.
+We may therefore assume that $U$ contains a member of rank at least two.
+If all its members have rank at most two, a member of
 rank two is normalized to $\diag(1,1,0,0)$; the minors of order three
 then show that every member of $U$ has zero lower right $2\times2$
-block, and these block forms are treated in the same way as the case
-below. We describe the main case, in which $U$ contains a member of rank
+block. The bounded-rank normal forms and their certificates with
+arbitrary $G$ are supplied in the formalization; this terminal case is
+omitted from the outline below. We describe the main case, in which $U$ contains a member of rank
 three. Normalize that member to
 $P=\diag(1,1,1,0)$ and write the other members as
 \[
@@ -2728,7 +2869,7 @@ $m=c_1^Tb_2=-c_2^Tb_1$, as in Table~\ref{tab:plane}.
 $c_1,c_2$. A change of basis of $\mathbb R^3$ and a scaling of the last
 coordinate bring the borders to the alternating form
 \[
- c(y)=(y_1,\,y_2,\,0),\qquad b(y)=(y_2,\,-y_1,\,0)^T ,
+ c(y)=(y_1,\,y_2,\,0)^T,\qquad b(y)=(y_2,\,-y_1,\,0)^T ,
 \]
 as in the family of matrices
 \[
@@ -2740,7 +2881,9 @@ determinant of the family is the product of two quadratic forms in $y$.
 It vanishes identically, so one of the two forms is zero.
 Either alternative, the second after transposing, puts $U$ in a form in
 which the kernel of $X(y)$ depends linearly on the parameters, as it
-does for the $3\times3$ skew-symmetric matrices.
+does for the $3\times3$ skew-symmetric matrices. The interior-block
+reduction, the two quadratic factors and the kernel formulas are part
+of the formal case analysis; they are not expanded here.
 
 \emph{Mixed pairing zero.} Then $c_i^Tb_j=0$ for all $i,j$, so the two
 row borders or the two column borders are linearly dependent: if
@@ -2785,19 +2928,14 @@ borders $c_i$ and the column borders $b_j$ of two members.}
 \label{tab:plane}
 \end{table}
 
-When $f_T$ vanishes identically one can argue more directly. Normalize a
-member of rank three and a border map of rank two as in the proof of
-Proposition~\ref{prop:sing}. On the three-space spanned by two further
-slices and the distinguished one, the determinant splits into two
-factors, and the vanishing of either gives the linearly varying kernel
-of the first row of Table~\ref{tab:plane}; no real eigenvalue or
-triangular form is needed.
+The identically singular case is already covered over $\mathbb R$ by
+Remark~\ref{rem:sing-real}; no real Jordan normal form is needed.
 
 \begin{proposition}[Curves of rank two]\label{prop:rank2curve}
 If infinitely many pairwise non-proportional members of $W$ have rank
 at most two, then $\Rk(W)\le8$.
 \end{proposition}
-\begin{proof}
+\begin{proof}[Proof outline]
 Let $U$ be the span of all members of rank at most two. If $U=W$, four
 independent members of rank at most two give eight terms. A member of
 rank at most one gives \textup{(E1)}, and two members of rank two with
@@ -2806,8 +2944,12 @@ vanishes on every line joining two points of the locus. If infinitely
 many points of the locus lie on one projective line, the $3\times3$
 minors, which are binary cubics on that line, vanish identically, so the
 line consists of matrices of rank at most two. The Kronecker form of
-such a pencil shows that $T$ has a rank-one contraction, an invariant
-plane, or a singular three-space in another mode. If each line contains
+such a pencil gives a rank-one contraction, an invariant plane with
+an invertible member, or a singular three-space in another mode. The
+real Kronecker cases and changes of mode are supplied in the
+formalization. An invariant-plane exit is used only with its
+invertible-member hypothesis; an identically singular mode is covered
+by Remark~\ref{rem:sing-real}. If each line contains
 finitely many points of the locus, then $\dim U=3$, and the lines from a
 fixed point of the locus to the others are infinitely many lines of the
 projective plane $\PP(U)$ on which the quartic $\det|_U$ vanishes. Hence
@@ -2824,9 +2966,6 @@ Every four-dimensional division space $W\subset M_4(\mathbb R)$
 satisfies $\Rk(W)\le8$.
 \end{theorem}
 
-Throughout Part~III a real matrix is called \emph{simple} if its
-characteristic polynomial is square-free, that is, if its four complex
-eigenvalues are distinct; they may be real or form complex pairs.
 Normalize $I\in W$. No member outside $\mathbb RI$ has a real
 eigenvalue, so the characteristic polynomial of every such member is a
 product of two irreducible real quadratics, and the member is simple
@@ -2852,7 +2991,11 @@ cyclic for $F$ with $u^*x\ne0$, and that the quotient cubic
 $\det(sI-T_x)/s$ has three distinct real roots. Then $\Rk(W)\le8$.
 \end{proposition}
 \begin{proof}
-The proof of Proposition~\ref{prop:abs} applies with two changes. The
+Choose real eigenvectors $r_i$ of $F$. Since $u$ is cyclic for $F$
+and the eigenspaces are nondegenerate for $\omega$, normalize them by
+$u^*r_i=1$. The spectral identities in Proposition~\ref{prop:abs} then
+hold without requiring disjoint spectra for $M$ and $F$.
+Its proof applies with two changes. The
 spectral data $R_u$, $\diag(d_i)$ and $p_0$ are real because $F$ is
 self-adjoint for $\omega$ with real simple spectrum. The lifting step at
 a simple root has an invertible Jacobian, so the implicit function
@@ -2885,34 +3028,47 @@ and $A$ is a simple root of $q_\omega$ exactly when $Q^M_A(\omega)=0$
 and $B^M_{A,D}(\omega)\ne0$. A three-dimensional division space
 containing $I$ is called a \emph{division triple}.
 
-Let $M$ be simple with spectral planes $E_1,E_2$. The singular members
-of $\Sigma_M$ are those vanishing on $E_1$ or on $E_2$. The computation
-in the proof of Lemma~\ref{lem:real-symmetrizer} shows that at such a
-form $Q^M_A$ is a positive multiple of the determinant of the block of
-$A$ from one spectral plane to the other. For a division triple
-$\spn{I,M,A}$ these two determinants are negative. Hence $Q^M_A$ is
-negative at the singular symmetrizers, and it is indefinite as soon as
-it takes a positive value.
+Let $M$ be simple with two nonreal conjugate pairs. Orient its spectral
+planes $E_1,E_2$ and choose coordinates so that
+\[
+ M=\mat{aI+bJ_2&0\\0&cI+dJ_2},\qquad
+ J_2=\mat{0&-1\\1&0},\qquad b,d>0,\quad(a,b)\ne(c,d).
+\]
+Every nonzero singular symmetrizer vanishes on exactly one spectral
+plane. In these oriented coordinates, the computation of
+Lemma~\ref{lem:real-symmetrizer} expresses $Q^M_A$ there as a positive
+factor times the determinant of the corresponding cross block of $A$;
+$Q^M_A(0)=0$.
+
+For a division triple $\spn{I,M,A}$ both cross-block determinants are
+negative. Identify the planes with $\mathbb C$ so that $xI+yM$ acts by
+$\lambda$ and $\varphi(\lambda)$, where $\varphi$ is an
+orientation-preserving real-linear automorphism. If $A_{21}v=0$ for
+$v\ne0$, choosing $\lambda=-(A_{11}v)/v$ gives a member killing
+$(v,0)$, a contradiction. Thus $\det A_{21}\ne0$. Fix $w\ne0$ in
+$E_2$. The second row of $(xI+yM+A)(v,w)=0$ gives
+$\lambda(v)=-\varphi^{-1}((A_{21}v+A_{22}w)/w)$, and the first becomes
+$H(v)=\lambda(v)v+A_{11}v+A_{12}w=0$. Its leading part is
+$-\varphi^{-1}(A_{21}v/w)v$. If $\det A_{21}>0$, it has winding number
+$2$ on large circles, so $H$ has a zero, again a contradiction.
+Interchanging the planes proves $\det A_{12}<0$ as well. Consequently
+$Q^M_A$ is negative at every nonzero singular symmetrizer and is
+indefinite whenever it takes a positive value.
 
 \begin{proposition}[Simple roots]\label{prop:simple-root}
 Let $W=\spn{I,M,A,D}\subset M_4(\mathbb R)$ with $M$ simple and
 $\spn{I,M,A}$ a division triple. If $Q^M_A(\omega)=0$ and
 $B^M_{A,D}(\omega)\ne0$ for some $\omega\in\Sigma_M$, then
-$\Rk(W)\le8$. The same holds when $\spn{I,M,A}$ is only assumed to have
-finitely many projective zeros of the determinant, all of rank three,
+$\Rk(W)\le8$. The same holds for a simple $M$ with two nonreal conjugate pairs when
+$\spn{I,M,A}$ is only assumed to have finitely many projective zeros of the determinant, all of rank three,
 provided the two blocks of $A$ between the spectral planes of $M$ are
 invertible.
 \end{proposition}
-\begin{proof}
+\begin{proof}[Proof outline]
 By the remark above $\omega$ is nonsingular, and the hypothesis says
 that $A$ is a simple root of the binary Pfaffian $q_\omega$. We apply
 Proposition~\ref{prop:real-abs}. In a basis adapted to the spectral
-planes,
-\[
- M=\mat{aI+bJ_2&0\\0&cI+dJ_2},\qquad J_2=\mat{0&-1\\1&0},\qquad b,d>0,
- \quad (a,b)\ne(c,d),
-\]
-and the symmetrizers are the block matrices
+planes as above, the symmetrizers are the block matrices
 $\smat{X&Y\\Y&-X}\oplus\smat{Z&T\\T&-Z}$. The perturbation vector $u$ is
 taken near the real null cone of $\omega$. One shows that for every
 nonzero skew matrix $S$ some cyclic null vector has a nonzero value of a
@@ -2921,12 +3077,16 @@ factor and the Pfaffian data are covariant under the changes of slice
 $M\mapsto(\alpha M+\beta I)(\gamma M+\delta I)^{-1}$,
 $\omega\mapsto\omega(\gamma M+\delta I)^{-1}$. After such a change the
 two real spectra required by Proposition~\ref{prop:real-abs} are
-present. The verification, and its extension to finitely many zeros of
-rank three, are part of the formalization.
+present. The residual-cubic polynomial, its nonvanishing on the null
+cone, the fractional-linear parameters and the inequalities for both
+simple spectra are supplied in the formalization. They are not proved
+in this outline. The finite-zero extension also uses the explicitly
+stated cross-block invertibility hypothesis.
 \end{proof}
 
 \subsection{Proof of Theorem \ref{thm:division}}
 
+\begin{proof}[Proof outline]
 \emph{A simple member.} Let $M$ be simple, $W=\spn{I,M,A,D}$, and drop
 the superscript $M$. The discriminant of $q_\omega$ is four times
 \[
@@ -2936,37 +3096,55 @@ If $\Delta_M(\omega)>0$ for some $\omega$, the binary form $q_\omega$
 has a simple real root, and Proposition~\ref{prop:simple-root} applies
 after a change of basis of $\spn{A,D}$; every three-dimensional subspace
 of $W$ through $I$ is a division triple. Suppose
-$\Delta_M\le0$ on $\Sigma_M$. Then either $Q_{sA+tD}\le0$ on $\Sigma_M$
-for all $s,t$, or after a change of basis of $\spn{A,D}$ one has
+$\Delta_M\le0$ on $\Sigma_M$. If $Q_X\le0$ on $\Sigma_M$ for every
+$X\in\spn{A,D}$, we are in the first case below. Otherwise rename a
+member with a positive value as $A$; then $Q_A$ is indefinite, since it
+is negative at nonzero singular symmetrizers. On the real zeros of
+$Q_A$ the inequality $B_{A,D}^2\le Q_AQ_D$ gives $B_{A,D}=0$. These
+zeros are Zariski dense in the complex quadric, so
+$B_{A,D}=\beta Q_A$ for a constant $\beta$. Now
+$Q_A(Q_D-\beta^2Q_A)\ge0$, so $Q_D-\beta^2Q_A$ vanishes on the real
+zeros of $Q_A$ and equals $\gamma Q_A$, with $\gamma\ge0$.
+If $\gamma=0$, then $Q_{D-\beta A}=0$ identically, impossible for the
+division triple $\spn{I,M,D-\beta A}$ by the strict negativity above.
+If $\gamma>0$, replacing $D$ by $(D-\beta A)/\sqrt\gamma$ gives
 $Q_A=Q_D$ and $B_{A,D}=0$ identically. The second alternative is
 incompatible with the division property. In the first, nonpositivity of
 all Pfaffian forms forces every member of $W$ to commute with the
 complex structure $J_2\oplus(-J_2)$, and
-Corollary~\ref{cor:central} applies.
+Corollary~\ref{cor:central} applies. These last two structural
+implications are block calculations supplied in the formalization;
+they are not derived from the quadratic inequality alone.
 
 \smallskip\noindent\emph{Everywhere repeated spaces.}
 On the traceless members put $n(X)=-\tr(X^2)/4$. The characteristic
 polynomial of $rI+X$ is $((z-r)^2+n(X))^2$, so $n>0$ away from zero and
 $(X^2+n(X)I)^2=0$. If $X^2=-n(X)I$ for all traceless $X$, an orthonormal
 basis for $n$ consists of three anticommuting complex structures
-$i,j,k$; the product $ijk$ is a central involution and equals $\pm I$,
+$i,j,k$; the product $ijk$ is an involution commuting with $W$.
+Its eigenspaces are $W$-invariant, and a division four-space has no
+proper nonzero invariant subspace: for $v\ne0$ the injective map
+$X\mapsto Xv$ from $W$ is onto $\mathbb R^4$. Hence $ijk=\pm I$,
 so $W$ is conjugate to left multiplication by the quaternions, which is
 a realified complex space. Otherwise some traceless $X$ with $n(X)=1$
 has $X^2+I\ne0$ and is conjugate to
 \[
- X_d=\mat{J_2&I_2\\0&J_2}.
+ X_{\mathrm{def}}=\mat{J_2&I_2\\0&J_2}.
 \]
 The trace and determinant identities, extended to complex parameters,
-then determine the remaining slices up to the centralizer of $X_d$: $W$
+then determine the remaining slices up to the centralizer of $X_{\mathrm{def}}$: $W$
 is equivalent to one of two families with parameters
 $c<-\tfrac14$ and $d\in\mathbb R$. For each of them the binary Pfaffian
-at an explicit symmetrizer has a simple positive root, and
+at an explicit symmetrizer has a simple real root, and
 Proposition~\ref{prop:real-abs} applies with a cyclic vector on the null
 cone of the symmetrizer. There is a second argument: after a change of
 modes the slices intertwine two matrices $N,N'$ whose squares are
 $(1+4c-4d^2)I$, a negative multiple of $I$, so the new slice space is
 equivalent to a realified space of complex $2\times2$ matrices and
-Theorem~\ref{thm:m2c-real}\textup{(i)} applies. \qed
+Theorem~\ref{thm:m2c-real}\textup{(i)} applies. The two parameter
+families, coverage, absorption data and intertwiners are supplied in
+the formalization; these finite verifications are omitted here.
+\end{proof}
 
 \smallskip
 The quaternions are thus the only division four-spaces in which no
@@ -2984,17 +3162,21 @@ $Q^M_X$ and $B^M_{X,Y}$ of Section~\ref{sec:division}.
 \subsection{Nets and the simple-root alternative}
 
 \begin{definition}[Pfaffian net]\label{def:net}
-The \emph{Pfaffian net} of $W$ at $M$ is the span $\mathcal N_M$ of the
-forms $B^M_{X,Y}$, $X,Y\in W$. The space $W$ has a \emph{persistent
-Pfaffian net} if $\dim\mathcal N_M\le1$ for all $M$ in a nonempty open
-subset of $W$.
+For a cyclic member $M\in W$, the \emph{Pfaffian net} is the span
+$\mathcal N_M$ of the quadratic forms $B^M_{X,Y}$ on $\Sigma_M$, where
+$X,Y\in W$. It is \emph{persistent} if $\dim\mathcal N_M\le1$ on a
+nonempty Euclidean open subset of cyclic members of $W$.
 \end{definition}
 
 When $W=\spn{I,M,A,D}$ and $\dim\mathcal N_M\le1$, there are a binary
-quadratic form $\kappa_M$ and a form $\tau_M$ on $\Sigma_M$ with
+quadratic form $\kappa_M$ and a quadratic form $\tau_M$ on $\Sigma_M$ with
 $Q^M_{sA+tD}=\kappa_M(s,t)\,\tau_M$. The binary Pfaffian $q_\omega$ of
 Section~\ref{sec:absorb} is then $\tau_M(\omega)\kappa_M$ for every
-$\omega$, so its roots do not move with $\omega$.
+$\omega$, so its roots do not move with $\omega$. For $\kappa_M$,
+``hyperbolic'', ``definite'' and ``parabolic'' mean a nondegenerate
+indefinite binary form, a definite binary form and a nonzero rank-one
+binary form, respectively. The dimension of $\mathcal N_M$ is a
+separate quantity.
 
 \begin{lemma}[Proportionality]\label{lem:proportional}
 Let $\tau$ be an indefinite real quadratic form and $\sigma$ a real
@@ -3012,8 +3194,8 @@ together with their sums with the points above.
 \end{proof}
 
 \begin{proposition}[Simple root or persistent net]\label{prop:dichotomy}
-Let $W\subset M_4(\mathbb R)$ contain $I$ and a division triple
-$\spn{I,M,A}$ with $M$ simple. Then $\Rk(W)\le8$ or $W$ has a persistent
+Let $W\subset M_4(\mathbb R)$ be four-dimensional, contain $I$ and a
+division triple $\spn{I,M,A}$ with $M$ simple. Then $\Rk(W)\le8$ or $W$ has a persistent
 Pfaffian net.
 \end{proposition}
 \begin{proof}
@@ -3039,7 +3221,9 @@ point where $Q^M_A\ne0$ shows that $c(s)\to c_0$ as $s\to0$, so
 $1-sc(s)\ne0$ for small $s\ne0$ and $Q^M_D=d_0Q^M_A$.
 Hence $\dim\mathcal N_M\le1$. The hypotheses on $(M,A)$ hold on an open
 set of pairs, and the Pfaffian forms depend continuously on them, so the
-net is persistent.
+net is persistent. On a cyclic-coordinate chart the net-dimension
+condition is polynomial; Lemma~\ref{lem:propagation} extends it beyond
+this Euclidean open set.
 \end{proof}
 
 \subsection{Rigidity for irreducible determinants}
@@ -3087,10 +3271,16 @@ $R^T\omega R=\diag(\omega_1,\dots,\omega_4)$ is diagonal, and
 $R^TS_\omega(X)R=\diag(\omega_i)x-x^T\diag(\omega_i)$. Expanding the
 Pfaffian,
 \begin{equation}\label{eq:sixminor}
- Q^M_X(\omega)=\det(R)^{-1}\sum_{i<j}\pm\,\omega_i\omega_j\,m_{ij}(x),
- \qquad m_{ij}(x)=x_{ik}x_{jl}-x_{il}x_{jk},
+\begin{aligned}
+ Q^M_X(\omega)=\det(R)^{-1}\bigl(&-\omega_1\omega_2m_{12}
+ +\omega_1\omega_3m_{13}-\omega_1\omega_4m_{14}\\
+ &-\omega_2\omega_3m_{23}+\omega_2\omega_4m_{24}
+ -\omega_3\omega_4m_{34}\bigr),
+ \qquad m_{ij}=x_{ik}x_{jl}-x_{il}x_{jk}.
+\end{aligned}
 \end{equation}
-where $\{k,l\}$ is the complement of $\{i,j\}$. Only the twelve
+Here $i<j$ and $k<l$ are complementary indices in
+$\{1,2,3,4\}$. Only the twelve
 off-diagonal entries of $x$ occur. Write $p(X)\in\mathbb C^{12}$ for
 them; $p(X)=0$ exactly when $X\in\mathbb C[M]$. Let
 $m\colon\mathbb C^{12}\to\mathbb C^6$ be the quadratic map of the six
@@ -3107,7 +3297,7 @@ column $c$ vanish. A point that is not the off-diagonal part of a
 rank-one matrix lies in at most one $\mathrm{Block}_c$ and in at most one
 $\mathrm{Cross}_c$.
 \end{lemma}
-\begin{proof}
+\begin{proof}[Proof outline]
 On a fixed support each minor equation is violated, void, or a binomial
 equation on a torus. The supports are finitely many, and on those not
 contained in a cross or a block the binomial equations have exactly the
@@ -3186,13 +3376,19 @@ of rank at most one.
 Complex conjugation acts on eigen-coordinates by
 $x_{ij}\mapsto\overline{x_{\sigma i\,\sigma j}}$, where $\sigma$
 exchanges the two complex indices. Let $p(P)$ be the off-diagonal part
-of $uv^T$. If the bipartite graph of the support is connected, the pair
-$(u,v)$ is determined up to scaling $(cu,v/c)$, so $uv^T$ is invariant
-under conjugation and $\rho=R(uv^T)R^{-1}$ is real. Then $P-\rho$ is
-real and diagonal in eigen-coordinates, so it lies in $\mathbb R[M]$.
-The only disconnected supports are $\{(a,b),(b,a)\}$, and invariance
-forces $\{a,b\}$ to be the two real or the two complex indices; in both
-cases an invariant choice of $(u,v)$ exists.
+of $uv^T$. If $p(P)=0$, take $\rho=0$. Otherwise, if $v$ is a
+multiple of $e_b$, the entry $u_b$ does not enter $p(P)$, so replace it
+by zero; likewise replace $v_a$ by zero if $u$ is a multiple of $e_a$.
+Let $I,K$ be the supports of the resulting $u,v$, and form the
+bipartite graph on $I\sqcup K$ with edges $(i,j)$ for $i\ne j$.
+If it is connected, $(u,v)$ is determined by $p(P)$ up to scaling
+$(cu,v/c)$, so $uv^T$ is conjugation-invariant and
+$\rho=R(uv^T)R^{-1}$ is real. Then $P-\rho$ is real and diagonal in
+eigen-coordinates, hence lies in $\mathbb R[M]$.
+After the replacement the graph is disconnected only for
+$I=K=\{a,b\}$, with support $\{(a,b),(b,a)\}$. Invariance forces
+$\{a,b\}$ to be the two real or the two complex indices; in either
+case an invariant choice of $(u,v)$ exists.
 \end{proof}
 
 \begin{lemma}[Polar system]\label{lem:polar}
@@ -3374,7 +3570,10 @@ terms in the definite case. Propagation allows the persistent structure
 to be read at a member with two real eigenvalues, where $\mathbb R[M]$
 costs only five.
 
-Table~\ref{tab:kappa} does not list every exit of the formal proof. The
+\begin{remark}[Proof of record]
+The companion formal proof is the proof of record for
+Theorem~\ref{thm:K}; Steps 0--3 present its geometric organization.
+Table~\ref{tab:kappa} does not list every exit of that proof. The
 formal statement is a list of eight regimes, each of which gives eight
 terms: a four-root line; operators $\operatorname{ad}_X$ of rank at most
 one; a centralizer of dimension three; a matrix outside $\mathbb RI$
@@ -3389,6 +3588,7 @@ closes the configurations that then remain directly: a block at a real
 index gives a common real eigenvector and \textup{(E1)}, and a block or
 a cross at a complex index is, by conjugation, again the off-diagonal
 part of a rank-one matrix.
+\end{remark}
 
 \section{Semidefinite four-spaces}\label{sec:semidef}
 
@@ -3398,13 +3598,13 @@ If $f_T$ is semidefinite, then $\Rk(T)\le8$.
 
 Multiplying all slices on the left by $\diag(-1,1,1,1)$ changes the sign
 of $f_T$ and preserves the rank, so let $f=f_T\ge0$. If $f=0$ identically
-use \textup{(E3)}; if $f$ has no real zero use
+use \textup{(E3)}; if $f$ has no nonzero real zero, use
 Theorem~\ref{thm:division}. We assume from now on that $f\ge0$ has a
-real zero and a positive value, that $I\in W$, and that none of
+nonzero real zero and a positive value, that $I\in W$, and that none of
 \textup{(E1)}, \textup{(E3)}, \textup{(E4)} holds in any mode; call such
 a space \emph{nondegenerate}. The characteristic polynomial of a member
 is a nonnegative monic quartic, hence of one of three kinds: a square
-$(z^2+\alpha z+\beta)^2$; a product $(z-r)^2g(z)$ with $g>0$; or a
+$(z^2-2\alpha z+\beta)^2$; a product $(z-r)^2g(z)$ with $g>0$; or a
 product of two distinct irreducible quadratics. We call $W$
 \emph{everywhere repeated} if the first kind occurs for every member.
 
@@ -3458,7 +3658,7 @@ of rank three exist and one of the last two geometric cases applies.}
 Let $W$ be nondegenerate with $f\ge0$, not everywhere repeated, and with
 a persistent Pfaffian net. Then $\Rk(W)\le8$.
 \end{proposition}
-\begin{proof}
+\begin{proof}[Proof outline]
 We write $C(v)=[T_1v,\dots,T_4v]$ for the contraction of the tensor
 with a vector $v$ in the column mode, so that $\det C(v)$ is the
 determinant quartic of that mode, and $X(x)=\sum_kx_kT_k$ for the
@@ -3488,9 +3688,11 @@ whenever $\det C(v)=0$. If every column of the adjugate vanishes on the
 zeros of $g$, these zeros are infinitely many pairwise non-proportional
 points of rank at most two in the column mode, which is \textup{(E4)}.
 Otherwise choose a zero $v_0$ of $g$ at which $\Phi$ and the gradient of
-$g$ do not vanish and for which $X(\Phi(v_0))$ has rank three; the
-finitely many members of rank at most two are avoided by a further
-polynomial condition. For all $v$ we have
+$g$ do not vanish and for which $X(\Phi(v_0))$ has rank three.
+Indeed, if $X(\Phi(v))$ is proportional to one of the finitely many
+rank-two members $P$, then $v\in\ker P$. A three-dimensional smooth
+patch of the hypersurface cannot be covered by finitely many such
+two-dimensional kernels. For all $v$ we have
 $X(\Phi(v))v=\det C(v)\,e_j$, and the right side has zero derivative at
 $v_0$ along a tangent vector $w$ of the hypersurface, because $g$
 divides $\det C$. Differentiating gives
@@ -3503,10 +3705,15 @@ zero of $f$ is a zero of all its partial derivatives. But $f$ is
 square-free, so no irreducible factor of $f$ divides all partial
 derivatives of $f$, and the common zeros of $f$ and its partial
 derivatives form an algebraic set of dimension at most two, which
-contains no three-dimensional set. This proves the claim. By nondegeneracy $\det C$
-is not zero and has no real linear factor. A quartic with these
-properties has constant sign and vanishes identically on at most
-finitely many planes $K_1,\dots,K_n$.
+contains no three-dimensional set. This proves the claim. By
+nondegeneracy $\det C$ is nonzero and has no real linear factor, and
+no real irreducible factor of $\det C$ changes sign. Thus $\det C$ is
+semidefinite. If it is irreducible over $\mathbb R$, its real zeros
+lie in its singular locus, of projective dimension at most one, so it
+contains only finitely many projective lines. Otherwise its real
+irreducible factors are semidefinite quadratics; their zero sets are
+their radicals, of dimension at most two. In either case $\det C$
+vanishes identically on only finitely many vector planes $K_1,\dots,K_n$.
 
 \emph{Three exits.}
 By nondegeneracy there are finite sets $R_2$, $B_2$, $A_2$ containing,
@@ -3550,9 +3757,14 @@ vector is a point of $B_2$ or $A_2$ that is not cyclic for $M$ or its
 transpose, which is excluded on $U$.
 Second, a nonzero member of $\spn{I,M}$ is invertible, so every point of
 $R_2$ lies in the hyperplane $\spn{I,M,A_\theta}$ for exactly one
-$\theta$ modulo $\pi$. Choose $\theta_0$ different from these finitely
-many angles. Then $\spn{I,M,A_{\theta_0}}$ has only finitely many
-projective zeros of $f$, all of rank three, and this gives a sign
+$\theta$ modulo $\pi$. Since $f$ is square-free and semidefinite, its
+projective real zero set lies in an algebraic set of dimension at most
+one. Exclude also every hyperplane of this pencil containing a curve
+component of that set with infinitely many real points. There are only
+finitely many: distinct hyperplanes meet in $\PP\spn{I,M}$, where the
+determinant has no real zero. Choose $\theta_0$ outside both finite
+sets. Then $\spn{I,M,A_{\theta_0}}$ has finitely many projective zeros,
+all of rank three, and this gives a sign
 condition \textup{(F1)} on the determinants of the two cross blocks of
 $A_{\theta_0}$.
 Third, the constant sign of $\det C$, evaluated on $E_1$ and $E_2$,
@@ -3561,7 +3773,10 @@ neither of which is one of the planes $K_i$, gives a sign condition
 Finally, $f\ge0$ on $\spn{I,M,A_{\theta_0}}$ together with
 \textup{(F1)} and \textup{(F2)} produces, by an explicit computation in
 the block coordinates, a nonzero member of rank at most two in
-$\spn{I,M,A_{\theta_0}}$. This contradicts the choice of $\theta_0$.
+$\spn{I,M,A_{\theta_0}}$. This contradicts the choice of $\theta_0$. The precise cross-block
+sign conditions \textup{(F1)}, \textup{(F2)} and the resulting rank-two
+matrix are supplied in the formalization; they are not computed in
+this outline.
 
 \emph{Parabolic.} One real direction $P_0=g(M)+ab^T$ has $Q^M_{P_0}=0$.
 No nonzero member has rank one, and $f\ge0$ on $\spn{I,M,P_0}$; a
@@ -3573,18 +3788,23 @@ scaling, with kernels $L_1,\dots,L_n$. For each $j$ the members of $W$
 that leave $L_j$ invariant form a linear subspace $W_j$, and
 $U\subset W_1\cup\dots\cup W_n$. A finite union of proper subspaces
 contains no nonempty open set, so some $W_j=W$, and the plane $L_j$ is
-invariant under $W$: this is \textup{(E5)}.
+invariant under $W$: this is \textup{(E5)}. The parabolic rank-two
+construction used above is likewise a formal block calculation omitted
+here.
 \end{proof}
 
 \subsection{Everywhere repeated spaces}
 
 \begin{proposition}\label{prop:er}
-Let $W\subset M_4(\mathbb R)$ contain $I$ and suppose every member has
-characteristic polynomial $(z^2+\alpha z+\beta)^2$. Then $\Rk(W)\le8$.
+Let $W\subset M_4(\mathbb R)$ have dimension at most four and contain
+$I$. Suppose every member has characteristic polynomial
+$(z^2-2\alpha z+\beta)^2$, with $\alpha,\beta$ depending on the
+member. Then $\Rk(W)\le8$.
 \end{proposition}
-\begin{proof}
-On the traceless members put $n(X)=-\tr(X^2)/4$. The characteristic
-polynomial of $rI+X$ is $((z-r)^2+n(X))^2$, so
+\begin{proof}[Proof outline]
+If $\dim W\le3$, apply Theorem~\ref{thm:real443}; hence take $W$
+four-dimensional. On its traceless members put $n(X)=-\tr(X^2)/4$.
+The characteristic polynomial of $rI+X$ is $((z-r)^2+n(X))^2$, so
 \[
  f(rI+X)=(r^2+n(X))^2,\qquad (X^2+n(X)I)^2=0 .
 \]
@@ -3606,7 +3826,7 @@ definite and $W$ is a division space, treated in
 Theorem~\ref{thm:division}.
 
 \emph{A defective member.} Otherwise some traceless member of positive
-norm is not semisimple and is conjugate to $X_d=\smat{J_2&I_2\\0&J_2}$.
+norm is not semisimple and is conjugate to $X_{\mathrm{def}}=\smat{J_2&I_2\\0&J_2}$.
 Write the members of $W$ in $2\times2$ blocks in this basis and let
 $\pi$ send a member to the part of its lower left block that
 anticommutes with $J_2$; let $\rho\in\{0,1,2\}$ be the rank of $\pi$.
@@ -3616,7 +3836,7 @@ is uniquely $\operatorname{conf}(z)+\operatorname{anti}(z')$, and the
 second summand is its part anticommuting with $J_2$.
 
 If $\rho=0$ the identities $(X^2+n(X)I)^2=0$ make the lower left
-blocks vanish, so the first two coordinates span an invariant plane. If $\rho=1$ choose a basis $I,X_d,Y,D$ of $W$
+blocks vanish, so the first two coordinates span an invariant plane. If $\rho=1$ choose a basis $I,X_{\mathrm{def}},Y,D$ of $W$
 with $\pi(D)=0$ and $\pi(Y)$ a fixed nonzero matrix. Let
 $\operatorname{conf}(e)$ be the conformal part of the upper left block
 of $Y$. The trace and determinant identities force the diagonal blocks
@@ -3630,12 +3850,16 @@ block of $D$. If $\rho=2$, the identities
 \]
 for the traceless members, solved in the complex coordinates
 $\operatorname{conf}$, $\operatorname{anti}$ on the blocks, give a
-polynomial family $\spn{I,X_d,Y_1,Y_i}$ with parameters
+polynomial family $\spn{I,X_{\mathrm{def}},Y_1,Y_i}$ with parameters
 $a,c\in\mathbb C$ and $w\in\mathbb R$, and two exceptional families,
 indexed by a sign $\eps=\pm1$, with real parameters $c,d$. The
 exceptional families are those of Section~\ref{sec:division}, now for
 all real $c,d$; put $\delta=1+4c-4d^2$.
-Table~\ref{tab:er} lists the cases and the test that separates them.
+Table~\ref{tab:er} records the cases. Their normal-form matrices,
+parameter constraints and certificates are supplied in the
+formalization and are not defined in full here. The outline continues
+after the table and is completed after
+Proposition~\ref{prop:double-jordan}.
 \end{proof}
 
 \begin{table}[t]
@@ -3653,7 +3877,7 @@ $1$ & $|\delta_1|=1$ and $|e|=\tfrac12$ & linear factor in the column
  mode \textup{(E3)}\\
 $1$ & $|\delta_1|=1$ and $|e|\ne\tfrac12$; two families, by a sign &
  Proposition~\ref{prop:real-abs}, triangular residual\\
-$2$ & $\spn{I,X_d,Y_1,Y_i}$ with $a,c\in\mathbb C$, $w\in\mathbb R$
+$2$ & $\spn{I,X_{\mathrm{def}},Y_1,Y_i}$ with $a,c\in\mathbb C$, $w\in\mathbb R$
  & Proposition~\ref{prop:double-jordan};
  Proposition~\ref{prop:real-abs} on exceptional strata\\
 $2$ & exceptional families, $\delta<0$
@@ -3670,6 +3894,7 @@ $\eps=+1$ and to the column mode for $\eps=-1$.}
 \label{tab:er}
 \end{table}
 
+\begin{proof}[Continuation of the outline of Proposition~\ref{prop:er}]
 For $\rho=1$ with $|\delta_1|=1$ and $|e|\ne\tfrac12$ the two families
 are closed by Proposition~\ref{prop:real-abs} with explicit data, for
 which the residual operator is triangular. For $\rho=2$ consider first
@@ -3681,10 +3906,15 @@ realified space of complex $2\times2$ matrices and
 Theorem~\ref{thm:m2c-real}\textup{(i)} applies, as in
 Section~\ref{sec:division}. If $\delta\ge0$, including $\delta=0$, the
 new slice space contains an invertible member and maps an explicit real
-two-plane, with a basis depending on $\sqrt\delta$, into another real
-two-plane, and Theorem~\ref{thm:m2c-real}\textup{(ii)} applies. Most of the remaining case $\rho=2$ is carried by
+two-plane into another real two-plane, and
+Theorem~\ref{thm:m2c-real}\textup{(ii)} applies. For $\delta>0$ the
+plane bases use $\sqrt\delta$; at $\delta=0$ their independence is
+verified separately in the formalization, rather than inferred by
+substitution into the positive-parameter bases. Most of the remaining case $\rho=2$ is carried by
 the following absorption statement, which avoids root counting for the
-perturbed slice.
+perturbed slice. Its exceptional parameter strata are closed by
+explicit absorption data in the formalization.
+\end{proof}
 
 \begin{proposition}[Double Jordan absorption]\label{prop:double-jordan}
 Let $W=\spn{I,M,A,D}$, let $\omega$ be a real invertible symmetric
@@ -3749,9 +3979,15 @@ is $R(h)/(h\sigma)$. This factor is unbounded as $h\to0$, so continuity
 is used for $R(h)$ only: the quotient cubic of $R(h)$ has three distinct
 nonzero real roots for small $h>0$, and the roots of the quotient cubic
 of $R(h)/(h\sigma)$ are these divided by the nonzero number $h\sigma$. The
-remaining hypotheses of Proposition~\ref{prop:real-abs} follow from the
-assumptions on $S_\omega(A)$ and $B^M_{A,D}$.
+cyclicity conditions persist as well: $u_1$ and $v$ are cyclic for
+$F_h$ at $h=0$, so they remain cyclic for small $h>0$; nonzero
+rescaling gives cyclicity of $u$ and $x_h$. The remaining hypotheses
+of Proposition~\ref{prop:real-abs} follow from the assumptions on $S_\omega(A)$ and $B^M_{A,D}$.
 \end{proof}
+
+Together with the formal parameter coverage and exceptional
+certificates specified above, Proposition~\ref{prop:double-jordan}
+completes the outline of Proposition~\ref{prop:er}.
 
 \subsection{Finitely many zeros, double points and two vertices}
 
@@ -3761,7 +3997,8 @@ with finitely many projective zeros. Then $\Rk(W)\le8$ or $W$ has a
 persistent Pfaffian net.
 \end{proposition}
 \begin{proof}
-Finitely many rays are avoided by a three-dimensional subspace through
+Finitely many projective points are avoided by a three-dimensional
+subspace through
 $I$, which is then a division triple. Simple members are dense by
 Lemma~\ref{lem:squarefree}. Apply Proposition~\ref{prop:dichotomy}.
 \end{proof}
@@ -3771,7 +4008,7 @@ Let $W$ be nondegenerate with $f\ge0$ and not everywhere repeated, and
 let $p$ be a zero of rank three that is not a vertex. Then $\Rk(W)\le8$
 or $W$ has a persistent Pfaffian net.
 \end{proposition}
-\begin{proof}
+\begin{proof}[Proof outline]
 Since $f\ge0$ and $f(p)=0$, the gradient of $f$ vanishes at $p$:
 \[
  f(p+tx)=a_2(x)t^2+a_3(x)t^3+a_4(x)t^4,\qquad a_4=f .
@@ -3803,12 +4040,26 @@ projective zeros of $f$, all of rank three. Both conditions on the
 hyperplane are open, so the same holds for every nearby hyperplane
 through $x_0$.
 
-On such a hyperplane $\spn{I,M,A}$ the second part of
-Proposition~\ref{prop:simple-root} applies at every simple root of the
-binary Pfaffian, and at a three-space through a double zero of rank
-three the Pfaffian forms $Q^M_X$ cannot all be nonpositive. The proof
-of Proposition~\ref{prop:dichotomy} therefore applies on the open set of
-such hyperplanes.
+The finite-zero verification in the formalization includes the
+following additional step. Write a chosen hyperplane as
+$\spn{I,P,Y}$ and put $M_s=P+sY$. For the kernel vector $k$ of each
+of its finitely many singular members, a nonzero minor polynomial in
+$s$ ensures independence of $k,M_sk,M_s^2k$ outside a finite set.
+A singular cross block of $Y$ relative to the spectral planes of a
+simple $M_s$ would give a singular member with kernel in one such
+plane, contradicting this independence. Thus both cross blocks are
+invertible outside those finite exceptional parameters. Their
+invertibility and simplicity persist on a nonempty Euclidean open set
+of nearby triples.
+
+The same formal verification uses the ordinary rank-three double zero
+to produce, among these good simple triples, a Pfaffian form with a
+positive value. The finite-zero part of
+Proposition~\ref{prop:simple-root} now applies with its cross-block
+hypotheses satisfied; the proportionality argument of
+Proposition~\ref{prop:dichotomy} gives eight terms or a persistent net.
+The minor nonvanishing and the double-zero block calculation just
+invoked are supplied in the formalization, not proved in this outline.
 \end{proof}
 
 \begin{proposition}[Two vertices]\label{prop:two-cone}
@@ -3816,7 +4067,7 @@ Let $W$ be nondegenerate with $f\ge0$ and not everywhere repeated, and
 suppose two independent zeros of rank three are vertices of $f$. Then
 $\Rk(W)\le8$ or $W$ has a persistent Pfaffian net.
 \end{proposition}
-\begin{proof}
+\begin{proof}[Proof outline]
 Normalize the first vertex to $P=\diag(1,1,1,0)$ and write the members
 of a complement as in Lemma~\ref{lem:border}, with borders $b(y),c(y)$
 linear in $y\in\mathbb R^3$. The lemma gives $d=0$, $c^Tb=0$ and
@@ -3855,11 +4106,14 @@ then $\Rk(T)\le8$.
 \end{theorem}
 
 Let $v$ be a vertex and $P=X(v)$. Then $f(v)=f(0)=0$, so $P$ is
-singular. A vertex of rank at most one is \textup{(E1)}.
+singular. If $P=0$, the slices are dependent and
+Theorem~\ref{thm:real443} applies; a vertex of rank one is
+\textup{(E1)}.
 
 \begin{lemma}[Vertices of rank three]\label{lem:vertex3}
-If $f_T$ is a cone with a vertex of rank three, then $T$ has a nonzero
-contraction of rank at most one in the column or the row mode, or $f_T$
+If $f_T$ is a cone with a vertex of rank three, then $T$ has a
+contraction of rank at most one in the column or row mode (a deficient
+mode if it is zero), or $f_T$
 is a product of two real quadratic forms.
 \end{lemma}
 \begin{proof}
@@ -3878,7 +4132,7 @@ Let $P\in W$ have rank two and let $k\ne0$ satisfy $Pk=0$ and
 $Xk\in\im P$ for every $X\in W$. Then $\Rk(W)\le8$. The same holds for
 the transposed condition.
 \end{proposition}
-\begin{proof}
+\begin{proof}[Proof outline]
 Take $P=\diag(1,1,0,0)$ and $k=e_4$. If the contraction of $T$ with $k$
 in the column mode has rank at most one, use \textup{(E1)}. Otherwise
 choose a basis $P,X_2,X_3,X_4$ of $W$ with $X_2k=0$, $X_3k=e_1$ and
@@ -3910,8 +4164,11 @@ simple real roots when $r=3$, hence costs five terms, and four distinct
 real roots when $r=4$; this gives $3+5$ or $4+4$ terms. In the special
 positions where the leading part degenerates, a term of lower order
 takes its place, or $T$ has a common $2\times2$ zero block and
-\textup{(E5)} applies. This finite analysis is part of the
-formalization.
+\textup{(E5)} applies after an invertible member has been verified;
+an identically singular mode is handled by
+Remark~\ref{rem:sing-real}. The Kronecker list, the forms $\delta_j$
+and the lower-order exceptional cases are supplied in the
+formalization, rather than computed in this outline.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:cone}]
@@ -4020,7 +4277,7 @@ adjugate of $X(x)$ along the quadric factors as $g\,k\,l^T$ with $g$
 without real zeros and with primitive kernel and cokernel vectors $k,l$
 of bidegrees $(1,2)$ and $(2,1)$, in either order. Then $\Rk(T)\le8$.
 \end{proposition}
-\begin{proof}
+\begin{proof}[Proof outline]
 We show that this configuration does not occur unless \textup{(E4)}
 holds or the slices are dependent. Restrict to a general real plane
 $\Pi$ and let $S_n$ be the space of real ternary forms of degree $n$ on
@@ -4043,7 +4300,10 @@ $2n+d_2+1$. Pairing with the cokernel vectors on the two conics defines
  \Phi_n\colon S_n^4\to H^1_n\times H^2_n,\qquad
  F\mapsto\bigl(l_1^TF|_{C_1},\;l_2^TF|_{C_2}\bigr).
 \]
-Its kernel is the image of $S_{n-1}^4$ under the matrix $X$ restricted
+The following exactness, gluing-dimension, stabilization and
+annihilator assertions are supplied by the graded-module argument in
+the formalization; they are not proved in this outline (including
+degree zero, where $S_{-1}=0$). Its kernel is the image of $S_{n-1}^4$ under the matrix $X$ restricted
 to $\Pi$, so its range has dimension $4n+4$, and the quotient
 \[
         Q_n=(H^1_n\times H^2_n)/\Phi_n(S_n^4)
@@ -4077,7 +4337,8 @@ $G_n\subset H^1_n\times H^2_n$ cut out by the gluing conditions at $p$:
 one real condition if $q(p)\ne0$, namely that the value at $p$ on a line
 equals its conjugate; and three real conditions if $q(p)=0$, on the
 values and the first derivatives at $p$, because the conic then passes
-through $p$ as well. The range of $\Phi_n$ lies in $G_n$, and the gluing
+through $p$ as well. The explicit value and derivative gluing maps
+and their exactness are part of the same formal verification. The range of $\Phi_n$ lies in $G_n$, and the gluing
 quotients $Q_n=G_n/\Phi_n(S_n^4)$ have real dimension $d_1+2d_2-2$ if
 $q(p)\ne0$ and $d_1+2d_2-4$ if $q(p)=0$, an odd number in both cases.
 They are identified with each other by multiplication with a linear
@@ -4092,7 +4353,7 @@ eigenvector, and its eigenvalues contradict these relations.
 Let $q$ have inertia $(2,1)$ with radical vector $v$, and suppose $X(v)$
 has rank two. Then $\Rk(T)\le8$.
 \end{proposition}
-\begin{proof}
+\begin{proof}[Proof outline]
 If $h(v)=0$ then $v$ is in the radical of $h$ as well, so $v$ is a
 vertex of $f_T$ of rank two, and the proof of Theorem~\ref{thm:cone}
 applies; irreducibility was used there only for vertices of rank three.
@@ -4155,7 +4416,7 @@ $F|_H=\mu I-\omega^{-1}Q|_H$ is self-adjoint for $Q|_H$. Together with
 the eigenvector $s$ this gives a real eigenbasis.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:mixed}]
+\begin{proof}[Outline of the proof of Theorem~\ref{thm:mixed}]
 \emph{Extraction.} Parametrize the quadric rationally and write the
 adjugate along it as $g\,k\,l^T$ with primitive vectors of forms $k,l$
 and a form $g$. In each grading the degrees of $g,k,l$ add up to the
@@ -4230,8 +4491,9 @@ the Pfaffian is definite on the net, and the net is congruent to the
 right multiplications $\spn{R_i,R_j,R_k}$: the Pfaffian is a quadratic
 form of signature $(3,3)$ on skew matrices, and congruences act
 transitively on its maximal definite subspaces of each sign. Subtracting
-right multiplications from $B$ and applying an orthogonal change, which
-preserves left and right multiplications separately, we reach
+right multiplications from $B$ and applying an orientation-preserving
+orthogonal change, which preserves the left- and right-multiplication
+subspaces separately, we reach
 \[
  B=\diag(\lambda_1,\dots,\lambda_4)+L_p ,
 \]
@@ -4245,7 +4507,9 @@ $B+R_{y_0}$ for an explicit $y_0$:
 \[
  \det(B+R_{y_0+tw})=t^2\bigl(H(w)+tC(w)+t^2|w|^4\bigr)
 \]
-with $H$ an indefinite quadratic form. On a line in a direction $w$ with
+with $H$ an indefinite quadratic form. The formulas for $y_0,H$ and
+the verification for every allowed parameter are supplied in the
+formalization. On a line in a direction $w$ with
 $H(w)<0$ there are a double root and two simple real roots. Displacing
 the base point in a direction where $H$ is positive splits the double
 root into two simple real roots, and we obtain a four-root line.
@@ -4253,9 +4517,13 @@ root into two simple real roots, and we obtain a four-root line.
 When $q$ has inertia $(3,1)$, the form $\phi$ has no real singular
 point and changes sign. If it is irreducible over $\mathbb C$, multiply the
 column-mode space by $-R_i$: it becomes
-$\spn{I,-R_iR_j,-R_iR_k,-R_iB}$, which contains a division triple, and
-Proposition~\ref{prop:dichotomy} gives eight terms or a persistent
-Pfaffian net, which Theorem~\ref{thm:K} treats. If $\phi$ is reducible, it
+$\spn{I,-R_iR_j,-R_iR_k,-R_iB}$, which contains a division triple.
+Division triples through $I$ form an open set of three-spaces, and
+simple members are dense because $\phi$ is irreducible: the change
+$(M,z)\mapsto zI-M$ makes its characteristic polynomial separable
+over the rational function field. Thus a nearby division triple
+contains a simple member. Proposition~\ref{prop:dichotomy} gives eight
+terms or a persistent Pfaffian net, which Theorem~\ref{thm:K} treats. If $\phi$ is reducible, it
 is a product of two real quadratic forms
 $(|y|^2+t\,v\cdot y+\alpha t^2)(|y|^2-t\,v\cdot y+\beta t^2)$, and
 comparing coefficients shows that either $p=0$ and the three positive
@@ -4263,10 +4531,14 @@ $\lambda_i$ are equal, or $p$ lies on a coordinate axis, two of the
 three positive $\lambda_i$ are equal, and one further equation holds.
 For these families Proposition~\ref{prop:real-abs} applies with explicit
 data, the real spectrum of $F=M-uu^*$ being supplied by
-Lemma~\ref{lem:lorentz}.
+Lemma~\ref{lem:lorentz}. The extra parameter equation and absorption
+data, including simplicity of both the quartic spectrum and the
+residual cubic, are supplied in the formalization. Lorentz feedback
+alone establishes diagonalizability.
 
-When $q$ has inertia $(2,2)$, the form $\phi$ is irreducible over
-$\mathbb R$. If it changes sign, Lemma~\ref{lem:conj} lifts
+When $q$ has inertia $(2,2)$, a separate coefficient calculation,
+supplied in the formalization, establishes that $\phi$ is irreducible
+over $\mathbb R$. If it changes sign, Lemma~\ref{lem:conj} lifts
 irreducibility over $\mathbb R$ to irreducibility over $\mathbb C$ and we
 argue as for $(3,1)$; if not, $\phi$ is semidefinite (in which case it may
 factor over $\mathbb C$, e.g.\ for $B=\diag(a,a,-c,-c)$ with $p=0$) and
@@ -4303,7 +4575,9 @@ $\tau=0$ is $A_0$, and the members of rank at most two are finitely
 many. At a singular point of rank three with $\tau=1$ the kernel vector
 $x$ lies outside $H_0$, the vectors $A_0x,B_0x,D_0x$ span $x^\perp$, and
 the left kernel is then proportional to $x$; this forces $x$ into the
-radical of $q$, which happens for at most one member. So $\phi'$ has
+radical of $q$, which happens for at most one member. The implication
+$x\in\operatorname{rad}q$ and the uniqueness for a fixed kernel
+vector are separate block calculations in the formalization. So $\phi'$ has
 finitely many exterior zeros, and the first case of the proof of
 Theorem~\ref{thm:ovaloid} applies.
 \end{proof}
@@ -4408,19 +4682,26 @@ one variable, makes one coefficient of this frame law equal to $\pm1$.
 \emph{The coefficients.} Expressing $f$ in the frame gives $35$
 coefficient functions $c(s)$, graded by a weight between $0$ and $12$,
 and differentiating the frame gives a linear law $c'=\mathcal Dc$.
-Vanishing of $f$ to second order along the tangent lines of $r$,
-together with this law, determines all $35$ coefficients algebraically,
-weight by weight, up to a common factor. The resulting form is $\Delta$
+The quartic restricts identically to zero on each ruling; its ambient
+gradient need not vanish along a generic ruling, where the tangent
+developable is smooth away from the edge of regression. The
+coefficient calculation uses vanishing on the rulings and the contact
+and frame equations, with singularity along the regression curve.
+The explicit frame law, its nonzero normalization coefficient and the
+weight-by-weight linear system determining the $35$ coefficients
+up to scale are supplied in the formalization and omitted here. The resulting form is $\Delta$
 in the coordinates of the frame, the equation of the tangent surface of
 the twisted cubic, and the frame at one value of $s$ is the required
 real change of variables.
 
-Finally, restricted to the line through
-$(1,0,-1,1)$ and $(-2,-1,-2,2)$ the form $\Delta$ is
+Finally, on the affine parametrization
+$(a,b,c,d)=(1,0,-1,1)+s(-2,-1,-2,2)$ of the indicated projective
+line, the form $\Delta$ is
 \[
            -108s^4-72s^3+23s^2+22s+3,
 \]
-with four distinct real roots.
+with four distinct real roots: its signs at
+$-1,-13/25,-1/3,0,1$ are, respectively, $-,+,-,+,-$.
 \end{proof}
 
 \begin{corollary}\label{cor:elliptic}
@@ -4438,7 +4719,8 @@ give a four-root line.
 No classical classification of developable surfaces is invoked.
 Lemmas~\ref{lem:hyperbolic} and~\ref{lem:quadric} are proved from the
 local equations as written, and Proposition~\ref{prop:developable} is
-proved in the formalization along the outline above.
+outlined here, with its complete moving-frame calculation supplied
+in the companion formalization.
 
 \subsection{The convex cone}
 
@@ -4509,7 +4791,9 @@ $f\le0$ nearby.
 
 \begin{definition}[Exterior zeros]\label{def:exterior}
 A hyperplane $\ker\varphi$ with $\varphi$ positive on $K\setminus0$
-\emph{strictly supports} $K$. An \emph{exterior zero} is a nonzero real
+\emph{strictly supports} $K$ in the terminology used here: it misses
+$\PP(K)$, and is not a tangent supporting hyperplane of that body.
+An \emph{exterior zero} is a nonzero real
 zero of $f$ lying on some strictly supporting hyperplane.
 \end{definition}
 
@@ -4522,7 +4806,7 @@ Figure~\ref{fig:ovaloid} shows the situation in an affine chart.
 \begin{tikzpicture}[>=Stealth, font=\footnotesize]
   \fill[sage!28] (0,0) ellipse [x radius=2.15cm, y radius=1.2cm];
   \draw[slate, line width=0.7pt] (0,0) ellipse [x radius=2.15cm, y radius=1.2cm];
-  \node at (0,0.05) {$\PP(K)$: $f>0$};
+  \node at (0,0.05) {$\PP(C)$: $f>0$};
   \draw[slate, line width=0.6pt] (-4.6,1.2) -- (3.4,1.2);
   \fill[slate] (0,1.2) circle [radius=1.6pt];
   \node[above] at (0,1.22) {$z$};
@@ -4537,12 +4821,12 @@ Figure~\ref{fig:ovaloid} shows the situation in an affine chart.
   \node[crimson, anchor=south west] at (2.62,-2.0) {exterior zeros};
   \node[slate] at (-3.3,-0.35) {$f<0$};
 \end{tikzpicture}
-\caption{Branch \textup{(N)} in an affine chart. The positive region is
-a convex body $\PP(K)$ bounded by the zero surface, and $f\le0$ on the
-tangent plane at an elliptic point $z$. A strictly supporting hyperplane
-$H$ misses the body; the zeros of $f$ on it are singular points of the
-surface, and they are isolated when $H$ carries only finitely many of
-them up to scaling. If only finitely many exterior zeros exist, a tilted
+\caption{Branch \textup{(N)} in an affine chart. The positive region
+lies in the convex body $\PP(K)$, whose boundary lies in the zero
+surface, and $f\le0$ on the tangent plane at an elliptic point $z$.
+A strictly supporting hyperplane $H$ misses the body; its zeros of $f$
+are singular points of the surface and are isolated in the section
+$Z\cap H$ when it has finitely many projective points. If only finitely many exterior zeros exist, a tilted
 hyperplane $H'$ avoids them and is a division three-space.}
 \label{fig:ovaloid}
 \end{figure}
@@ -4556,13 +4840,14 @@ Proposition~\ref{prop:cone}, one of the following holds.
 \item[\textup{(1)}] There are finitely many exterior zeros up to
 scaling.
 \item[\textup{(2)}] There are linearly independent linear forms
-$h_0,u_1,u_2,u_3$ such that $f\le0$ on $\ker h_0$, every zero of $f$ on
-$\ker h_0$ lies on the conic $u_1^2+u_2^2=u_3^2$ of that hyperplane, and
-the exterior zeros outside $\ker h_0$ are finitely many up to scaling.
+$h_0,u_1,u_2,u_3$ and a constant $c>0$ such that
+$f|_{\ker h_0}=-c(u_1^2+u_2^2-u_3^2)^2$, and the exterior zeros
+outside $\ker h_0$ are finitely many up to nonzero real scaling.
 \item[\textup{(3)}] After a real linear change of variables,
-$f(x)=Q(x)^TA\,Q(x)$, where $Q=(Q_0,Q_1,Q_2)$ are the three quadrics
-through the twisted cubic and $A$ is a real symmetric nondegenerate
-indefinite $3\times3$ matrix.
+$f(x)=Q(x)^TAQ(x)$, where
+$Q_0=x_0x_2-x_1^2$, $Q_1=x_0x_3-x_1x_2$,
+$Q_2=x_1x_3-x_2^2$ and $Q=(Q_0,Q_1,Q_2)^T$.
+Here $A$ is a real symmetric nondegenerate indefinite $3\times3$ matrix.
 \item[\textup{(4)}] There is a real line $L$ of singular points of $Z$,
 and a nonempty open set of strictly supporting hyperplanes each of which
 carries finitely many projective zeros of $f$.
@@ -4576,11 +4861,11 @@ $C$ is convex, hence connected, and does not meet $\ker h_0$, where
 $f\le0$; so $h_0$ has constant sign on $C$, and after a change of sign
 $h_0\ge0$ on $K$.
 
-\begin{proof}
+\begin{proof}[Proof outline]
 Exterior zeros are singular points of $Z$ by
 Proposition~\ref{prop:cone}. Let $\mathcal E$ be the set of exterior
-zeros; it is stable under scaling, and we count its points up to
-scaling, as rays.
+zeros; it is stable under nonzero real scaling, and we count its
+projective points, identifying positive and negative multiples.
 
 \emph{Step 1: hyperplanes with finitely many zeros.}
 The resultant of $f$ and a derivative, a $7\times7$ Sylvester
@@ -4591,11 +4876,11 @@ maxima, are common zeros of two coprime ternary forms. Hence there is a
 nonempty open set of strictly supporting hyperplanes each carrying
 finitely many projective zeros of $f$. If $Z$ contains a real line of
 singular points, this is regime \textup{(4)}. Assume from now on that it
-does not. If $\mathcal E$ consists of finitely many rays, we are in
+does not. If $\mathcal E$ consists of finitely many projective points, we are in
 regime \textup{(1)}. Assume that $\mathcal E$ is infinite.
 
 \emph{Step 2: a hyperplane with infinitely many exterior zeros.}
-Suppose some hyperplane $\ker h_0$ contains infinitely many rays of
+Suppose some hyperplane $\ker h_0$ contains infinitely many projective points of
 $\mathcal E$. The restriction of $f$ to it is a ternary quartic with
 infinitely many singular points, so it is divisible by the square of a
 nonconstant form $g$. Since $Z$ contains no real line of singular
@@ -4608,22 +4893,22 @@ with $g$ an irreducible quadratic form having infinitely many real
 zeros. Such a form is $u_1^2+u_2^2-u_3^2$ in suitable coordinates
 $u_1,u_2,u_3$ of $\ker h_0$, and $f\le0$ on $\ker h_0$. Let
 $\mathcal E'$ be the set of exterior zeros outside $\ker h_0$. If
-$\mathcal E'$ consists of finitely many rays, we are in regime
-\textup{(2)}. If a second hyperplane contains infinitely many rays of
+$\mathcal E'$ consists of finitely many projective points, we are in regime
+\textup{(2)}. If a second hyperplane contains infinitely many projective points of
 $\mathcal E'$, the same argument gives a second plane conic of singular
 points, and two such conics cannot occur for an irreducible quartic
 without a real line of singular points; this exclusion is part of the
 formalization. Otherwise $\mathcal E'$ is infinite and every hyperplane
-contains only finitely many of its rays, and Step~4 applies to
+contains only finitely many of its projective points, and Step~4 applies to
 $\Sigma=\mathcal E'$.
 
 \emph{Step 3: no such hyperplane.}
-If every hyperplane contains only finitely many rays of $\mathcal E$,
+If every hyperplane contains only finitely many projective points of $\mathcal E$,
 Step~4 applies to $\Sigma=\mathcal E$.
 
 \emph{Step 4: the twisted cubic.}
-Let $\Sigma$ be an infinite set of rays of singular points of $Z$ such
-that every hyperplane contains only finitely many rays of $\Sigma$. We
+Let $\Sigma$ be an infinite set of singular projective points of $Z$
+such that every hyperplane contains only finitely many points of $\Sigma$. We
 show that regime \textup{(3)} holds.
 
 \emph{(i) A quadric cone at each point.} Let $p\in\Sigma$ and write
@@ -4632,19 +4917,19 @@ are forms in the other three coordinates. Let $\Delta_p=B^2-4AC$, a
 ternary sextic. If $f$ is singular at a point other than $p$, then
 $\Delta_p$ and its gradient vanish at the projection of that point from
 $p$. Each plane through $p$ lies in a hyperplane and so contains
-finitely many rays of $\Sigma$; hence the sextic curve $\Delta_p=0$ has
+finitely many projective points of $\Sigma$; hence the sextic curve $\Delta_p=0$ has
 infinitely many singular points, and they are covered by the squared
 irreducible factors of $\Delta_p$, up to finitely many. A squared cubic
 factor would make $\Delta_p$ a square and $f$ reducible over
 $\mathbb C$. A squared linear factor corresponds to a hyperplane through
-$p$, which contains finitely many rays of $\Sigma$. Two distinct squared
+$p$, which contains finitely many projective points of $\Sigma$. Two distinct squared
 quadratic factors would have degree eight. So $\Delta_p$ is divisible by
 the square of exactly one irreducible quadratic form, and all but
-finitely many rays of $\Sigma$ lie on the corresponding quadric cone
+finitely many projective points of $\Sigma$ lie on the corresponding quadric cone
 $K_p$ with vertex $p$.
 
 \emph{(ii) Two cones.} Choose $p_0,p_1\in\Sigma$ with $p_1\in K_{p_0}$
-and $p_0\in K_{p_1}$. All but finitely many rays of $\Sigma$ lie on
+and $p_0\in K_{p_1}$. All but finitely many projective points of $\Sigma$ lie on
 $K_{p_0}\cap K_{p_1}$.
 
 \emph{(iii) Coordinates.} There are coordinates $z_0,\dots,z_3$ in which
@@ -4655,7 +4940,7 @@ $K_{p_0}\cap K_{p_1}$.
 with $a\ne0$ and $b^2c-abd+a^2e\ne0$. The two cones meet in the line
 through $p_0$ and $p_1$ and in a twisted cubic, which after a further
 linear change is $s\mapsto(1,s,s^2,s^3)$. It contains infinitely many
-rays of $\Sigma$, so $f$ is singular along it.
+projective points of $\Sigma$, so $f$ is singular along it.
 
 \emph{(iv) Quartics singular along the twisted cubic.} These are the
 solutions of a linear system in the $35$ coefficients. Its solution
@@ -4663,11 +4948,15 @@ space has dimension six and is spanned by the products $Q_iQ_j$, so
 $f=Q^TAQ$. Irreducibility and the change of sign make $A$ nondegenerate
 and indefinite.
 
-The details of these steps are part of the formalization.
+The two-conic exclusion, the mutually incident vertex choice, the
+nonvanishing conditions in the two-cone normal form and the
+six-dimensional coefficient-space calculation are supplied in the
+formalization. They are not proved in this outline.
 \end{proof}
 
 \subsection{Proof of Theorem \ref{thm:ovaloid}}
 
+\begin{proof}[Proof outline]
 By Corollary~\ref{cor:elliptic} and Proposition~\ref{prop:cone} we are
 in one of the regimes of Theorem~\ref{thm:regimes}. The space $W$ is not
 everywhere repeated and its simple members are dense, because $f$ is
@@ -4695,10 +4984,14 @@ a division three-space and we conclude as in regime (1).
 For every nondegenerate indefinite $A$ the form $Q^TAQ$ has a four-root
 line. The group $\GL_2(\mathbb R)$ acts on the twisted cubic and
 compatibly on the plane of the quadrics $Q$, preserving the conic
-$z_1^2=4z_0z_2$ of squares. The conic defined by $A$ either has a real
+$z_1^2=4z_0z_2$ of squares. In the value coordinates $z=(Q_0,Q_1,Q_2)$, the conic defined by $A$
+either has a real
 point outside this conic, or touches it, or lies strictly inside, and
-in each position an explicit line with four sign changes exists. This
-contradicts the hypothesis.
+in each position an explicit line with four sign changes exists. The
+exhaustive construction, including tangency and degenerate relative
+positions, is supplied in the formalization and omitted from this
+outline. The invariant-conic equation here uses the displayed ordered
+basis $Q_0,Q_1,Q_2$. This contradicts the hypothesis.
 
 \smallskip\noindent\emph{Regime (4).}
 If infinitely many members of $W$ have rank at most two, use
@@ -4709,11 +5002,16 @@ linear forms, which is reducible over $\mathbb C$. A general hyperplane
 of the open set in (4) meets $L$ in a point $p$ of rank three, at which
 the restriction of $-f$ has a double zero as in the proof of
 Proposition~\ref{prop:double-point}, and it carries finitely many zeros,
-all of rank three. The second part of
-Proposition~\ref{prop:simple-root} and the argument of
-Proposition~\ref{prop:dichotomy} apply on the open set of such
-hyperplanes, giving eight terms or a persistent Pfaffian net, and
-Theorem~\ref{thm:K} concludes. \qed
+all of rank three. The finite-zero cross-block verification described
+there applies: after avoiding finitely many perturbation parameters,
+no singular kernel lies in a spectral plane, so both cross blocks are
+invertible. The formal double-zero calculation produces a positive
+Pfaffian value, and these conditions persist on a nonempty Euclidean
+open set of nearby triples. Thus the second part of
+Proposition~\ref{prop:simple-root}, with its proviso satisfied, and
+the argument of Proposition~\ref{prop:dichotomy} give eight terms or
+a persistent net. Theorem~\ref{thm:K} concludes.
+\end{proof}
 
 
 \section{Open problems}
@@ -4729,32 +5027,85 @@ net of rank one, but we use this only for irreducible determinants. We
 do not know of such an argument.
 
 \paragraph{Tensors of rank eight.}
-Describe the set of tensors of rank exactly eight in format
-$4\times4\times4$, over $\mathbb C$ and over $\mathbb R$. The
-exterior-algebra tensor $T^*$ has identically singular slice spaces in
-two modes. Does a tensor of rank eight exist whose three determinant
-quartics are all nonzero? To our knowledge this is open.
+Describe the locus of tensors of rank exactly eight in format
+$4\times4\times4$, over $\mathbb C$ and over $\mathbb R$. Over
+$\mathbb C$, the three determinant quartics of the exterior-algebra
+tensor $T^*$ are scalar multiples of fourth powers of linear forms:
+in the coordinates of Proposition~\ref{prop:witness} they are $a^4$
+for the frontal slices $aI+bN+cP+dD$, and $-v_4^4$ and $u_1^4$ in
+the column and row modes. Quaternion multiplication complexifies to
+$M_2(\mathbb C)$, whose multiplication has rank seven by Strassen's
+algorithm and the Alder--Strassen lower bound
+\cite{Strassen1969,AlderStrassen}. Does a complex tensor of rank eight
+exist one of whose determinant quartics is square-free? More modestly,
+does one exist with a determinant quartic that is not a fourth power
+of a linear form?
+
+Over $\mathbb R$, quaternion multiplication has real rank eight
+(Corollary~\ref{cor:quat8}; \cite{deGroote}). In the basis $(1,i,j,k)$
+its input-mode determinant quartics are $N(x)^2$ and its output-mode
+quartic is $-N(x)^2$, where $N(x)=x_0^2+x_1^2+x_2^2+x_3^2$.
+All three are nonzero away from the origin. We do not resolve whether
+the real rank-eight locus has nonempty Euclidean interior, that is,
+whether eight is a typical real rank in format $4\times4\times4$.
+The analogous question in format $4\times4\times3$ is whether seven
+is a typical real rank; in particular, do division triples with a
+cyclic member have rank seven or six?
 
 \paragraph{Other fields.}
 The complex proof uses algebraic closure and characteristic zero, and
-the real proof uses the order and completeness of $\mathbb R$ through
-sign changes and convexity. To our knowledge, as of December 2026 the
-maximal rank in format $4\times4\times4$ has not been determined over
-$\mathbb Q$, over the $p$-adic fields, or over finite fields other than
-$\mathbb F_2$, for which Yang \cite{Yang} reports nine. Over which
-fields is it eight?
+the real proof uses order and completeness through sign changes and
+convexity. Nevertheless, the conclusions of Theorems~\ref{thm:real},
+\ref{thm:real443} and~\ref{thm:m2c-real} are first-order statements in
+the language of ordered fields: a fixed number of summands is expressed
+by finitely many polynomial equations, with real and imaginary parts
+for complex entries. The Tarski--Seidenberg transfer principle therefore
+extends them to every real closed field $K$, interpreting the complex
+entries of Theorem~\ref{thm:m2c-real}\textup{(i)} in $K(i)$.
+This transfer is a written consequence outside the formal contract.
+Proposition~\ref{prop:witness} gives a lower bound of eight over every
+field. We do not know the maximum over $\mathbb Q$, over the $p$-adic
+fields, or over finite fields other than $\mathbb F_2$, where Yang
+\cite{Yang} determines it to be nine. Over which fields is it eight?
 
-\paragraph{Neighbouring formats.}
-Theorem~\ref{thm:real443} and Remark~\ref{rem:seven-sharp} settle the
-format $4\times4\times3$ over both fields. The first cubic format beyond
-the present one is $5\times5\times5$, and the formats $4\times4\times p$
-with $p\ge5$ lie in between; we are not aware of a determination of
-their maximal ranks over $\mathbb R$. The methods of Parts~II and~III use the
-symmetrizers of a cyclic $4\times4$ matrix and the Pfaffian of a
-$4\times4$ skew-symmetric matrix in an essential way, and we do not know
-how far they extend.
+\paragraph{Neighbouring formats and asymptotics.}
+Theorem~\ref{thm:real443} and Proposition~\ref{prop:seven}, with
+Remark~\ref{rem:seven-sharp}, settle format $4\times4\times3$ over
+$\mathbb R$ and $\mathbb C$. Beyond $(4,4,4)$ the structural landscape
+changes. The largest dimension of a real division space in
+$M_n(\mathbb R)$ is the Hurwitz--Radon number $\rho(n)$, by Adams'
+vector-field theorem and the matrix-space treatment of
+Adams--Lax--Phillips \cite{Adams,ALP}; the orthogonal families of
+Hurwitz and Radon \cite{Hurwitz,Radon} attain it. Explicitly, if
+$n=2^{4a+b}m$ with $m$ odd and $0\le b\le3$, then
+$\rho(n)=8a+2^b$.
+For concise tensors in formats $4\times4\times p$ with $p\ge5$ and
+$5\times5\times5$, exclusion of a division slice space is elementary:
+$X\mapsto Xv$ is injective on a division space for fixed $v\ne0$, so
+its dimension is at most $n$; and a real pencil of odd-size matrices
+has a singular member. An $n$-dimensional division space in
+$M_n(\mathbb R)$ exists only for $n=1,2,4,8$
+\cite{BottMilnor,Kervaire}, so $8\times8\times8$, supplied by the
+octonions, is the only further cubic format of this kind. Rectangular
+formats $(p,n,n)$ admit division spaces exactly when $p\le\rho(n)$,
+for example $6\times6\times2$ and $16\times16\times9$.
+
+Two further questions we do not resolve here are whether
+$\MaxR_{\mathbb R}(n,n,n)$ ever differs from
+$\MaxR_{\mathbb C}(n,n,n)$ (the common values for $n=2,3,4$ are
+$3$, $5$ \cite{AS,SMS} and $8$), and whether, for $\mathbb F=\mathbb R$
+or an algebraically closed field, the error term in
+$\MaxR_{\mathbb F}(n,n,n)=n^2/3+O(n^{3/2})$
+\cite[Theorem 1.1]{BM} can be improved to $O(n)$.
 
 \begin{thebibliography}{99}
+\bibitem{Adams} J. F. Adams,
+Vector fields on spheres,
+\emph{Ann. of Math.} (2) \textbf{75} (1962), 603--632.
+\bibitem{ALP} J. F. Adams, P. D. Lax and R. S. Phillips,
+On matrices whose real linear combinations are non-singular,
+\emph{Proc. Amer. Math. Soc.} \textbf{16} (1965), 318--322;
+correction, \textbf{17} (1966), 945--947.
 \bibitem{AlderStrassen} A. Alder and V. Strassen,
 On the algorithmic complexity of associative algebras,
 \emph{Theoret. Comput. Sci.} \textbf{15} (1981), 201--211.
@@ -4764,15 +5115,22 @@ Bounds on the ranks of some 3-tensors,
 \bibitem{AS} M. D. Atkinson and N. M. Stephens,
 On the maximal multiplicative complexity of a family of bilinear forms,
 \emph{Linear Algebra Appl.} \textbf{27} (1979), 1--8.
-\bibitem{Blaser} M. Bläser,
+\bibitem{Blaser} M. Bl\"aser,
 Lower bounds for the bilinear complexity of associative algebras,
 \emph{Comput. Complexity} \textbf{9} (2000), 73--112.
-\bibitem{BM} J. Buczyński and M. Michałek,
+\bibitem{BM} J. Buczy\'nski and M. Micha{\l}ek,
 The asymptotics of maximal rank of three-way tensors,
-preprint (2026), \href{https://arxiv.org/abs/2611.34052}{arXiv:2611.34052}.
+preprint, version~1 (November 2026),
+\href{https://arxiv.org/abs/2611.34052v1}{arXiv:2611.34052v1}.
+\bibitem{BottMilnor} R. Bott and J. Milnor,
+On the parallelizability of the spheres,
+\emph{Bull. Amer. Math. Soc.} \textbf{64} (1958), 87--89.
 \bibitem{Calabi} E. Calabi,
 Linear systems of real quadratic forms,
 \emph{Proc. Amer. Math. Soc.} \textbf{15} (1964), 844--846.
+\bibitem{deGroote} H. F. de Groote,
+On the complexity of quaternion multiplication,
+\emph{Inform. Process. Lett.} \textbf{3} (1975), 177--179.
 \bibitem{Finsler} P. Finsler,
 \"Uber das Vorkommen definiter und semidefiniter Formen in Scharen
 quadratischer Formen,
@@ -4782,9 +5140,12 @@ quadratischer Formen,
 \emph{Math. Ann.} \textbf{88} (1923), 1--25.
 \bibitem{JosC} K. Josefsson,
 The maximal rank of a $4\times4\times4$ tensor is eight,
-preprint, version~1 (2026),
+preprint, version~1 (December 2026),
 \href{https://hexagonmath.org/2612.04416v1}{hexagonmath.org/2612.04416v1},
 registry record PALOMAR-2026-12-18-000149.
+\bibitem{Kervaire} M. A. Kervaire,
+Non-parallelizability of the $n$-sphere for $n>7$,
+\emph{Proc. Nat. Acad. Sci. USA} \textbf{44} (1958), 280--283.
 \bibitem{Lick} T. Lickteig, Typical tensorial rank,
 \emph{Linear Algebra Appl.} \textbf{69} (1985), 95--120.
 \bibitem{OMR} Open Math Results,
@@ -4792,8 +5153,7 @@ Improved bounds $8\le\MaxR_{\mathbb C}(4,4,4)\le9$ and complete
 singular-slice classification for $4\times4\times4$ complex tensors,
 unpublished manuscript (2026),
 \href{https://github.com/kolinhuang0427/open-math-results/blob/d57949770b7b283708b2437e6e854948f690a72b/targets/atkinson-1980-max-rank-4x4x4-c/PROOF.md}{proof
-document in the Open Math Results repository}, revision d579497 of
-7~December 2026.
+document in the Open Math Results repository}, revision d579497.
 \bibitem{Radon} J. Radon,
 Lineare Scharen orthogonaler Matrizen,
 \emph{Abh. Math. Sem. Univ. Hamburg} \textbf{1} (1922), 1--14.
@@ -4801,9 +5161,12 @@ Lineare Scharen orthogonaler Matrizen,
 About the maximal rank of 3-tensors over the real and the complex
 number field, \emph{Ann. Inst. Statist. Math.} \textbf{62} (2010),
 807--822, \href{https://arxiv.org/abs/0806.4048}{arXiv:0806.4048}.
+\bibitem{Strassen1969} V. Strassen,
+Gaussian elimination is not optimal,
+\emph{Numer. Math.} \textbf{13} (1969), 354--356.
 \bibitem{Yang} J. Yang,
 Maximal rank of $4\times4\times4$ and $k\times4\times3$ tensors
-over $\mathbb F_2$, preprint (2026),
-\href{https://arxiv.org/abs/2609.05648}{arXiv:2609.05648}.
+over $\mathbb F_2$, preprint, version~1 (September 2026),
+\href{https://arxiv.org/abs/2609.05648v1}{arXiv:2609.05648v1}.
 \end{thebibliography}
 \end{document}
