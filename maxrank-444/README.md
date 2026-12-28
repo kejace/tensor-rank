@@ -11,7 +11,7 @@ All four are exposed in namespace `Maxrank444Challenge`. The companion manuscrip
 
 ## Pattern B
 
-`Challenge.lean` is a standalone Mathlib-only statement file. `Solution.lean` repeats its elementary definitions and proves the exact same statements using `Maxrank444` and its real theorem modules. The three shared foundation modules are re-export shims over the private `kejace/tensor-rank-core` dependency, pinned to `15f04a48e9641ff3be3d3258fc39fd1ca8a3a4d0` in both Lake configuration and manifest. This package supersedes PALOMAR-2026-12-18-000149.
+`Challenge.lean` is a standalone Mathlib-only statement file. `Solution.lean` repeats its elementary definitions and proves the exact same statements using `Maxrank444` and its real theorem modules. The three shared foundation modules are re-export shims over the pinned Git dependency `kejace/tensor-rank-core` (`15f04a48e9641ff3be3d3258fc39fd1ca8a3a4d0`) in both Lake configuration and manifest. This package supersedes `PALOMAR-2026-12-18-000149` (retaining `exactMaxRank_444_eight` and `m2c_universal_real_rank_le_eight`, and newly adding `exactMaxRank_real_444_eight` and `exactMaxRank_real_443_seven`).
 
 ## Verification
 

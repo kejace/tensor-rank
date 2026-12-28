@@ -31,13 +31,16 @@ sources:
   type: preprint
   location: Theorems 1.1-1.4 (4 declarations formalized in Challenge.lean)
   relationship: formalizes
-  note: Unified v2 companion manuscript merging and extending hexagonmath.org/2612.04416
-    (PALOMAR-2026-12-18-000149). Challenge.lean exposes Theorem 1.1 over C, Theorem 1.2 (exact
-    real 4x4x4 = 8), Theorem 1.3 (exact real 4x4x3 = 7), and Theorem 1.4(i) (universal realified
-    M_2(C) rank <= 8); Theorem 1.4(ii) (real invariant-plane bound) is also formalized in the
-    library (Maxrank444.Real.RealInvariantPlaneFinal.real_invariant_plane_rank_le_eight).
-    The general algebraically closed characteristic-zero field transfer of Theorem 1.1 and Remark 2.8
-    are explicitly marked (paper proof).
+  note: Unified v2 companion manuscript merging and extending hexagonmath.org/2612.04416v1
+    (PALOMAR-2026-12-18-000149). Challenge.lean exposes Theorem 1.1 over C and Theorem 1.4(i)
+    (retained from PALOMAR-2026-12-18-000149), together with the newly formalized Theorem 1.2
+    (exact real 4x4x4 = 8) and the maximal-rank equality MaxR_R(4,4,3) = 7 of Theorem 1.3. The
+    second sentence of Theorem 1.3 (exact real rank 7 of the specific quaternion triple (1,i,j))
+    and Theorem 1.4(ii) (real invariant-plane bound) are also formally proved in the Lean proof
+    library outside Challenge.lean (Maxrank444.Real.MaxRankReal443Theorem.quaternion_triple_exact_rank_seven
+    and Maxrank444.Real.RealInvariantPlaneFinal.real_invariant_plane_rank_le_eight). The general
+    algebraically closed characteristic-zero field transfer of Theorem 1.1 and Remark 2.8 are
+    explicitly marked (paper proof).
   license: Apache-2.0
   author_endorsement: participated
 - title: Improved bounds 8 <= MaxR_C(4,4,4) <= 9 and complete singular-slice classification for 4x4x4
@@ -50,6 +53,8 @@ sources:
   relationship: adapts
   note: Substantive mathematical source for the exterior-algebra lower-bound witness and substitution
     argument establishing MaxR_C(4,4,4) >= 8 and MaxR_R(4,4,4) >= 8 (proved from scratch in Lean 4 in
+    TensorRankCore.Tensor3.ExteriorAlgebra inside the pinned Git dependency
+    kejace/tensor-rank-core@15f04a48e9641ff3be3d3258fc39fd1ca8a3a4d0, and re-exported by
     Maxrank444/LowerBound/ExteriorAlgebra.lean). All upper bounds, exact MaxR_R(4,4,3) = 7, real division
     4-space closure, so(4) rank <= 7, singular-plane and border-engine closures, quaternion cone closure,
     and real absorption theorems are independent contributions of this repository.
@@ -93,8 +98,9 @@ sources:
 related_formalizations:
 - id: PALOMAR-2026-12-18-000149
   relationship: supersedes
-  note: Retains exact complex maximal rank eight and adds exact real maximal ranks (4,4,4)=8 and (4,4,3)=7
-    and the universal realified M_2(C) bound.
+  note: Retains exact complex maximal rank eight (Theorem 1.1 over C) and the universal realified
+    M_2(C) bound (Theorem 1.4(i)) from PALOMAR-2026-12-18-000149 (hexagonmath.org/2612.04416v1),
+    and newly adds exact real maximal ranks (4,4,4)=8 (Theorem 1.2) and (4,4,3)=7 (Theorem 1.3).
 status:
   scope: complete-core
   sorry_count: 0
@@ -160,14 +166,17 @@ automation:
   spend_usd: subscription quota
   notes: Zero custom axioms, zero sorry outside Challenge.lean, zero native_decide.
 fidelity:
-  divergences: All four headline statements in Challenge.lean (Theorems 1.1 over C, 1.2, 1.3,
-    and 1.4(i)) are formalized unconditionally without custom axioms. Theorem 1.4(ii) (real
-    invariant-plane bound) is proved in Maxrank444.Real.RealInvariantPlaneFinal as a supporting
-    library theorem outside the 4-theorem Challenge.lean contract. General algebraically closed
-    characteristic-zero field transfer for Theorem 1.1, Lickteig's complex generic rank 7, and
-    Remark 2.8 (three-slice sharpness) are paper-only / literature inputs explicitly disclosed in
-    paper/maxrank-444.tex. Challenge.lean duplicates only elementary tensor-rank and realification
-    definitions using Mathlib alone; Solution.lean bridges to the pinned TensorRankCore proof dependency.
+  divergences: All four headline statements in Challenge.lean (Theorem 1.1 over C, Theorem 1.2,
+    the maximal-rank equality MaxR_R(4,4,3) = 7 of Theorem 1.3, and Theorem 1.4(i)) are formalized
+    unconditionally without custom axioms. The second sentence of Theorem 1.3 (exact real rank 7
+    of the specific quaternion triple (1,i,j)) and Theorem 1.4(ii) (real invariant-plane bound) are
+    proved in the Lean proof library outside the 4-theorem Challenge.lean contract
+    (Maxrank444.Real.MaxRankReal443Theorem and Maxrank444.Real.RealInvariantPlaneFinal). General
+    algebraically closed characteristic-zero field transfer for Theorem 1.1, Lickteig's complex
+    generic rank 7, and Remark 2.8 (three-slice sharpness) are paper-only / literature inputs
+    explicitly disclosed in paper/maxrank-444.tex. Challenge.lean duplicates only elementary
+    tensor-rank and realification definitions using Mathlib alone; Solution.lean bridges to the
+    pinned Git dependency kejace/tensor-rank-core@15f04a48e9641ff3be3d3258fc39fd1ca8a3a4d0.
 review:
   status: self-assessed
   reviewers:
