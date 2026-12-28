@@ -1,0 +1,11 @@
+.lake/
+*.olean
+*.ilean
+*.trace
+paper/*.aux
+paper/*.log
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.out
+paper/*.pdf
+paper/gitrev.tex

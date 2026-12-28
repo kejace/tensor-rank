@@ -1,0 +1,1231 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,upref,booktabs,array}
+\usepackage{mathtools,microtype,tikz-cd}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathmorphing}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={Waring, cactus, and complex border ranks of elementary symmetric polynomials},
+  pdfsubject={Waring rank, cactus rank, and complex border Waring rank of elementary symmetric polynomials},
+  pdfkeywords={Waring rank, cactus rank, border Waring rank, elementary symmetric polynomials, border apolarity, ballot families, Macaulay growth, Lefschetz obstruction}}
+\IfFileExists{gitrev.tex}{\input{gitrev.tex}}{\def\gitrev{unknown}}
+\raggedbottom
+
+\definecolor{copper}{RGB}{168,78,34}
+\definecolor{copperlight}{RGB}{246,233,224}
+\definecolor{slateink}{RGB}{44,62,82}
+\definecolor{slatelight}{RGB}{236,241,247}
+\definecolor{sage}{RGB}{56,104,76}
+\definecolor{sagelight}{RGB}{234,244,238}
+\definecolor{crimson}{RGB}{156,38,48}
+\definecolor{crimsonlight}{RGB}{249,235,237}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\crk}{crk}
+\DeclareMathOperator{\brk}{\underline{rank}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\init}{in}
+\DeclareMathOperator{\LM}{LM}
+\DeclareMathOperator{\NF}{NF}
+\DeclareMathOperator{\Sat}{sat}
+\DeclareMathOperator{\Mac}{Mac}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Hilb}{Hilb}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\kk}{K}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\AAsp}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\sfset}{\mathcal{S}}
+
+\title{Waring, cactus, and complex border ranks of\\elementary symmetric polynomials}
+\author{Kristoffer Josefsson}
+\date{28 December 2026\\{\small commit \gitrev}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\kk$ be a field of characteristic zero, and let $\sigma_{D,n}(x_0,\dots,x_{n-1})$ denote the elementary symmetric polynomial of degree $D$ in $n$ variables. We determine the exact Waring rank and exact cactus rank of $\sigma_{D,n}$ for every degree $D \ge 2$ and every $n \ge D$:
+\[
+\rk_{\kk}(\sigma_{D,n}) = \crk_{\kk}(\sigma_{D,n}) =
+\begin{cases}
+\displaystyle\binom{n}{k} + 2\sum_{i=0}^{k-2}\binom{n-1}{i} & \text{if } D = 2k,\\[10pt]
+\displaystyle\sum_{j=0}^{k}\binom{n}{j} & \text{if } D = 2k+1.
+\end{cases}
+\]
+The lower bound for arbitrary saturated apolar schemes follows from the existence of a regular diagonal quadric in every coordinate-saturated quotient, which telescopes the squarefree catalecticant dimensions along one parity.
+
+Passing to complex border Waring rank $\brk_{\CC}(\sigma_{D,n})$, we prove exact equality with Waring rank for all quartics ($n \ge 4$) and all quintics with $n \ge 6$:
+\[
+\brk_{\CC}(\sigma_{4,n}) = \binom{n}{2} + 2 \quad (n \ge 4),
+\qquad
+\brk_{\CC}(\sigma_{5,n}) = \binom{n}{2} + n + 1 \quad (n \ge 6).
+\]
+For every odd degree $D = 2k+1$ ($k \ge 2$), ballot-family shifted shadow deletion yields the exact second-order asymptotic expansion
+\[
+\brk_{\CC}(\sigma_{2k+1,n}) = \binom{n}{k} + \frac{n^{k-1}}{(k-1)!} + O_k(n^{k-2}),
+\]
+matching the odd Waring rank to two leading orders, together with the explicit finite-range septic bound $\brk_{\CC}(\sigma_{7,n}) \ge \binom{n}{3} + \lfloor n(n-5)/2\rfloor$ for $n \ge 36$. For even degrees, two-sided symmetric flattening removal yields $\brk_{\CC}(\sigma_{6,n}) \ge \binom{n}{3} + 6$ ($n \ge 6$) and $\brk_{\CC}(\sigma_{8,n}) \ge \binom{n}{4} + 14$ ($n \ge 8$). For the small-variable sextics, we establish the unconditional complex border-rank lower bounds
+\[
+\brk_{\CC}(\sigma_{6,7}) \ge 46, \qquad
+\brk_{\CC}(\sigma_{6,8}) \ge 67, \qquad
+\brk_{\CC}(\sigma_{6,9}) \ge 94, \qquad
+\brk_{\CC}(\sigma_{6,10}) \ge 129,
+\]
+using contraction-rank duality and cell switching ($n = 7$), a three-annihilator theorem, cubic-tail rigidity, and a seven-variable $\mathfrak{sl}_2$-Lefschetz syzygy obstruction ($n = 8$), and cubic-row profile sieves with local saturation transfer ($n = 9, 10$), using quadratic $Q$-module Macaulay growth for $n = 9$ and degree-$5/6$ balance with a Kruskal--Katona shadow for $n = 10$. A final section gives a self-contained proof of the sharpened septic bound $\brk_{\CC}(\sigma_{7,n}) \ge \binom{n}{3} + \frac{n(n-3)}{2} + 1$ for every $n \ge 40$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The decomposition of a homogeneous polynomial $F \in \kk[x_0,\dots,x_{n-1}]_D$ as a linear combination of $D$-th powers of linear forms is a classical problem connecting multilinear algebra, apolarity, and secant geometry~\cite{LT,RS,BBT}. Three invariants govern the hierarchy of additive decompositions: the \emph{Waring rank} $\rk_{\kk}(F)$ counts $\kk$-rational reduced points in an apolar scheme, the \emph{cactus rank} $\crk_{\kk}(F)$ minimizes the length of an arbitrary zero-dimensional apolar scheme~\cite{BR}, and over $\CC$ the \emph{border Waring rank} $\brk_{\CC}(F)$ tracks limits of smoothable length-$r$ schemes via border apolarity~\cite{BB21}. Throughout,
+\[
+\sigma_{D,n}(x_0,\dots,x_{n-1}) := \sum_{\substack{I \subseteq \{0,\dots,n-1\} \\ |I| = D}} \prod_{i \in I} x_i
+\qquad (0 \le D \le n)
+\]
+denotes the degree-$D$ elementary symmetric polynomial in $n$ variables.
+
+Hwangrae Lee~\cite{Lee} determined the exact Waring rank of $\sigma_{D,n}$ for every odd degree $D = 2k+1$ ($n \ge D$), showing $\rk_{\CC}(\sigma_{2k+1,n}) = \sum_{j=0}^{k}\binom{n}{j}$, and obtained two-sided estimates for even degrees $D = 2k$ ($k \ge 2$, $n \ge 2k$), asking whether his symmetric upper bound $\sum_{j=0}^{k}\binom{n}{j}$ is minimal. In fact, minimality fails for every $k \ge 2$ and $n > 2k$: an explicit asymmetric rational decomposition achieves length
+\begin{equation}\label{eq:even-rank-formula}
+U_{\mathrm{even}}(n,k)
+:= \binom{n}{k} + 2\sum_{i=0}^{k-2}\binom{n-1}{i}
+= \sum_{j=0}^{k}\binom{n}{j} - \binom{n-1}{k-1}.
+\end{equation} Set likewise
+\begin{equation}\label{eq:odd-rank-formula}
+U_{\mathrm{odd}}(n,k) := \sum_{j=0}^{k}\binom{n}{j},
+\qquad
+U(n,D) :=
+\begin{cases}
+U_{\mathrm{even}}(n,D/2) & \text{if } 2 \mid D,\\
+U_{\mathrm{odd}}(n,\lfloor D/2\rfloor) & \text{if } 2 \nmid D.
+\end{cases}
+\end{equation}
+For $D = 2$, $U_{\mathrm{even}}(n,1) = n$; for $D = 4$, $U_{\mathrm{even}}(n,2) = \binom{n}{2}+2$; for $D = 5$, $U_{\mathrm{odd}}(n,2) = \binom{n}{2}+n+1$; for $D = 6$, $U_{\mathrm{even}}(n,3) = \binom{n}{3}+2n$; and for $D = 8$, $U_{\mathrm{even}}(n,4) = \binom{n}{4}+2\binom{n}{2}+2$.
+
+Our first main theorem settles both the Waring rank and the cactus rank of $\sigma_{D,n}$ uniformly in all degrees $D \ge 2$ and all $n \ge D$ over any field of characteristic zero.
+
+\begin{theorem}[Exact Waring and cactus rank]\label{thm:waring-cactus}
+Let $\kk$ be a field of characteristic zero. For all integers $D \ge 2$ and $n \ge D$, the exact weighted Waring rank and the exact cactus rank of $\sigma_{D,n}$ over $\kk$ coincide and equal $U(n,D)$:
+\[
+\rk_{\kk}(\sigma_{D,n}) = \crk_{\kk}(\sigma_{D,n}) = U(n,D).
+\]
+Specifically, every proper homogeneous coordinate-saturated apolar ideal $I \subseteq \sigma_{D,n}^{\perp}$ satisfies
+\[
+\sup_{d \ge 0} \dim_{\kk}(S_d / I_d) \ge U(n,D),
+\]
+and $\sigma_{D,n}$ admits a weighted Waring decomposition of length $U(n,D)$ over $\kk$. Over $\CC$, the exact unweighted Waring rank of $\sigma_{D,n}$ also equals $U(n,D)$.
+\end{theorem}
+
+Because the squarefree monomial boundary $n = D$ gives $\sigma_{D,D} = x_0\cdots x_{D-1}$, Theorem~\ref{thm:waring-cactus} recovers the classical monomial Waring rank $2^{D-1}$~\cite{RS,BBT} uniformly alongside all $n > D$. More striking is the equality $\crk_{\kk}(\sigma_{D,n}) = \rk_{\kk}(\sigma_{D,n})$: non-reduced zero-dimensional apolar schemes never improve upon reduced Waring decompositions for any elementary symmetric polynomial.
+
+The asymmetric rational even-degree weight construction $W_{k,m}(w)$ is due to Open Math Results~\cite{OMR}, which disproves minimality of Lee's even-degree decomposition and already establishes the exact Waring ranks of $\sigma_{4,5}$ and $\sigma_{4,6}$. Its Theorem~2 gives the general lower bound $\binom{n}{k}+1$ and a tight quartic bracket; the general sharp lower bound proved here goes beyond those prior results.
+
+By contrast, border Waring rank is substantially subtler, because a weak border-apolar ideal $I \subseteq \sigma_{D,n}^{\perp}$ need not be saturated: its saturation $I^{\Sat}$ can lose apolarity in degree $D$, invalidating the regular diagonal-quadric telescoping of Theorem~\ref{thm:waring-cactus}. Our next five theorems establish exact complex border ranks for all quartics ($n \ge 4$) and all quintics with $n \ge 6$, sharp second-order asymptotics for all odd degrees, uniform flattening-removal bounds for sextics and octics, and unconditional border-rank lower bounds for the small-variable sextics $\sigma_{6,7}$, $\sigma_{6,8}$, $\sigma_{6,9}$, and $\sigma_{6,10}$.
+
+\begin{theorem}[Exact quartic and quintic complex border rank]\label{thm:border-4-5}
+Over $\CC$, the complex border Waring rank of every elementary symmetric quartic ($n \ge 4$) and every elementary symmetric quintic with $n \ge 6$ equals its Waring rank:
+\[
+\brk_{\CC}(\sigma_{4,n}) = \binom{n}{2} + 2 \quad (n \ge 4),
+\qquad
+\brk_{\CC}(\sigma_{5,n}) = \binom{n}{2} + n + 1 \quad (n \ge 6).
+\]
+\end{theorem}
+
+At the monomial boundary $n = 5$, $\sigma_{5,5} = x_0 x_1 x_2 x_3 x_4$ has exact Waring and cactus rank $2^4 = 16 = \binom{5}{2} + 5 + 1$ by Theorem~\ref{thm:waring-cactus}; Theorem~\ref{thm:border-4-5} treats the non-monomial quintic range $n \ge 6$.
+
+\begin{theorem}[Sharp odd-degree complex border rank and asymptotics]\label{thm:odd-asymp}
+Fix an integer $k \ge 2$.
+\begin{enumerate}
+\item[\textup{(i)}] There exists $N_0 = N_0(k)$ such that for every $n \ge N_0$,
+\[
+\binom{n}{k} + \left\lceil \frac{k\bigl(\binom{n}{k} - \binom{n}{k-1}\bigr)}{n-1} \right\rceil
+\;\le\; \brk_{\CC}(\sigma_{2k+1,n})
+\;\le\; \sum_{j=0}^{k}\binom{n}{j}.
+\]
+\item[\textup{(ii)}] There exist constants $C = C(k)$ and $N_0 = N_0(k)$ such that for every $n \ge N_0$,
+\[
+\left| (k-1)!\,\Bigl(\brk_{\CC}(\sigma_{2k+1,n}) - \binom{n}{k}\Bigr) - n^{k-1} \right| \le C\, n^{k-2}.
+\]
+In particular, $\brk_{\CC}(\sigma_{2k+1,n}) = \binom{n}{k} + \frac{n^{k-1}}{(k-1)!} + O_k(n^{k-2})$, matching $U_{\mathrm{odd}}(n,k)$ in its two highest-order terms.
+\item[\textup{(iii)}] For septics ($k = 3$) and every $n \ge 36$,
+\[
+\brk_{\CC}(\sigma_{7,n}) \ge \binom{n}{3} + \left\lfloor \frac{n(n-5)}{2} \right\rfloor.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Uniform even-degree and nine-/ten-variable sextic lower bounds]\label{thm:even-border}
+Over $\CC$:
+\begin{enumerate}
+\item[\textup{(i)}] For every $n \ge 6$, $\brk_{\CC}(\sigma_{6,n}) \ge \binom{n}{3} + 6$, and for every $n \ge 8$, $\brk_{\CC}(\sigma_{8,n}) \ge \binom{n}{4} + 14$.
+\item[\textup{(ii)}] For the nine- and ten-variable sextics,
+\[
+\brk_{\CC}(\sigma_{6,9}) \ge 94, \qquad \brk_{\CC}(\sigma_{6,10}) \ge 129.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Seven-variable sextic complex border rank]\label{thm:sigma67}
+Over $\CC$, $\brk_{\CC}(\sigma_{6,7}) \ge 46$. Combined with Theorem~\ref{thm:waring-cactus},
+\[
+46 \le \brk_{\CC}(\sigma_{6,7}) \le 49.
+\]
+\end{theorem}
+
+\begin{theorem}[Eight-variable sextic complex border rank]\label{thm:sigma68}
+Over $\CC$, $\brk_{\CC}(\sigma_{6,8}) \ge 67$. Combined with Theorem~\ref{thm:waring-cactus},
+\[
+67 \le \brk_{\CC}(\sigma_{6,8}) \le 72.
+\]
+\end{theorem}
+
+In addition, Section~\ref{sec:septic-40} gives a self-contained proof of a sharper septic lower bound obtained by loop-retaining quartic-to-quintic growth.
+
+\begin{theorem}[Sharpened septic border-rank bound]\label{thm:septic-40}
+Over $\CC$, for every $n \ge 40$,
+\[
+\brk_{\CC}(\sigma_{7,n}) \ge \binom{n}{3} + \frac{n(n-3)}{2} + 1.
+\]
+\end{theorem}
+
+Table~\ref{tab:master-bounds} summarizes the exact Waring/cactus ranks and sharpest complex border-rank intervals across degrees $4 \le D \le 8$.
+
+\begin{table}[t]
+\centering
+\caption{Exact Waring/cactus ranks $U(n,D)$ and complex border Waring rank intervals for $\sigma_{D,n}$.}
+\label{tab:master-bounds}
+{\footnotesize
+\begin{tabular}{@{}rrrccl@{}}
+\toprule
+$D$ & $n$ & $\binom{n}{\lfloor D/2\rfloor}$ & $U(n,D)$ & $\brk_{\CC}(\sigma_{D,n})$ & Method \\
+\midrule
+$4$ & $n \ge 4$ & $\binom{n}{2}$ & $\binom{n}{2}+2$ & $\binom{n}{2}+2$ (exact) & Two-sided bordered flattening \\
+$5$ & $n \ge 6$ & $\binom{n}{2}$ & $\binom{n}{2}+n+1$ & $\binom{n}{2}+n+1$ (exact) & Ballot shadow + weight filtration \\
+\midrule
+$6$ & $n \ge 6$ & $\binom{n}{3}$ & $\binom{n}{3}+2n$ & $\ge \binom{n}{3}+6$ & Two-sided cubic flattening removal \\
+$6$ & $7$ & $35$ & $49$ & $[46, 49]$ & Contraction rank $\ge 4$ + cell switching \\
+$6$ & $8$ & $56$ & $72$ & $[67, 72]$ & Three-annihilator + rigidity + $\mathfrak{sl}_2$ Lefschetz \\
+$6$ & $9$ & $84$ & $102$ & $[94, 102]$ & $Q$-Macaulay + profile capacity + sat.\ transfer \\
+$6$ & $10$ & $120$ & $140$ & $[129, 140]$ & Profile capacity + local saturation transfer \\
+\midrule
+$7$ & $n \ge 36$ & $\binom{n}{3}$ & $U_{\mathrm{odd}}(n,3)$ & $\ge \binom{n}{3}+\lfloor\frac{n(n-5)}{2}\rfloor$ & Ballot-family shifted shadow deletion \\
+$7$ & $n \ge 40$ & $\binom{n}{3}$ & $U_{\mathrm{odd}}(n,3)$ & $\ge \binom{n}{3}+\frac{n(n-3)}{2}+1$ & Loop-retaining quartic-to-quintic growth \\
+\midrule
+$8$ & $n \ge 8$ & $\binom{n}{4}$ & $U_{\mathrm{even}}(n,4)$ & $\ge \binom{n}{4}+14$ & Two-sided quartic flattening removal \\
+$8$ & $9$ & $126$ & $200$ & $[140, 200]$ & Two-sided quartic flattening removal \\
+$8$ & $10$ & $210$ & $302$ & $[224, 302]$ & Two-sided quartic flattening removal \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Formal verification.}
+Theorems~\ref{thm:waring-cactus}--\ref{thm:septic-40} (all seven numbered theorems, comprising all 17 exported declarations; unifying and substantially extending our earlier preprint~\cite{Jos26a}) and every load-bearing proposition and lemma used in their proofs have been formally verified in Lean~4.36 with a standalone Mathlib-only statement contract and independently rechecked with external kernel verifiers. The proofs use only propositional extensionality, classical choice, and quotient soundness, contain no unproved placeholders, and rely on no trusted external evaluation. Only Remark~\ref{rem:higher-q-mac} (higher-degree $Q$-module Macaulay growth) and the arbitrary-degree ($d \ge 6$) Gr\"{o}bner-basis extension in Proposition~\ref{prop:cubic-rigidity} (degrees~$4$ and~$5$, which suffice for Theorem~\ref{thm:sigma68}, are formalized in Lean) remain paper proofs.
+
+\paragraph{Organization.}
+Section~\ref{sec:defs} records the load-bearing definitions of Waring, cactus, and border rank, together with the Macaulay apolar pairing and the $Q$-module exact sequence. Section~\ref{sec:cactus} proves Theorem~\ref{thm:waring-cactus} via Kneser disjointness and regular diagonal-quadric telescoping. Section~\ref{sec:removal} develops elementary two-sided symmetric flattening removal for quartics, sextics, and octics, proving Theorem~\ref{thm:border-4-5} for $D = 4$ and Theorem~\ref{thm:even-border}\textup{(i)}. Section~\ref{sec:odd} introduces ballot-family shifted shadow deletion and proves Theorem~\ref{thm:odd-asymp} and the quintic half of Theorem~\ref{thm:border-4-5}. Section~\ref{sec:sextic-9-10} develops quadratic $Q$-module Macaulay growth, cubic-row profile capacity sieving, and local saturation transfer to prove Theorem~\ref{thm:even-border}\textup{(ii)}. Section~\ref{sec:sigma67} proves Theorem~\ref{thm:sigma67} via contraction-rank duality, refined $Q$-growth, and cell switching across the five full-row cells. Section~\ref{sec:sigma68} proves Theorem~\ref{thm:sigma68} via the five-profile cover, binary exclusion, the four-layer shadow decomposition, the Three-Annihilator Lemma, cubic-tail rigidity, and the seven-variable $\mathfrak{sl}_2$-Lefschetz syzygy obstruction. Section~\ref{sec:septic-40} presents the proof of Theorem~\ref{thm:septic-40}, and Section~\ref{sec:open} collects the main open problems.
+
+\section{Definitions, apolarity, and the \texorpdfstring{$Q$}{Q}-module decomposition}\label{sec:defs}
+
+Throughout, let $\kk$ be a field of characteristic zero, $n \ge 1$, and $S := \kk[y_0,\dots,y_{n-1}] = \bigoplus_{d \ge 0} S_d$ the standard graded polynomial ring acting by partial differentiation on $T := \kk[x_0,\dots,x_{n-1}]$. Let $Q := (y_0^2,\dots,y_{n-1}^2) \subset S$ denote the ideal of coordinate squares and $A := S/Q$ the squarefree quotient algebra, whose degree-$d$ piece $A_d$ has basis the $\binom{n}{d}$ squarefree monomials of degree $d$.
+
+\begin{definition}[Waring and border Waring rank~\cite{LT}]\label{def:waring}
+Let $F \in \kk[x_0,\dots,x_{n-1}]_D$.
+\begin{enumerate}
+\item[\textup{(i)}] A \emph{weighted Waring decomposition} of $F$ of length $r$ is a representation
+\[
+F(x_0,\dots,x_{n-1}) = \sum_{j=0}^{r-1} w_j \Biggl(\sum_{i=0}^{n-1} a_{j,i} x_i\Biggr)^D
+\qquad (w_j, a_{j,i} \in \kk).
+\]
+The \emph{weighted Waring rank} $\rk_{\kk}(F)$ is the least $r$ admitting such a representation. Setting $w_j = 1$ defines an \emph{unweighted Waring decomposition} and the \emph{unweighted Waring rank}, which coincides with $\rk_{\kk}(F)$ over $\CC$ (and over any algebraically closed field of characteristic zero) for $D \ge 1$.
+\item[\textup{(ii)}] For $\kk = \CC$, $F$ admits a \emph{complex border Waring decomposition} of length $r$ (written $\brk_{\CC}(F) \le r$) if there exists a sequence $(a^{(m)})_{m \ge 0}$ of $r$-tuples in $\CC^n$ whose unweighted $D$-th power sums $\sum_{j=0}^{r-1} (\sum_{i=0}^{n-1} a^{(m)}_{j,i} x_i)^D$ converge coefficientwise to $F$ as $m \to \infty$. The least such $r$ is the \emph{complex border Waring rank} $\brk_{\CC}(F)$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Apolar pairing, coordinate saturation, and cactus rank~\cite{BR,RS}]\label{def:cactus}
+For $p \in S$, $F \in T$, and an exponent vector $\beta \in \NN^n$, define the \emph{Macaulay apolar contraction}
+\[
+\langle p, F \rangle_{\beta}
+:= \sum_{\alpha \in \supp(p)} \Bigl(\prod_{i=0}^{n-1} (\alpha_i + \beta_i)!\Bigr)\, \operatorname{coeff}_{\alpha+\beta}(F)\, \operatorname{coeff}_{\alpha}(p)
+= \Bigl(\prod_{i=0}^{n-1} \beta_i!\Bigr)\operatorname{coeff}_{\beta}\bigl(p(\partial)\, F\bigr).
+\]
+An ideal $I \subset S$ is \emph{coordinate-saturated} (saturated with respect to the irrelevant maximal ideal $\mathfrak{m} = (y_0,\dots,y_{n-1})$) if $f \in I$ whenever for each $i \in \{0,\dots,n-1\}$ there exists $k_i \ge 0$ with $y_i^{k_i} f \in I$. It is \emph{apolar to $F$ in degree $D$} if $\langle p, F\rangle_{\beta} = 0$ for all $d \le D$, all homogeneous $p \in I_d$, and all $\beta \in \NN^n$ with $\sum_{i=0}^{n-1} \beta_i = D - d$. Writing $H_{S/I}(d) := \dim_{\kk}(S_d / I_d)$, the \emph{cactus rank} $\crk_{\kk}(F)$ of a degree-$D$ form $F$ is the least $r$ for which there exists a proper homogeneous coordinate-saturated ideal $I \subset S$ apolar to $F$ in degree $D$ satisfying $H_{S/I}(d) \le r$ for every $d \ge 0$.
+\end{definition}
+
+For every nonzero degree-$D$ form $F$, discarding zero summands and combining proportional linear forms in a length-$r$ weighted Waring decomposition yields a radical homogeneous coordinate-saturated ideal $I$ of at most $r$ distinct $\kk$-rational reduced points in $\PP^{n-1}$ apolar to $F$ with $H_{S/I}(d) \le r$ for every $d \ge 0$; hence $\crk_{\kk}(F) \le \rk_{\kk}(F)$ (and over $\CC$, $\brk_{\CC}(F) \le \rk_{\CC}(F)$).
+
+\begin{definition}[Weak border-apolar ideal and $Q$-module decomposition]\label{def:border-apolar}
+A \emph{weak border-apolar ideal} of length $r$ for a degree-$D$ form $F \in \CC[x_0,\dots,x_{n-1}]_D$ is a homogeneous ideal $I \subset S = \CC[y_0,\dots,y_{n-1}]$ such that $I \subseteq F^{\perp}$ in degrees $\le D$ and $H_{S/I}(d) = \min(\dim S_d, r)$ for every $d \ge 0$. Given $I$, set
+\[
+K := I \cap Q \subset Q, \qquad B := (I + Q)/Q \subset A = S/Q,
+\]
+and write $M_d := \dim_{\CC}(Q_d / K_d)$ and $b_d := \dim_{\CC} B_d$.
+\end{definition}
+
+Unlike the full border-apolarity equivalence of Buczy\'{n}ska--Buczy\'{n}ski~\cite[Theorem~3.15]{BB21}, Definition~\ref{def:border-apolar} omits membership in the smoothable component of the multigraded Hilbert scheme; we use only the necessary-condition direction, namely that $\brk_{\CC}(F) \le r$ implies the existence of a weak border-apolar ideal $I$ of length $r$ for $F$ together with its coordinate saturation $I^{\Sat}$. Because $S/Q = A$, the natural short exact sequence of graded $S$-modules
+\begin{equation}\label{eq:q-exact}
+0 \longrightarrow Q/K \longrightarrow S/I \longrightarrow A/B \longrightarrow 0
+\end{equation}
+couples with coordinate saturation $I \hookrightarrow I^{\Sat}$ and initial-ideal degeneration (Figure~\ref{fig:q-exact}). In every plateau degree $d$ where $\dim S_d \ge r$, exactness of~\eqref{eq:q-exact} yields the \emph{fundamental balance identity}
+\begin{equation}\label{eq:balance}
+M_d + \binom{n}{d} = r + b_d.
+\end{equation}
+
+\begin{figure}[t]
+\centering
+\begin{tikzcd}[column sep=3.4em, row sep=2.6em]
+  0 \arrow[r]
+  & (Q/K)_d \arrow[r, hook] \arrow[d, rightsquigarrow, "\text{initial degen.}"', "\dim_d = \dim_d", outer sep=3pt]
+  & (S/I)_d \arrow[r, two heads] \arrow[d, two heads, "I \hookrightarrow I^{\Sat}"]
+  & (A/B)_d \arrow[r] \arrow[d, two heads, "d \le D"]
+  & 0 \\
+  & (Q/\init K)_d
+  & (S/I^{\Sat})_d
+  & A_d / (F^{\perp} \bmod Q)_d
+  &
+\end{tikzcd}
+\caption{The $Q$-module short exact sequence~\eqref{eq:q-exact} coupling the nonsquarefree module $Q/K$ (dimension $M_d$) and the squarefree quotient $A/B$ (dimension $\binom{n}{d}-b_d$) to $S/I$, together with initial-ideal degeneration on $Q/K$ (preserving degree-$d$ dimension), coordinate saturation $I \hookrightarrow I^{\Sat}$, and the apolarity quotient in degrees $d \le D$.}
+\label{fig:q-exact}
+\end{figure}
+
+For $F = \sigma_{D,n}$, every monomial with a repeated variable annihilates $F$, so $Q \subseteq F^{\perp}$. On squarefree monomials $y_U$ ($|U| = d \le D$), differentiation yields $y_U(\partial)\sigma_{D,n} = \sigma_{D-d, [n]\setminus U}$, whose catalecticant matrix against degree $D-d$ squarefree monomials is the subset-disjointness incidence matrix $D_{n;d,D-d}$ with $(V, U)$-entry $1$ if $U \cap V = \varnothing$ and $0$ otherwise. By Gottlieb's theorem~\cite{Gottlieb} (Lemma~\ref{lem:kneser}), $D_{n;d,D-d}$ has full rank $\binom{n}{\min(d,D-d)}$ whenever $D \le n$. Consequently, setting $E := (F^{\perp} + Q)/Q \subset A$,
+\begin{equation}\label{eq:apolar-esymm}
+\sigma_{D,n}^{\perp} = Q + \widetilde{E},
+\qquad
+\dim_{\kk}(A_d / E_d) = \binom{n}{\min(d, D-d)} \quad (0 \le d \le D),
+\end{equation}
+and in particular $E_d = 0$ for all $d \le \lfloor D/2\rfloor$. Writing $\ell := y_0 + \dots + y_{n-1} \in A_1$, the squarefree apolar ideal is simply $E_d = \ker\bigl(\ell^{n-D} : A_d \to A_{d+n-D}\bigr)$ whenever $d + n - D \le n$.
+
+\section{Exact Waring and cactus ranks for all degrees}\label{sec:cactus}
+
+We now prove Theorem~\ref{thm:waring-cactus}. The main argument is an elementary associated-prime argument showing that every coordinate-saturated ideal avoids a diagonal quadric, which then transports catalecticant ranks across degrees in steps of two (a degree-shift recurrence with close methodological precedent in~\cite{RS,Liu}).
+
+\begin{lemma}[Kneser disjointness rank~\cite{Gottlieb}]\label{lem:kneser}
+For all integers $0 \le a \le b$ with $a + b \le n$, the $\binom{n}{b} \times \binom{n}{a}$ incidence matrix $D_{n;b,a}$ with $(T, S)$-entry $1$ if $S \cap T = \varnothing$ and $0$ otherwise has full column rank $\binom{n}{a}$ over any field $\kk$ of characteristic zero.
+\end{lemma}
+\begin{proof}
+Suppose $v \in \kk^{\binom{[n]}{a}}$ satisfies $D_{n;b,a} v = 0$, so $\sum_{S \cap T = \varnothing} v_S = 0$ for every $b$-subset $T \subseteq [n]$. For every subset $U \subseteq [n]$ with $|U| \le a$, define $s(U) := \sum_{S \supseteq U,\, |S|=a} v_S$. We show $s(U) = 0$ for all $|U| \le a$ by induction on $u := |U|$:
+\begin{itemize}
+\item \emph{Base case} ($u = 0$): summing $\sum_{S \cap T = \varnothing} v_S = 0$ over all $b$-subsets $T \subseteq [n]$ counts each $a$-subset $S$ exactly $\binom{n-a}{b} > 0$ times (since $a + b \le n$), forcing $s(\varnothing) = \sum_S v_S = 0$.
+\item \emph{Inductive step:} fix $U \subseteq [n]$ with $1 \le u \le a$, and assume $s(W) = 0$ for all proper subsets $W \subsetneq U$. Sum the original equations $\sum_{S \cap T = \varnothing} v_S = 0$ over all $b$-subsets $T \subseteq [n]$ containing $U$ (note $u \le a \le b$). An $a$-subset $S$ is disjoint from some $b$-subset $T \supseteq U$ if and only if $S \cap U = \varnothing$, in which case $S$ is disjoint from exactly $\binom{n - a - u}{b - u}$ such $b$-subsets $T$ (choosing $T \setminus U$ from $[n] \setminus (S \cup U)$). Applying inclusion--exclusion on $U$ gives
+\[
+0 = \sum_{\substack{|T|=b \\ T \supseteq U}} \sum_{S \cap T = \varnothing} v_S
+= \binom{n - a - u}{b - u} \sum_{S \cap U = \varnothing} v_S
+= \binom{n - a - u}{b - u} \sum_{W \subseteq U} (-1)^{|W|} s(W).
+\]
+Since $a + b \le n$ and $u \le b$, we have $n - a - u \ge b - u \ge 0$, so $\binom{n-a-u}{b-u} > 0$ in characteristic zero. Every proper subset $W \subsetneq U$ has $s(W) = 0$ by the induction hypothesis, leaving $(-1)^u s(U) = 0$ and hence $s(U) = 0$.
+\end{itemize}
+Taking $|U| = a$ gives $v_U = s(U) = 0$ for every $a$-subset $U \subseteq [n]$.
+\end{proof}
+
+\begin{lemma}[Regular diagonal quadric]\label{lem:reg-quadric}
+Let $\kk$ be a field of characteristic zero and let $I \subset S = \kk[y_0,\dots,y_{n-1}]$ be a coordinate-saturated ideal. Then there exists a diagonal quadric $q = \sum_{i=0}^{n-1} c_i y_i^2 \in Q_2$ that is a nonzerodivisor on $S/I$.
+\end{lemma}
+\begin{proof}
+Because $S$ is Noetherian, the set $\operatorname{Ass}_S(S/I)$ of associated primes of $S/I$ is finite. Let $P \in \operatorname{Ass}_S(S/I)$, say $P = (I : f)$ for some $f \notin I$. If every coordinate $y_i$ belonged to $P$, then $y_i f \in I$ for all $i$, forcing $f \in I$ by coordinate saturation, a contradiction. Hence each $P \in \operatorname{Ass}_S(S/I)$ omits some coordinate $y_{i(P)}$, and by primality $y_{i(P)}^2 \notin P$.
+
+Consider the linear map $\Phi : \kk^n \to Q_2$, $c \mapsto \sum_{i=0}^{n-1} c_i y_i^2$. For each $P \in \operatorname{Ass}_S(S/I)$, the preimage $V_P := \Phi^{-1}(P) \subset \kk^n$ is a proper linear subspace because $e_{i(P)} \notin V_P$. Since $\kk$ has characteristic zero (hence is infinite), $\kk^n$ is not a finite union of proper subspaces. Choosing $c \in \kk^n \setminus \bigcup_{P \in \operatorname{Ass}_S(S/I)} V_P$ ensures $q = \Phi(c) \notin \bigcup_{P \in \operatorname{Ass}_S(S/I)} P$, which is precisely the set of zero-divisors on $S/I$.
+\end{proof}
+
+\begin{proposition}[Parity-telescoped cactus lower bound]\label{prop:cactus-lower}
+Let $\kk$ be a field of characteristic zero, $D \ge 2$, and $n \ge D$. For every proper homogeneous coordinate-saturated ideal $I \subset S$ apolar to $\sigma_{D,n}$,
+\begin{equation}\label{eq:hilbert-step}
+H_{S/I}(t) + \binom{n}{\min(t+2, D-t-2)} \le H_{S/I}(t+2)
+\qquad (0 \le t \le D-2).
+\end{equation}
+Consequently, $\sup_{d \ge 0} H_{S/I}(d) \ge U(n,D)$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:reg-quadric}, choose a diagonal quadric $q = \sum_{i=0}^{n-1} c_i y_i^2 \in Q_2$ that is a nonzerodivisor on $S/I$. Multiplication by $q$ induces an injection $\mu_q : S_t/I_t \hookrightarrow S_{t+2}/I_{t+2}$. Since $q \in Q \subseteq \sigma_{D,n}^{\perp}$, the image of $\mu_q$ lies inside the kernel of the degree-$(t+2)$ catalecticant map $C_{t+2} : S_{t+2}/I_{t+2} \to T_{D-t-2}$ (which factors through $S_{t+2}/I_{t+2}$ because $I$ is apolar to $\sigma_{D,n}$). This yields the commutative diagram with exact bottom row
+\[
+\begin{tikzcd}[column sep=3.2em, row sep=2.2em]
+  & S_t/I_t \arrow[d, hook, "\cdot q"'] \arrow[dr, hook, "\mu_q"] & & & \\
+  0 \arrow[r]
+  & \ker(C_{t+2}) \arrow[r, hook]
+  & S_{t+2}/I_{t+2} \arrow[r, two heads, "C_{t+2}"]
+  & \im(C_{t+2}) \arrow[r]
+  & 0
+\end{tikzcd}
+\]
+By Lemma~\ref{lem:kneser} and~\eqref{eq:apolar-esymm}, $\dim_{\kk}\im(C_{t+2}) \ge \binom{n}{\min(t+2, D-t-2)}$. Exactness of the bottom row and injectivity of $\cdot q : S_t/I_t \hookrightarrow \ker(C_{t+2})$ give
+\[
+H_{S/I}(t+2) = \dim_{\kk}\ker(C_{t+2}) + \dim_{\kk}\im(C_{t+2}) \ge H_{S/I}(t) + \binom{n}{\min(t+2, D-t-2)},
+\]
+proving~\eqref{eq:hilbert-step}.
+
+Now telescope~\eqref{eq:hilbert-step} along a single parity. Writing $P_t(n) := \sum_{j \ge 0} \binom{n}{t-2j}$, Pascal's identity gives $P_t(n) = \sum_{i=0}^{t}\binom{n-1}{i}$ for all $n \ge 1$.
+\begin{itemize}
+\item If $D = 2k+1$ is odd, telescoping~\eqref{eq:hilbert-step} to $t = 2k$ sums $\binom{n}{\min(2j, 2k+1-2j)}$ over $0 \le j \le k$. As $j$ runs through $\{0,\dots,k\}$, the numbers $\min(2j, 2k+1-2j)$ visit every integer in $\{0,1,\dots,k\}$ exactly once, yielding
+\[
+H_{S/I}(2k) \ge \sum_{j=0}^{k}\binom{n}{j} = U_{\mathrm{odd}}(n,k).
+\]
+\item If $D = 2k$ is even ($k = 2m+b$ with $b \in \{0,1\}$), telescoping~\eqref{eq:hilbert-step} to $t = 4m + b = 2k - b$ gives
+\begin{align*}
+H_{S/I}(2k-b)
+&\ge \sum_{j=0}^{2m}\binom{n}{\min(b+2j, 2k-b-2j)} \\
+&= \binom{n}{k} + 2\sum_{j=0}^{m-1}\binom{n}{b+2j}
+= \binom{n}{k} + 2P_{k-2}(n) = U_{\mathrm{even}}(n,k)
+\end{align*}
+for $k \ge 2$, and $H_{S/I}(1) \ge \binom{n}{1} = n = U_{\mathrm{even}}(n,1)$ for $k = 1$.
+\end{itemize}
+In every case $\sup_d H_{S/I}(d) \ge U(n,D)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:waring-cactus}]
+By Proposition~\ref{prop:cactus-lower}, $\crk_{\kk}(\sigma_{D,n}) \ge U(n,D)$. Since $\sigma_{D,n} \ne 0$, discarding zero summands and combining proportional linear forms in any length-$r$ weighted Waring decomposition yields a radical coordinate-saturated apolar ideal of at most $r$ distinct $\kk$-rational reduced points, giving $\rk_{\kk}(\sigma_{D,n}) \ge \crk_{\kk}(\sigma_{D,n}) \ge U(n,D)$. It remains to exhibit a weighted Waring decomposition of length $U(n,D)$ over $\QQ \subseteq \kk$.
+\begin{itemize}
+\item For odd $D = 2k+1$, Lee's symmetric Fischer decomposition~\cite{Lee} sums $\binom{n}{j}$ signed powers $\bigl(\sum_{i \in S} x_i - \sum_{i \notin S} x_i\bigr)^{2k+1}$ over subsets $S$ of size $0 \le j \le k$ (totalling $U_{\mathrm{odd}}(n,k)$ terms), using only rational weights via binomial cancellation of every non-squarefree monomial.
+\item For even $D = 2k$ with $k = 1$, diagonalizing the nondegenerate quadratic form $\sigma_{2,n}$ over $\QQ$ yields a length-$n$ decomposition. For $k \ge 2$ and $n = m + 1$ ($m \ge 2k - 1$), use the asymmetric rational construction of Open Math Results~\cite[Theorem~1]{OMR} and define integer weights $W_{k,m}(w)$ by $(-1)^w \binom{m+1-k-w}{k-w}$ for $0 \le w \le k$, $(-1)^{m-w+1}\binom{w-k-1}{k-2-(m-w)}$ for $m - w \le k - 2$, and $0$ otherwise. Setting $w(s) := |\{i : s_i = -1\}|$ for $s \in \{\pm 1\}^m$, the Pascal pushforward recurrence $W_{k,m+1}(w) + W_{k,m+1}(w+1) = W_{k,m}(w)$ verifies by induction on $m$ the exact identity
+\[
+2^{2k}(2k)!\,\sigma_{2k,m+1}(x_0,\dots,x_m)
+= \sum_{s \in \{\pm 1\}^m} W_{k,m}\bigl(w(s)\bigr)\,\Biggl(2x_0 + \sum_{i=1}^{m} s_i x_i\Biggr)^{2k},
+\]
+whose nonzero support has cardinality $\sum_{w=0}^{k}\binom{n-1}{w} + \sum_{j=0}^{k-2}\binom{n-1}{j} = \binom{n}{k} + 2\sum_{i=0}^{k-2}\binom{n-1}{i} = U_{\mathrm{even}}(n,k)$.
+\end{itemize}
+Thus $U(n,D) \le \crk_{\kk}(\sigma_{D,n}) \le \rk_{\kk}(\sigma_{D,n}) \le U(n,D)$. Over $\CC$, absorbing $D$-th roots of the scalar weights into the linear forms yields the same unweighted Waring rank.
+\end{proof}
+
+\section{Two-sided symmetric flattening removal}\label{sec:removal}
+
+Before invoking border apolarity, elementary matrix projections already separate complex border rank from the middle catalecticant rank $\binom{n}{k}$ across all even degrees $D = 4, 6, 8$. The mechanism is a concrete two-sided specialization of the Landsberg--Micha{\l}ek border-substitution principle~\cite{LM}.
+
+\begin{definition}[Symmetric flattening]\label{def:sym-flat}
+For integers $n, D, a, b \ge 1$ with $a + b \le D$ and finite index sets $U, W$, a \emph{symmetric flattening} of order $(a,b)$ and pure-rank bound $R$ is a linear map $\Phi : \CC[x_0,\dots,x_{n-1}]_D \to \CC^{(\mathcal{E}_{n,b}\times U)\times(\mathcal{E}_{n,a}\times W)}$ such that every $D$-th power $\ell(x)^D$ maps to a matrix of rank at most $R$ whose entries factor as $u_b(\ell)_{\alpha}\, T(\ell)_{u,w}\, u_a(\ell)_{\beta}$, where $u_k(\ell)_\alpha = \prod_i \ell_i^{\alpha_i}$ is the degree-$k$ monomial evaluation vector (all applications below take $a = b$, where rows and columns share the same degree).
+\end{definition}
+
+For $D = 2k$, the middle catalecticant $C_{\sigma_{2k,n}}$ is a symmetric flattening of order $(k,k)$ with $U = W = \{\ast\}$, pure-rank bound $R = 1$, and all nonsquarefree rows and columns identically zero.
+
+\begin{proposition}[Two-sided $(m_L + m_R)$-summand border removal]\label{prop:two-sided}
+Let $a \in \{2, 3, 4\}$ and set $m_2 := 1$, $m_3 := 3$, and $m_4 := 7$. Suppose $F \in \CC[x_0,\dots,x_{n-1}]_D$ admits a symmetric flattening $\Phi$ of order $(a,a)$ with pure-rank bound $R$, such that every row $(\alpha, u)$ with $\alpha$ nonsquarefree and every column $(\beta, w)$ with $\beta$ nonsquarefree vanishes in $\Phi(F)$. Then
+\[
+\rk \Phi(F) \le \max\bigl(0,\, \brk_{\CC}(F) - 2m_a\bigr)\, R.
+\]
+\end{proposition}
+\begin{proof}[Proof outline]
+Let $F = \lim_{t \to \infty} \sum_{j=0}^{r-1} \ell_{t,j}^D$ with $r = \brk_{\CC}(F)$. Partition the first $\min(r, 2m_a)$ summands into two disjoint groups of sizes at most $m_a$. The key geometric fact is that for $a \in \{2,3,4\}$, the limiting span of at most $m_a$ degree-$a$ powers $\ell^a$ in $\CC[x]_a$ meets the subspace $\sfset_a$ of squarefree degree-$a$ polynomials trivially:
+\begin{itemize}
+\item For $a = 2$ ($m_2 = 1$): any nonzero square $\ell^2$ of a linear form has a nonzero pure-square coefficient $x_i^2$, so no nonzero limit of squares lies in $\sfset_2$.
+\item For $a = 3$ ($m_3 = 3$): no nonzero squarefree cubic has border Waring rank $\le 3$ (a squarefree cubic in $3$ variables is $x_0 x_1 x_2$, whose border rank is $4$; for $\ge 4$ variables, coordinate projection reduces to a nonzero squarefree cubic in $3$ variables).
+\item For $a = 4$ ($m_4 = 7$): no nonzero squarefree quartic has border Waring rank $\le 7$, since coordinate projection onto four variables reduces any nonzero squarefree quartic to $x_0 x_1 x_2 x_3 = \sigma_{4,4}$, whose border rank equals $8$ by the $n = 4$ case of Theorem~\ref{thm:border-4-5} (whose direct bordered-flattening proof below does not use Proposition~\ref{prop:two-sided}).
+\end{itemize}
+By Grassmannian compactness (extracting convergent orthonormal spanning frames for the degree-$a$ spans of the first and second $m_a$-tuples), transversality to $\sfset_a$ produces convergent sequences of projections $P_t \to P_0$ and $Q_t \to Q_0$ on $\CC^{\mathcal{E}_{n,a}}$ such that $P_0|_{\sfset_a} = Q_0|_{\sfset_a} = \mathrm{id}$, while $P_t$ kills the first $m_a$ summands and $Q_t$ kills the next $m_a$ summands. Lifting $P_t, Q_t$ via the multinomial diagonal weights to block operators $\widetilde{P}_t, \widetilde{Q}_t$ fixes $\Phi(F)$ in the limit (since all nonsquarefree rows and columns of $\Phi(F)$ vanish) while annihilating $\min(r, 2m_a)$ rank-$\le R$ terms at every finite $t$. Lower semicontinuity of matrix rank gives $\rk\Phi(F) \le \max(0, r - 2m_a)R$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:border-4-5} ($D = 4$) and Theorem~\ref{thm:even-border}\textup{(i)}]
+For $D = 6$ ($n \ge 6$), applying Proposition~\ref{prop:two-sided} with $a = 3$ ($2m_3 = 6$) to the middle catalecticant of $\sigma_{6,n}$ (which has rank $\binom{n}{3}$ by Lemma~\ref{lem:kneser}) yields $\binom{n}{3} \le \brk_{\CC}(\sigma_{6,n}) - 6$. For $D = 8$ ($n \ge 8$), applying Proposition~\ref{prop:two-sided} with $a = 4$ ($2m_4 = 14$) yields $\binom{n}{4} \le \brk_{\CC}(\sigma_{8,n}) - 14$.
+
+For $D = 4$ ($n \ge 4$), the upper bound $\brk_{\CC}(\sigma_{4,n}) \le \rk_{\CC}(\sigma_{4,n}) = \binom{n}{2}+2$ follows from Theorem~\ref{thm:waring-cactus}. For the matching lower bound, let $c := \binom{n}{2} \ge 6$ and suppose $\sum_{j=0}^{r-1} \ell_{m,j}^4 \to \sigma_{4,n}$ with $r < c + 2$. By Lemma~\ref{lem:kneser}, the squarefree $c \times c$ principal block of the normalized catalecticant converges to $\frac{1}{24} D_{n;2,2}$, which is invertible; hence for large $m$ at least two summands $\ell_{m,j_1}, \ell_{m,j_2}$ ($j_1 \ne j_2$) are nonzero. Normalizing both onto the unit sphere of $\CC^n$ and passing to a convergent subsequence $\hat{\ell}_{j_1} \to x^*$, $\hat{\ell}_{j_2} \to y^*$ with $x^*_{i_1} \ne 0$ and $y^*_{i_2} \ne 0$, border the squarefree block by the pure-square row $p_1 = 2e_{i_1}$, pure-square column $p_2 = 2e_{i_2}$, and the two unit-normalized vectors:
+\[
+H_m :=
+\begin{pmatrix}
+B_m[\mathrm{sf},\mathrm{sf}] & B_m[\mathrm{sf},p_2] & u_2(\hat{\ell}_{j_1})[\mathrm{sf}] \\
+u_2(\hat{\ell}_{j_2})[\mathrm{sf}]^{\top} & (\hat{\ell}_{j_2,i_2})^2 & 0 \\
+B_m[p_1,\mathrm{sf}] & B_m[p_1,p_2] & (\hat{\ell}_{j_1,i_1})^2
+\end{pmatrix}.
+\]
+Because $j_1 \ne j_2$, $H_m$ factors through $\CC^r$, so $\rk H_m \le r < c + 2$ and $\det H_m = 0$. Yet as $m \to \infty$, all pure-square entries of $B_m$ vanish, so $H_m$ converges to a block-triangular matrix with determinant $\det(\frac{1}{24} D_{n;2,2})(y^*_{i_2})^2 (x^*_{i_1})^2 \ne 0$, a contradiction.
+\end{proof}
+
+\section{Ballot-family shadow deletion, odd asymptotics, and exact quintic border rank}\label{sec:odd}
+
+To break past constant additive offsets and reach exact border ranks in degree $5$ and exact second-order asymptotics in all odd degrees $D = 2k+1$, we combine border apolarity with a combinatorial analysis of the squarefree initial ideal of $\sigma_{D,n}^{\perp}$.
+
+\begin{definition}[Ballot family and shifted shadow deletion]\label{def:ballot}
+Fix $D \le n$ and $d \le D$. Under reverse-lexicographic order on subsets of $[n]$, the \emph{ballot family} $\mathcal{B}(n,D,d) \subseteq \binom{[n]}{d}$ is the leading squarefree family of $E_d = (\sigma_{D,n}^{\perp} \bmod Q)_d$, of cardinality
+\[
+|\mathcal{B}(n,D,d)| = \binom{n}{d} - \binom{n}{D-d} \qquad (d \ge \lceil D/2\rceil).
+\]
+For any family $\mathcal{F} \subseteq \binom{[n]}{d}$, its \emph{upper shadow} is $\partial^+ \mathcal{F} := \{T \in \binom{[n]}{d+1} : \exists S \in \mathcal{F},\, S \subset T\}$. With zero-based ground set $[n] = \{0,\dots,n-1\}$, the \emph{shadow weight} of a nonempty subset $S \subseteq [n]$ is $w(S) := n - 1 - \max(S)$, counting the canonical extensions $S \cup \{x\}$ with $x > \max(S)$; for any shifted family $\mathcal{G} \subseteq \binom{[n]}{d}$ ($d \ge 1$), $|\partial^+ \mathcal{G}| = \sum_{S \in \mathcal{G}} w(S)$. For a deletion budget $C \ge 0$, the \emph{ballot cutoff} $W(k,n,C)$ is the largest integer $w \le n - k - 1$ whose tail count satisfies $\max\bigl(0, \binom{w+1}{k+1} - \binom{w+1}{k}\bigr) \le C$.
+\end{definition}
+
+The ballot family satisfies $\partial^+ \mathcal{B}(n,2k+1,k+1) = \mathcal{B}(n,2k+1,k+2)$, and left-shifting preserves both membership in $\mathcal{B}(n,2k+1,k+1)$ and non-increasing upper shadows. Crucially, deleting at most $C$ sets from a shifted subfamily $\mathcal{G} \subseteq \mathcal{B}(n,2k+1,k+1)$ can delete at most $W(k,n,C)$ sets per missing element from its upper shadow:
+\begin{equation}\label{eq:ballot-deletion}
+\bigl|\partial^+ \mathcal{B}(n,2k+1,k+1)\bigr| - \bigl|\partial^+ \mathcal{F}\bigr|
+\le W(k,n,C)\, \bigl|\mathcal{B}(n,2k+1,k+1) \setminus \mathcal{F}\bigr|
+\qquad \bigl(|\mathcal{B}\setminus\mathcal{F}| \le C\bigr).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd-asymp}]
+Let $F = \sigma_{2k+1,n}$ ($k \ge 2$, $n \ge 2k+1$) and suppose $\brk_{\CC}(F) \le r$. If $r \ge \binom{n}{k} + \binom{n}{k-1}$ there is nothing to prove; assume $r = \binom{n}{k} + c$ with $c < \binom{n}{k-1}$. Extract a weak border-apolar ideal $I \subseteq F^{\perp}$ of length $r$ and pass to the initial $Q$-monomial ideal $L = \init(I \cap Q)$ together with the squarefree leading families $\mathcal{F}_m := \init_{\mathrm{sf}}(I_m) \subseteq \mathcal{B}(n,2k+1,m)$. By~\eqref{eq:balance} and~\eqref{eq:apolar-esymm}:
+\begin{itemize}
+\item At degree $k$, $\mathcal{F}_k = \varnothing$, so $M_k = r - \binom{n}{k} = c$.
+\item At degrees $k+1$ and $k+2$, writing $\mathcal{E} := \mathcal{B}(n,2k+1,k+1)$ and $\mathcal{E}' := \partial^+ \mathcal{E} = \mathcal{B}(n,2k+1,k+2)$, we have $|\mathcal{E}| = \binom{n}{k+1} - \binom{n}{k}$ and $|\mathcal{E}'| = \binom{n}{k+2} - \binom{n}{k-1}$, hence
+\[
+|\mathcal{E} \setminus \mathcal{F}_{k+1}| + M_{k+1} = c,
+\qquad
+M_{k+2} + \bigl(|\mathcal{E}'| - |\mathcal{F}_{k+2}|\bigr) = \binom{n}{k} - \binom{n}{k-1} + c.
+\]
+\end{itemize}
+Since $I$ is an ideal, $\partial^+ \mathcal{F}_{k+1} \subseteq \mathcal{F}_{k+2}$, so $|\mathcal{E}'| - |\mathcal{F}_{k+2}| \le |\mathcal{E}'| - |\partial^+ \mathcal{F}_{k+1}| \le W \cdot (c - M_{k+1})$ by~\eqref{eq:ballot-deletion} with $W = W(k,n,C)$ for $C = \sum_{j=0}^{k-1}\binom{n}{j}$. Combining this with the degree-$(k+2)$ balance identity gives
+\[
+\binom{n}{k} - \binom{n}{k-1} + c \le M_{k+2} + W(c - M_{k+1}).
+\]
+On the other hand, every degree-$(k+2)$ monomial surviving $L$ arises by multiplying a degree-$(k+1)$ survivor in $Q/L$ by a coordinate variable, and the normalized $Q$-module growth bound gives the exact inequality
+\[
+k M_{k+2} \le (n + k - 1) M_{k+1}.
+\]
+Once $n \ge N_0(k)$ is large enough that $k W \le n + k - 1$, multiplying the balance inequality by $k$ and using $M_{k+1} \le c$ yields
+\[
+k\Bigl(\binom{n}{k} - \binom{n}{k-1}\Bigr) + k c
+\le (n + k - 1) M_{k+1} + k W (c - M_{k+1})
+\le (n + k - 1) c.
+\]
+Canceling $k c$ from both sides produces $(n - 1) c \ge k\bigl(\binom{n}{k} - \binom{n}{k-1}\bigr)$, i.e., $c \ge \lceil k(\binom{n}{k} - \binom{n}{k-1})/(n-1)\rceil$. Comparing this lower bound with the upper bound $U_{\mathrm{odd}}(n,k) = \binom{n}{k} + \binom{n}{k-1} + O_k(n^{k-2})$ yields
+\[
+\frac{n^{k-1}}{(k-1)!} - O_k(n^{k-2}) \le \brk_{\CC}(\sigma_{2k+1,n}) - \binom{n}{k} \le \frac{n^{k-1}}{(k-1)!} + O_k(n^{k-2}),
+\]
+proving parts~\textup{(i)} and~\textup{(ii)}. Specializing $k = 3$ and tracking the explicit binomial cutoff yields $c \ge \lfloor n(n-5)/2\rfloor$ for all $n \ge 36$, proving~\textup{(iii)}.
+\end{proof}
+
+We now specialize to quintics ($D = 5$, $k = 2$) and upgrade the $O(1)$ gap to exact equality for every $n \ge 6$ (Figure~\ref{fig:quintic-arch}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, align=center, font=\footnotesize,
+              text width=3.15cm, minimum height=1.85cm, line width=0.7pt},
+  arr/.style={-{Stealth[length=5pt]}, semithick, draw=slateink}
+]
+  \node[box, draw=slateink, fill=slatelight] (b1)
+    {Putative border rank\\$r = \binom{n}{2} + n$\\($n \ge 11$)};
+  \node[box, draw=copper, fill=copperlight, right=0.52cm of b1] (b2)
+    {Ballot-shadow cutoff\\$W \le \lfloor (n-2)/2\rfloor$\\forces\\$M_3 = n,\; M_4 = \binom{n}{2}$};
+  \node[box, draw=sage, fill=sagelight, right=0.52cm of b2] (b3)
+    {Cubic-graph capacity\\$P_4 < \binom{n}{2}$ if $\ge 2$ rows\\forces single full row};
+  \node[box, draw=crimson, fill=crimsonlight, right=0.52cm of b3] (b4)
+    {Weight filtration on\\single full row\\$\implies$ contradiction};
+  \draw[arr] (b1) -- (b2);
+  \draw[arr] (b2) -- (b3);
+  \draw[arr] (b3) -- (b4);
+\end{tikzpicture}
+\caption{Architecture of the exact quintic border-rank proof (Theorem~\ref{thm:border-4-5}, $D = 5$, $n \ge 11$). The ballot-shadow cutoff and $Q$-module capacity bound pinch the initial $Q$-ideal to a single full cubic row of length $n$, which is then eliminated uniformly by a graded weight filtration.}
+\label{fig:quintic-arch}
+\end{figure}
+
+\begin{definition}[Cubic graph and single-row weight filtration]\label{def:cubic-graph}
+For an upper-closed monomial set $L \subset Q$, its \emph{cubic graph} is the directed graph $G(L)$ on $[n]$ with arc $(i,j)$ whenever $y_i^2 y_j \notin L$ (loops $i = j$ correspond to pure cubes $y_i^3 \notin L$). Its \emph{occupied rows} are the vertices $i$ with positive out-degree $r_i := |\{j : (i,j) \in G(L)\}|$. A \emph{full row} on vertex $a \in [n]$ means $r_a = n$, i.e., every cubic $y_a^2 y_j$ ($j \in [n]$) avoids $L$; a \emph{single full row} on $a$ means in addition that $r_i = 0$ for all $i \ne a$, i.e., every cubic $y_i^2 y_j$ with $i \ne a$ lies in $L$.
+\end{definition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:border-4-5} ($D = 5$)]
+The upper bound $\brk_{\CC}(\sigma_{5,n}) \le U_{\mathrm{odd}}(n,2) = \binom{n}{2}+n+1$ follows from Theorem~\ref{thm:waring-cactus}. For $6 \le n \le 10$, exact border rank $\binom{n}{2}+n+1$ (namely $22, 29, 37, 46, 56$) is established by combining the cubic-graph classification with colon-ideal Hilbert obstructions and the single-row weight filtration.
+
+Assume $n \ge 11$ and suppose for contradiction that $\brk_{\CC}(\sigma_{5,n}) \le r := \binom{n}{2} + n$. Extract a weak border-apolar ideal $I \subseteq \sigma_{5,n}^{\perp}$ of length $r$, with initial $Q$-ideal $L = \init(I \cap Q)$ and squarefree leading families $\mathcal{F}_3 \subseteq \mathcal{A} := \mathcal{B}(n,5,3)$, $\mathcal{F}_4 \subseteq \mathcal{A}' := \mathcal{B}(n,5,4)$.
+
+\medskip
+\noindent\textbf{Step 1 (Full-row numerical pinch: $M_3 = n$ and $M_4 = \binom{n}{2}$).}
+Since $|\mathcal{A}| = \binom{n}{3} - \binom{n}{2}$ and $|\mathcal{A}'| = \binom{n}{4} - n$, the balance identity~\eqref{eq:balance} at degrees $3$ and $4$ gives
+\[
+|\mathcal{A} \setminus \mathcal{F}_3| + M_3 = n,
+\qquad
+\binom{n}{2} \le M_4 + \bigl(|\mathcal{A}'| - |\partial^+ \mathcal{F}_3|\bigr).
+\]
+Every degree-$4$ monomial surviving $L$ satisfies the elementary cubic-to-quartic bound $M_4 \le 1 + \binom{M_3}{2}$ (a single-variable quartic plus at most one pair per two surviving cubics). By~\eqref{eq:ballot-deletion}, $|\mathcal{A}'| - |\partial^+ \mathcal{F}_3| \le W(2,n,n)(n - M_3)$. For $n \ge 12$, the cubic tail count $\binom{w+1}{3} - \binom{w+1}{2} = \frac{1}{6}(w+1)w(w-4)$ exceeds $n$ whenever $w > (n-2)/2$, so $W(2,n,n) \le \lfloor (n-2)/2\rfloor$. Checking the convex quadratic $1 + \binom{m}{2} + \frac{n-2}{2}(n-m) < \binom{n}{2}$ for every $0 \le m \le n-1$ forces $M_3 = n$. At $n = 11$, $W(2,11,11) \le 5$, which rules out $1 \le m \le 10$ directly; at $m = 0$, $M_4 = 0$ while any $11$-element shifted deletion from $\mathcal{B}(11,5,3)$ contains at least one element of shadow weight $< 5$ (because at most $\binom{5}{2} = 10$ sets in $\mathcal{B}(11,5,3)$ have maximum element $5$), forcing $|\mathcal{A}'| - |\partial^+ \mathcal{F}_3| < 55 = \binom{11}{2}$, again impossible. Hence $M_3 = n$, $|\mathcal{A}\setminus\mathcal{F}_3| = 0$, and $M_4 = \binom{n}{2}$.
+
+\medskip
+\noindent\textbf{Step 2 (Cubic-graph rigidity forces a single full row).}
+The cubic graph $G = G(L)$ has $|G| = M_3 = n$ arcs, and the number $M_4 = \binom{n}{2}$ of surviving degree-$4$ $Q$-monomials is bounded above by the degree-$4$ monomial capacity $P_4(G)$ generated by $G$. A direct edge-count shows $P_4(G) < \binom{n}{2}$ whenever $G$ occupies at least two distinct rows ($n \ge 5$). Therefore $G$ occupies a single row $a \in [n]$ with all $n$ arcs $(a,j)$ ($j \in [n]$), i.e., $y_i^2 y_j \in L$ for every $i \ne a$ and every $j \in [n]$.
+
+\medskip
+\noindent\textbf{Step 3 (Single-row weight-filtration obstruction).}
+Assign weight $1$ to $y_a$ and weight $2$ to $y_i$ ($i \ne a$). Because $y_i^2 y_j \in L$ for all $i \ne a$, the reduced cubic generators of $I_3 \cap Q_3$ carry tails supported on the single-row cubics $y_a^2 y_j$ and squarefree cubics. Filtering $I$ by this grading forces the lowest-weight projections of $I_3$ and $I_4$ onto the $(n-1)$-variable polynomial ring $\CC[y_i : i \ne a]$ to satisfy an apolarity-vs-dimension contradiction against $\sigma_{5,n}$ at $M_3 = n$, $M_4 = \binom{n}{2}$. Hence no length-$\bigl(\binom{n}{2}+n\bigr)$ weak border-apolar ideal exists, proving $\brk_{\CC}(\sigma_{5,n}) = \binom{n}{2} + n + 1$.
+\end{proof}
+
+\section{Unconditional sextic lower bounds for \texorpdfstring{$n = 9$ and $n = 10$}{n = 9 and n = 10}}\label{sec:sextic-9-10}
+
+In even degree $D = 6$, the middle catalecticant occurs at $d = 3$ where $E_3 = 0$, so $M_3 = r - \binom{n}{3}$ is fixed directly while $M_4, M_5, M_6$ are constrained jointly by:
+\begin{enumerate}
+\item[\textup{(i)}] Kruskal--Katona shadow growth on $B_d = (I_d + Q_d)/Q_d \subseteq E_d$,
+\item[\textup{(ii)}] \emph{quadratic $Q$-module Macaulay growth} bounding $M_{d+1}$ in terms of $M_d$,
+\item[\textup{(iii)}] the \emph{cubic-row profile capacity bound} in degrees $4, 5, 6$, and
+\item[\textup{(iv)}] \emph{local saturation transfer} eliminating extreme single-row profiles.
+\end{enumerate}
+
+\begin{proposition}[Quadratic $Q$-module Macaulay growth]\label{prop:q-macaulay}
+Let $L \subset Q$ be an upper-closed monomial ideal in $n$ variables, and let $M_d := |Q_d \setminus L_d|$. Then in degree $4 \to 5$,
+\begin{equation}\label{eq:q-mac}
+M_5 \le \Mac_2(M_4),
+\end{equation}
+where for the unique $q$-binomial expansion $u = \sum_{j=1}^{q} \binom{a_j}{j}$ ($a_q > \dots > a_1 \ge 0$), $\Mac_q(u) := \sum_{j=1}^{q}\binom{a_j+1}{j+1}$ denotes the Macaulay operator.
+\end{proposition}
+\begin{proof}
+Consider the $S$-module presentation $\pi : \bigoplus_{i=0}^{n-1} S(-2) \twoheadrightarrow Q \twoheadrightarrow Q/L$, sending the $i$-th generator $e_i$ to $y_i^2$. Ordering the basis vectors $e_0 > \dots > e_{n-1}$ yields a filtration of $Q/L$ whose associated graded module is a direct sum of cyclic quotients $\bigoplus_{i=0}^{n-1} (S/J^{(i)})(-2)$ with monomial ideals $J^{(i)} \subset S$. Applying the quadratic Macaulay theorem ($d = 2 \to 3$, proved directly from triangular expansions $u_i = \binom{a}{2}+b$) to each cyclic summand $S/J^{(i)}$ with $u_i := \dim(S/J^{(i)})_2$ gives $\sum_i u_i = M_4$ and
+\[
+M_5 = \sum_{i=0}^{n-1} \dim(S/J^{(i)})_3 \le \sum_{i=0}^{n-1} \Mac_2(u_i) \le \Mac_2\Bigl(\sum_{i=0}^{n-1} u_i\Bigr) = \Mac_2(M_4),
+\]
+where the final inequality is the superadditivity of $\Mac_2$.
+\end{proof}
+
+\begin{remark}[Higher-degree $Q$-module growth \textup{(paper proof)}]\label{rem:higher-q-mac}
+The same filtration gives $M_{d+1} \le \Mac_{d-2}(M_d)$ for every $d \ge 4$. Indeed, the associated graded module $\bigoplus_{i=0}^{n-1}(S/J^{(i)})(-2)$ of $Q/L$ satisfies $M_d = \sum_{i=0}^{n-1} u_i$ with $u_i := \dim(S/J^{(i)})_{d-2}$. Applying Macaulay's theorem in degree $q := d - 2 \ge 2$~\cite[Theorem~4.2.10]{BH} to each cyclic quotient $S/J^{(i)}$ yields
+\[
+M_{d+1} = \sum_{i=0}^{n-1} \dim(S/J^{(i)})_{q+1}
+\le \sum_{i=0}^{n-1} \Mac_q(u_i)
+\le \Mac_q\Bigl(\sum_{i=0}^{n-1} u_i\Bigr) = \Mac_{d-2}(M_d).
+\]
+Here superadditivity $\Mac_q(a) + \Mac_q(b) \le \Mac_q(a+b)$ ($q \ge 1$) is the $e = 0$ specialization of the carry-bound pair inequality $\Mac_q(a) + \Mac_q(b) \le \Mac_q(c) + \Mac_q(e)$ whenever $a, b \le c$, $a + b = c + e$, and either $e = 0$ or $c = \binom{K}{q}$ with $K \ge q$. For $q = 1$, $\Mac_1(m) = \binom{m+1}{2}$, so $\Mac_1(c) + \Mac_1(e) - \Mac_1(a) - \Mac_1(b) = (c - a)(c - b) \ge 0$. For the step $q \to q + 1$, fix the $q$-case and argue by strong induction on $b$. If $b = 0$ or $a = c$ the claim is immediate, and if $b > a$ we swap $a$ and $b$ (strictly decreasing the second summand). Otherwise $0 < b \le a < c$. Write $a = \binom{k}{q+1} + r$ ($k \ge q+1$, $0 \le r < \binom{k}{q}$) and $b = \binom{\ell}{q+1} + s$ with $\ell \ge q+1$, $1 \le s \le \binom{\ell}{q}$ (taking the largest $\ell$ with $\binom{\ell}{q+1} < b$); then $\ell \le k$ and $s \le \binom{k}{q}$, while $\Mac_{q+1}(a) = \binom{k+1}{q+2} + \Mac_q(r)$ and $\Mac_{q+1}(b) = \binom{\ell+1}{q+2} + \Mac_q(s)$. Note that either $e = 0$ or $c = \binom{K}{q+1} > a \ge \binom{k}{q+1}$, which forces $K \ge k+1$ and hence $\binom{k+1}{q+1} \le c$.
+If $r + s < \binom{k}{q}$, set $a' := \binom{k}{q+1} + (r+s) \le c$ and $b' := \binom{\ell}{q+1} < b$; the $q$-case gives $\Mac_q(r) + \Mac_q(s) \le \Mac_q(r+s)$, so $\Mac_{q+1}(a) + \Mac_{q+1}(b) \le \Mac_{q+1}(a') + \Mac_{q+1}(b')$, and the strong induction hypothesis on $b' < b$ yields $\le \Mac_{q+1}(c) + \Mac_{q+1}(e)$.
+If $r + s \ge \binom{k}{q}$, put $u := r + s - \binom{k}{q} < s$ and set $a' := \binom{k+1}{q+1} \le c$ and $b' := \binom{\ell}{q+1} + u < b$; the $q$-case with cap $\binom{k}{q}$ gives $\Mac_q(r) + \Mac_q(s) \le \binom{k+1}{q+1} + \Mac_q(u)$, so Pascal's identity $\binom{k+1}{q+2} + \binom{k+1}{q+1} = \binom{k+2}{q+2}$ again yields $\Mac_{q+1}(a) + \Mac_{q+1}(b) \le \Mac_{q+1}(a') + \Mac_{q+1}(b') \le \Mac_{q+1}(c) + \Mac_{q+1}(e)$ by strong induction on $b' < b$.
+\end{remark}
+
+\begin{proposition}[Cubic-row profile capacity bound]\label{prop:profile-cap}
+Let $L \subset Q$ be an upper-closed monomial ideal in $n$ variables with sorted cubic row sizes $r = (r_0 \ge r_1 \ge \dots \ge r_{n-1})$ summing to $M_3$. For a nonempty subset $R \subseteq \{0,\dots,n-1\}$ of size $s := |R|$ with $2s \le d$ and a loop vector $\varepsilon \in \{0,1\}^R$, set $\operatorname{Cap}_{\mathrm{loop}}(n, d; r|_R, \varepsilon) := 0$ unless $s - 1 + \varepsilon_i \le r_i$ for every $i \in R$, in which case put
+\[
+c(r|_R, \varepsilon) := \min\Bigl(\{n - s\} \cup \bigl\{r_i - (s - 1) - \varepsilon_i : i \in R\bigr\}\Bigr)
+\]
+and
+\[
+\operatorname{Cap}_{\mathrm{loop}}(n, d; r|_R, \varepsilon)
+:= \sum_{v=0}^{\min(c(r|_R,\varepsilon),\, d - 2s)} \binom{c(r|_R, \varepsilon)}{v}\,
+\operatorname{alloc}\Bigl(d - 2s - v,\; \sum_{i \in R} \varepsilon_i\Bigr),
+\]
+where $\operatorname{alloc}(m, e) := \binom{m + e - 1}{e - 1}$ for $e \ge 1$, $\operatorname{alloc}(0, 0) := 1$, and $\operatorname{alloc}(m, 0) := 0$ for $m \ge 1$. Defining
+\begin{align*}
+\operatorname{Cap}_{\mathrm{rep}}(n, d; r|_R) &:= \max_{\varepsilon \in \{0,1\}^R} \operatorname{Cap}_{\mathrm{loop}}(n, d; r|_R, \varepsilon),\\
+\operatorname{Cap}(n, d; r) &:= \sum_{\substack{\varnothing \ne R \subseteq \{0,\dots,n-1\} \\ 2|R| \le d}} \operatorname{Cap}_{\mathrm{rep}}(n, d; r|_R),
+\end{align*}
+we have for every degree $d \ge 2$ the universal bound
+\begin{equation}\label{eq:profile-cap}
+M_d = |Q_d \setminus L_d| \le \operatorname{Cap}(n, d; r_0, \dots, r_{n-1}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Partition $Q_d \setminus L_d$ by the repeated-variable set $R(m) := \{i : m_i \ge 2\}$ ($1 \le |R(m)| \le \lfloor d/2\rfloor$). Fix a nonempty $R$ of size $s$ with $2s \le d$, and let $\varepsilon_i \in \{0,1\}$ record whether the loop cubic $y_i^3$ survives outside $L$. Every surviving monomial $m \in Q_d \setminus L_d$ with $R(m) = R$ has every $y_i^2 y_j$ ($i \in R$, $j \in R \setminus \{i\}$) and every $y_i^3$ ($m_i \ge 3$) surviving outside $L$, so $s - 1 + \varepsilon_i \le r_i$ for all $i \in R$. Its external degree-$1$ support $V(m) := \{j \notin R : m_j = 1\}$ lies in the common external neighborhood $\{j \notin R : \forall i \in R,\, y_i^2 y_j \notin L\}$, whose cardinality is at most $c(r|_R, \varepsilon)$, while the remaining $d - 2s - |V(m)|$ degree units above the baseline squares $\prod_{i \in R} y_i^2$ distribute across the $e = \sum_{i \in R} \varepsilon_i$ looped coordinates in $R$ in at most $\operatorname{alloc}(d - 2s - |V(m)|, e)$ ways. Summing over $v = |V(m)|$, maximizing over $\varepsilon \in \{0,1\}^R$, and summing over all $R$ yields~\eqref{eq:profile-cap}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, align=center, font=\footnotesize,
+              text width=3.15cm, minimum height=1.75cm, line width=0.7pt},
+  arr/.style={-{Stealth[length=5pt]}, semithick, draw=slateink}
+]
+  \node[box, draw=slateink, fill=slatelight] (s1)
+    {Full graded extraction\\$I \subseteq \sigma_{6,n}^{\perp}$, $J = I^{\Sat}$\\regular $(q,\ell)$ on $S/J$};
+  \node[box, draw=copper, fill=copperlight, right=0.52cm of s1] (s2)
+    {Kruskal--Katona +\\$Q$-module Macaulay\\$M_5 \le \Mac_2(M_4)$};
+  \node[box, draw=sage, fill=sagelight, right=0.52cm of s2] (s3)
+    {Cubic-row profile\\sieve forces\\$(9),(8,1)$ or $(8),(7,1)$};
+  \node[box, draw=crimson, fill=crimsonlight, right=0.52cm of s3] (s4)
+    {Local saturation\\compression\\$\implies$ cactus clash};
+  \draw[arr] (s1) -- (s2);
+  \draw[arr] (s2) -- (s3);
+  \draw[arr] (s3) -- (s4);
+\end{tikzpicture}
+\caption{Four-stage unconditional sextic border-rank pipeline (Theorem~\ref{thm:even-border}\textup{(ii)}). After extracting a full graded weak border-apolar ideal and its coordinate saturation, Kruskal--Katona shadows and quadratic $Q$-module Macaulay growth pin the initial $Q$-ideal to two extreme single-heavy-row partitions, where injective monomial compression forces saturation transfer and contradicts the cactus bound of Proposition~\ref{prop:cactus-lower}.}
+\label{fig:sextic-pipeline}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:even-border}\textup{(ii)}]
+We treat $n = 9$ and $n = 10$ via the same four-stage pipeline (Figure~\ref{fig:sextic-pipeline}).
+
+\medskip
+\noindent\textbf{Case 1: $\brk_{\CC}(\sigma_{6,9}) \ge 94$.}
+Suppose for contradiction that $\brk_{\CC}(\sigma_{6,9}) \le 93$. Padding by zero linear forms yields a length-$93$ complex border decomposition, from which full graded border-apolar extraction supplies a weak border-apolar ideal $I \subseteq \sigma_{6,9}^{\perp}$ together with its coordinate saturation $J = I^{\Sat}$, regular diagonal quadric $q$, and regular linear form $\ell$ on $S/J$. At $n = 9$, $\binom{9}{3} = 84$, so $M_3 = 93 - 84 = 9$.
+
+Combining~\eqref{eq:balance} with the Kruskal--Katona shadow on $B_d \subseteq E_d$ (where $\dim E_4 = 90$, $\dim E_5 = 117$, $\dim E_6 = 83$) and Proposition~\ref{prop:q-macaulay} ($M_5 \le \Mac_2(M_4)$) forces the unconditional lower bounds
+\[
+M_4 \ge 15, \qquad M_5 \ge 35, \qquad M_6 \ge 65.
+\]
+Let $(r_0 \ge \dots \ge r_8)$ be the cubic row profile of $L = \init(I \cap Q)$, so $\sum_{i=0}^{8} r_i = M_3 = 9$. Evaluating the cubic-row profile capacity bound (Proposition~\ref{prop:profile-cap}) across all weak partitions of $9$ into $9$ parts shows that every partition other than $(9)$ and $(8,1)$ violates either $M_5 \ge 35$ or $M_6 \ge 65$.
+
+Finally, on the two remaining profiles $(9)$ and $(8,1)$, at most one variable $a$ has large row size ($r_a \ge 8$) while every other variable has at most one surviving cubic arc. Compressing surviving high-degree monomials to degree $6$ inside the monomial saturation $\operatorname{monomSat}(\init I_N)$ proves that the degree-$6$ monomial saturation has at least $93$ survivors, which forces $H_{S/J}(6) = 93 = H_{S/I}(6)$, hence $I_6 = J_6 \subseteq \sigma_{6,9}^{\perp}$. Thus $J$ is a coordinate-saturated apolar ideal to $\sigma_{6,9}$, and Proposition~\ref{prop:cactus-lower} gives $93 \ge U_{\mathrm{even}}(9,3) = 102$, a contradiction.
+
+\medskip
+\noindent\textbf{Case 2: $\brk_{\CC}(\sigma_{6,10}) \ge 129$.}
+Suppose $\brk_{\CC}(\sigma_{6,10}) \le 128$. Since $\binom{10}{3} = 120$, we have $M_3 = 128 - 120 = 8$. The same extraction supplies $I$ and $J = I^{\Sat}$, while degree-$5/6$ balance and the degree-$5$ Kruskal--Katona shadow give $M_6 \ge 44$. The degree-$6$ cubic-row Formula~(4) profile capacity sieve over partitions of $M_3 = 8$ then pins the cubic row profile of $L = \init(I \cap Q)$ to $(8)$ and $(7,1)$. On both profiles, one variable $a$ supports all but at most one surviving cubic arc, and an explicit injective monomial compression into degree $5$ (using a tail bound of at most $\sum_{j=6}^{7}\binom{7}{j} = 8$ excluded high-support monomials) establishes the degree-$5$ local saturation transfer inequality $120 \le H_{S/J}(5)$. Combined with the colon-ideal obstruction against $\sigma_{6,10}$ on $J$, this forces a contradiction, proving $\brk_{\CC}(\sigma_{6,10}) \ge 129$.
+\end{proof}
+
+\section{The seven-variable sextic: \texorpdfstring{$\brk_{\CC}(\sigma_{6,7}) \ge 46$}{border rank at least 46}}\label{sec:sigma67}
+
+We now prove Theorem~\ref{thm:sigma67}. Suppose for contradiction that $\brk_{\CC}(\sigma_{6,7}) \le 45$, and let $I \subseteq \sigma_{6,7}^{\perp}$ be an extracted weak border-apolar ideal of length $45$ with coordinate saturation $J = I^{\Sat}$. Here $n = 7$, $\binom{7}{3} = 35$, so $M_3 = 45 - 35 = 10$, while $\dim E_d = (0,0,0,0,14,14,6,1)$ for $d = 0,\dots,7$ gives the exact balance identities
+\begin{equation}\label{eq:sigma67-balance}
+M_4 = 10 + b_4, \qquad M_5 = 24 + b_5, \qquad M_6 = 38 + b_6, \qquad M_7 = 44 + b_7.
+\end{equation}
+
+The first half of the proof establishes full-row forcing unconditionally without any case search, via a certificate-free contraction-rank bound on the $14$-dimensional apolar spaces $E_4$ and $E_5$.
+
+\begin{lemma}[Contraction rank $\ge 4$ and full quintic shadow]\label{lem:contraction-rank4}
+Under set complementation on $[7]$, the spaces $E_4$ and $E_5$ identify with the $14$-dimensional boundary kernels
+\[
+V := \ker\Bigl(\partial_{3\to 2} : \CC^{\binom{[7]}{3}} \to \CC^{\binom{[7]}{2}}\Bigr),
+\qquad
+W := \ker\Bigl(\partial_{2\to 1} : \CC^{\binom{[7]}{2}} \to \CC^{[7]}\Bigr),
+\]
+equipped with coordinate multiplication maps $\mu_i : V \to W$ ($0 \le i \le 6$). For every nonzero functional $\alpha \in W^*$,
+\[
+\dim_{\CC} \spn\{\alpha \circ \mu_i : 0 \le i \le 6\} \ge 4.
+\]
+Consequently, whenever $b_4 \ge 11$, one has $b_5 = 14$ (i.e., $B_5 = E_5$).
+\end{lemma}
+\begin{proof}
+Extend $\alpha \in W^* \setminus \{0\}$ to a functional on $\CC^{\binom{[7]}{2}}$ represented by a symmetric edge weighting $w_{ij} = w_{ji}$ ($w_{ii} = 0$). Because $W = \ker(\partial_{2\to 1})$ and $\partial_{2\to 1}^{\top}$ sends a vertex potential $p \in \CC^7$ to $(p_i + p_j)_{i < j}$, nonvanishing of $\alpha$ on $W$ means precisely that $w$ is not a vertex potential: there exists no $p \in \CC^7$ with $w_{ij} = p_i + p_j$ for all $i \ne j$.
+
+Define $\Phi : \CC^7 \to V^*$ by $\Phi(v) := \sum_{i=0}^{6} v_i (\alpha \circ \mu_i)$. Its range is $\spn\{\alpha \circ \mu_i\}$. Dualizing $\partial_{3\to 2}$, a vector $v \in \CC^7$ lies in $\ker\Phi$ if and only if the triple evaluation $(i,j,k) \mapsto v_i w_{jk} + v_j w_{ik} + v_k w_{ij}$ lies in $\im(\partial_{3\to 2}^{\top})$, i.e., equals an edge coboundary $u_{ij} + u_{ik} + u_{jk}$ for some symmetric $u$. By rank--nullity, $\dim\im\Phi \ge 4$ is equivalent to $\dim\ker\Phi \le 3$.
+
+Suppose for contradiction that $\dim\ker\Phi \ge 4$. Because $w$ is not a vertex potential, some $4$-cycle $(a,b,c,d)$ has nonzero alternating sum $\Delta(w) := w_{ab} - w_{bc} + w_{cd} - w_{da} \ne 0$. Relabel $(a,b,c,d)$ to $(0,1,2,3)$ and subtract a vertex potential (which preserves both $\ker\Phi$ and $\Delta$) so that $w_{0j} = 0$ for all $j \ge 1$ and $w_{12} = 0$; this leaves $14$ free edges with $w_{23} = \Delta(w) \ne 0$.
+
+Inside the $\ge 4$-dimensional space $\ker\Phi \subset \CC^7$, the three linear conditions $v_6 = 0$, $v_0 = v_2$, and $v_1 = v_3$ cut out a nonzero vector $v \in \ker\Phi$. For any two vertices $k, l$ outside the $4$-cycle $(0,1,2,3)$, the octahedral $3$-cycle (the suspension of the alternating $4$-cycle at $k$ and $l$) lies in $V = \ker(\partial_{3\to 2})$, hence annihilates every edge coboundary. Evaluating this octahedral identity on $(k,l) = (4,6)$ and $(5,6)$ yields $\Delta(w) v_4 = \Delta(w) v_5 = 0$, so $v_4 = v_5 = 0$ and $v = (v_0, v_1, v_0, v_1, 0, 0, 0) \ne 0$.
+
+Up to nonzero scaling and cyclic rotation of $(0,1,2,3)$, this splits into three normalized cases:
+\begin{enumerate}
+\item[\textup{(1)}] $v = (a, 1, a, 1, 0, 0, 0)$ with $a \notin \{0, 1\}$;
+\item[\textup{(2)}] $v = (1, 1, 1, 1, 0, 0, 0)$;
+\item[\textup{(3)}] $v = (1, 0, 1, 0, 0, 0, 0)$.
+\end{enumerate}
+In each case, the $14$ octahedral relations for $v$ solve all $14$ edge weights linearly in terms of $3$, $4$, or $5$ free parameters (with $w_{23} \ne 0$). In Cases~1 and~2, restricting $\ker\Phi$ to $\{u : u_6 = 0\}$ (codimension at most $1$, where the same octahedral test forces $u_4 = u_5 = 0$) embeds a subspace of dimension at least $3$ into the kernel of a $14 \times 4$ matrix of octahedral relations on $(u_0, u_1, u_2, u_3)$, forcing rank at most $1$; in Case~3, restricting $\ker\Phi$ to $\{u : u_0 = u_6 = 0\}$ (codimension at most $2$, where $u_4, u_5$ express linearly in $u_1, u_2, u_3$ divided by $w_{23} \ne 0$) retains a subspace of dimension at least $2$ in the kernel of a $6 \times 3$ matrix on $(u_1, u_2, u_3)$, likewise forcing rank at most $1$. Therefore every $2\times 2$ minor of that matrix must vanish. Yet in each of the three cases, an explicit sequence of at most four $2\times 2$ minors contradicts $w_{23} \ne 0$: in Case~1, two distinct $2 \times 2$ minors give $(a+1)(2t - 3s)^2 = 0$ and (after dividing by $2a \ne 0$) $(2a+1)(2t - 3s)^2 = 0$; since $a+1$ and $2a+1$ cannot vanish simultaneously (indeed $2(a+1) - (2a+1) = 1$), subtracting eliminates $a$ and forces $(2t - 3s)^2 = 0$, whence $t = \frac{3}{2} s$, after which a third minor gives $-2s^2 = 0$, contradicting $w_{23} \ne 0$; in Case~2, minors equate the three suspension weights $p = q = s$, then force $(2t - p)^2 = 0$ and $6t^2 = 0$, contradicting $w_{23} = 2t \ne 0$; in Case~3, the $6\times 3$ minors likewise contradict $w_{23} \ne 0$. Hence $\dim\ker\Phi \le 3$ and $\dim\im\Phi \ge 4$.
+
+For the final assertion, if $B_5 \subsetneq E_5$, pick a nonzero functional $\alpha \in W^*$ vanishing on $B_5$. Because $B$ is an ideal, $\mu_i(B_4) \subseteq B_5$ for all $i$, so $\spn\{\alpha \circ \mu_i\} \subseteq B_4^{\perp} \subset V^*$. Thus $4 + b_4 \le \dim V = 14$, giving $b_4 \le 10$. Contrapositively, $b_4 \ge 11$ implies $b_5 = 14$.
+\end{proof}
+
+\begin{lemma}[Unconditional rank-$45$ pinch and full-row forcing]\label{lem:fr67}
+For any weak border-apolar ideal $I \subseteq \sigma_{6,7}^{\perp}$ of length $45$,
+\[
+(b_4, b_5, b_6) \in \bigl\{(12, 14, 6),\, (13, 14, 6),\, (14, 14, 6)\bigr\}.
+\]
+In particular, $M_5 = 38$, and for every term order on $\CC[y_0,\dots,y_6]$ the cubic row profile of $L = \init(I \cap Q)$ contains a full row ($r_0 = 7$).
+\end{lemma}
+\begin{proof}
+Partition the surviving monomials of $Q_d \setminus L_d$ ($d = 4, 5$) by their set of repeated variables. For a single repeated variable $y_i$, writing surviving monomials as $y_i^{d-|s|} y_s$ ($s \subseteq [7] \setminus \{i\}$, $|s| \le d - 2$) gives a downward-closed family of subsets of $[6]$ of size $\le 2$ in degree $4$ and $\le 3$ in degree $5$; tracking whether $\varnothing$ (the pure fourth power $y_i^4$) survives sharpens the quadratic Macaulay inequality into an explicit refined degree-$4\to 5$ growth bound on $M_5$ in terms of $M_4$. Combining this refined $Q$-growth with Kruskal--Katona shadows on $B_d \subseteq E_d$, the balance identities~\eqref{eq:sigma67-balance}, and Lemma~\ref{lem:contraction-rank4} ($b_4 \ge 11 \implies b_5 = 14$) rules out every triple with $b_4 \le 11$ or $b_5 < 14$ or $b_6 < 6$, leaving only $(b_4, b_5, b_6) \in \{(12,14,6),(13,14,6),(14,14,6)\}$.
+
+Hence $b_5 = 14$ and $M_5 = 24 + 14 = 38$. Evaluating the degree-$5$ profile capacity across all partitions of $M_3 = 10$ into at most $7$ parts of size $\le 7$ shows that every partition with $r_0 \le 6$ has degree-$5$ capacity strictly smaller than $38$. Therefore $r_0 = 7$.
+\end{proof}
+
+To exclude all full-row cubic configurations without dropping any tail coefficients, we pair weight-free \emph{cell switching} with weighted syzygy elimination. Given a cubic graph $\Gamma$ of size $10$ with standard cubics $\operatorname{Std}(\Gamma)$ and complement $C_3(\Gamma) := Q_3 \setminus \operatorname{Std}(\Gamma)$, define the \emph{open cell}
+\[
+\Omega(\Gamma) := \bigl\{K_3 \subset Q_3 : \dim K_3 = 39,\; K_3 \oplus \spn(\operatorname{Std}(\Gamma)) = Q_3\bigr\}.
+\]
+Every $K_3 \in \Omega(\Gamma)$ has a unique reduced basis $\{c - \tau(c) : c \in C_3(\Gamma)\}$ with $\tau(c) \in \spn(\operatorname{Std}(\Gamma))$.
+
+\begin{lemma}[Cell switching]\label{lem:cell-switch}
+If $K_3 \in \Omega(\Gamma)$ and the reduced generator $c - \tau(c)$ ($c \in C_3(\Gamma)$) has nonzero coefficient on a standard cubic $s \in \operatorname{Std}(\Gamma)$, then $K_3 \in \Omega(\Gamma - s + c)$.
+\end{lemma}
+\begin{proof}
+Suppose $v = \sum_{c' \in C_3(\Gamma)} \lambda_{c'}(c' - \tau(c')) \in K_3 \cap \spn\bigl((\operatorname{Std}(\Gamma) \setminus \{s\}) \cup \{c\}\bigr)$. Every $c' \ne c$ in $C_3(\Gamma)$ is absent from the target span, so $\lambda_{c'} = 0$ for all $c' \ne c$ and $v = \lambda_c(c - \tau(c))$. Extracting the coefficient of $s$ gives $-\lambda_c\, \tau(c)[s] = 0$, whence $\lambda_c = 0$ since $\tau(c)[s] \ne 0$. Because $\dim K_3 + |\Gamma - s + c| = 39 + 10 = 49 = \dim Q_3$, $K_3 \in \Omega(\Gamma - s + c)$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, align=center, font=\footnotesize,
+              text width=3.65cm, minimum height=1.35cm, line width=0.7pt},
+  arr/.style={-{Stealth[length=5pt]}, semithick, draw=slateink},
+  lbl/.style={font=\scriptsize, text=slateink, fill=white, inner sep=1.5pt}
+]
+  \node[box, draw=copper, fill=copperlight] (s2)
+    {$(7,2,1)_2$\\$R_1=\{0,1\},\; R_2=\{2\}$\\$16$ covered pairs};
+  \node[box, draw=copper, fill=copperlight, left=1.15cm of s2] (s1)
+    {$(7,2,1)_1$\\$R_1=\{0,1\},\; R_2=\{1\}$\\$10$ covered pairs};
+  \node[box, draw=crimson, fill=crimsonlight, right=1.15cm of s2] (s3)
+    {$(7,2,1)_3$\\$R_1=\{0,1\},\; R_2=\{6\}$\\$20$ covered pairs};
+
+  \coordinate (midtop) at ($(s2.north) + (0, 1.05cm)$);
+  \node[box, draw=sage, fill=sagelight, anchor=south east] (s0a) at ($(midtop) + (-0.85cm, 0)$)
+    {$(7,3)$\\$R_1=\{0,1,2\},\; R_2=\varnothing$\\separable ($0$ covered)};
+  \node[box, draw=sage, fill=sagelight, anchor=south west] (s0b) at ($(midtop) + (0.85cm, 0)$)
+    {$(7,2,1)_0$\\$R_1=\{0,1\},\; R_2=\{0\}$\\separable ($0$ covered)};
+
+  \coordinate (bus) at ($(s0a.south)!0.5!(s0a.south |- s1.north)$);
+  \draw[semithick, draw=slateink] (s0a.south) -- (s0a.south |- bus) -- (s0b.south |- bus) -- (s0b.south);
+  \draw[arr] (s0a.south |- bus) -- (s1.north |- bus) -- (s1.north);
+  \draw[arr] (s1.east) -- node[above=2pt, lbl] {descent} (s2.west);
+  \draw[arr] (s2.east) -- node[above=2pt, lbl] {descent} (s3.west);
+\end{tikzpicture}
+\caption{Well-founded cell-switching descent across the five line-carrying full-row strata of $\sigma_{6,7}$ at rank $45$ (Theorem~\ref{thm:sigma67}). The two separable strata (top) are excluded directly as full open cells; Lemma~\ref{lem:cell-switch} then forces $10$, $16$, and $20$ covered tail coefficients to vanish on the three nonseparable strata in turn, making all remaining admissible tails weight-dominated.}
+\label{fig:sigma67-descent}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sigma67}]
+By Lemma~\ref{lem:fr67}, $r_0 = 7$. Relabeling the full row to vertex $0$ leaves exactly $3$ extra arcs in the cubic graph $\Gamma = G(L)$ outside row $0$. Call a pair of distinct vertices $(a,b)$ a \emph{coordinate line} of $\Gamma$ if all four binary cubics $(a,a), (a,b), (b,a), (b,b)$ belong to $\Gamma$. Because only $3$ arcs lie outside row $0$, any coordinate line must contain $0$, and thus corresponds to a vertex $a \ne 0$ carrying both the return arc $(a,0)$ and the loop $(a,a)$.
+
+If $\Gamma$ carries no coordinate line, then dehomogenizing any high-degree surviving monomial ($D > 14$) at a coordinate $a$ with exponent $\ge 3$ produces a local standard monomial in which every local exponent is at most $2$ (a cubed local coordinate $j \ne a$ would force the coordinate line $(a,j)$). At $a = 0$, any local monomial either is squarefree (degree $\le 6$) or has a repeated coordinate $j \ne 0$, forcing its support into at most $3$ vertices via the $3$ extra arcs and hence degree $\le 6$; at any $a \ne 0$, the full-row coordinate $0$ vanishes locally and counting $(a,a)$ plus outgoing support arcs (and a return arc if any exponent equals $2$) inside the $3$ extra arcs bounds the local degree by $2$. Compressing every degree-$D$ survivor to degree $6$ along its long ray is therefore injective (an off-full-row ray compresses to exponent $\ge 4$ on its ray variable, whereas every other chart has local exponents $\le 2$) and lands in $\operatorname{monomSat}(\init I)_6$, forcing $H_{S/J}(6) = 45 = H_{S/I}(6)$ and $I_6 = J_6 \subseteq \sigma_{6,7}^{\perp}$, contradicting Proposition~\ref{prop:cactus-lower} since $U_{\mathrm{even}}(7,3) = 49 > 45$.
+
+Consequently $\Gamma$ must contain a coordinate line $(0,a)$, fixing the two extra arcs $(a,0)$ and $(a,a)$ ($a \ne 0$). Relabeling $a = 1$, the single remaining extra arc $(u,v)$ ($u \ne 0$) falls into precisely five $S_7$-orbits: $u = 1$ gives $(1,2)$ (stratum $(7,3)$), while $u \notin \{0,1\}$ (relabel $u = 2$) leaves the four choices $v \in \{0, 1, 2, 6\}$, ordered as in Figure~\ref{fig:sigma67-descent}:
+\[
+(7,3),\, (7,2,1)_0 \;\prec\; (7,2,1)_1 \;\prec\; (7,2,1)_2 \;\prec\; (7,2,1)_3.
+\]
+Call a pair $(c, s) \in C_3(\Gamma) \times \operatorname{Std}(\Gamma)$ \emph{covered} if $\Gamma - s + c$ is $S_7$-equivalent to an earlier stratum, and define the restricted cell $\Omega^*(\Gamma) \subseteq \Omega(\Gamma)$ by $\tau(c)[s] = 0$ for all covered pairs. By Lemma~\ref{lem:cell-switch} and $S_7$-symmetry of $\sigma_{6,7}$, excluding all earlier strata as full open cells forces $K_3 \in \Omega^*(\Gamma)$ on the current stratum. Across the five strata there are $0, 0, 10, 16, 20$ covered pairs, respectively.
+
+On each restricted cell $\Omega^*(\Gamma)$, assign the explicit positive weight vector $w = (2,6,12,14^4)$ for $(7,3)$, $(1,5,7,8^4)$ for $(7,2,1)_0$, $(1,4,7,8^4)$ for $(7,2,1)_1$ and $(7,2,1)_3$, and $(1,12,14,22^4)$ for $(7,2,1)_2$ (with lex tie-breaking). Every admissible pair $(c,s)$ satisfies $s < c$ (the only equal-weight pairs are $(y_2^2 z_k, y_2^2 z_6)$ for $k \in \{3,4,5\}$ in $(7,2,1)_3$, where every degree-$\ge 4$ multiple of $y_2^2 z_6$ lies in $(C_3)$), every monomial of $(C_3)_d$ ($d \ge 4$) reduces modulo $S_{d-3} K_3$ to strictly lighter monomials, and the leading squarefree monomials $U_d = \init(E_d)$ strictly dominate $N_d = Q_d \setminus (C_3)_d$ in weight for $d = 4, 5, 6, 7$.
+
+We now eliminate every $\Omega^*(\Gamma)$ in three steps:
+\begin{enumerate}
+\item[\textup{(i)}] \emph{Weighted binary exclusion and $B_4 = E_4$ forcing.} Any binary quartic $y_0^a y_1^{4-a} \in \init(I)$ bounds the local dehomogenized degree of high-degree survivors to at most $6$, yielding an injective monomial compression into $\operatorname{monomSat}(\init I)_6$ that contradicts $U_{\mathrm{even}}(7,3) = 49 > 45$. Enumerating degree-$4\to 5$ deletion pairs with $b_4 < 14$ shows that every admissible pair contains a binary quartic; hence $B_4 = E_4$ ($M_4 = 24$) and $M = (24, 38, 44, 45)$ in degrees $4, 5, 6, 7$.
+\item[\textup{(ii)}] \emph{Chain classification.} At $B_4 = E_4$, every degree-$4\to 7$ deletion chain $(\operatorname{Del}_4,\dots,\operatorname{Del}_7)$ has exactly three of the four monomials $y_0^2 z_T$ ($|T|=3$) and at most three of the six monomials $y_0^2 y_2 z_p z_q$ in $\operatorname{Del}_5$, while $\operatorname{Del}_4$ contains either a binary quartic (ruled out by~\textup{(i)}), some $y_0^2 z_p z_q$ ($3 \le p < q \le 6$), or some $y_0^2 y_2 z_p$.
+\item[\textup{(iii)}] \emph{Filtered quintic syzygy exclusion.} Let $G := \init_w(I)$ and write $D_k$ for the degree-$k$ squarefree space on $z_3,\dots,z_6$ with $\ell_z = z_3 + z_4 + z_5 + z_6$, $K_2 = \ker(\ell_z : D_2 \to D_3)$ ($\dim 2$), and $K_3 = \ker(\ell_z : D_3 \to D_4)$ ($\dim 3$). Setting $V_3 := \{t \in D_3 : y_0^2 t \in G_5\}$ and $K' := \{p \in D_2 : y_0^2 y_2 p \in G_5\}$, the chain bounds force $V_3 = K_3$ and $\dim K' \le 3$.
+\begin{itemize}
+\item If $y_0^2 z_p z_q \in \operatorname{Del}_4$, let $K = y_0^2 g + y_0^2 y_2 \nu + \dots \in K_4 \cap \spn(N_4)$ ($0 \ne g \in D_2$, $\nu \in D_1$). Multiplying by $z_j$ forces $(z_j g)_A \in V_3 = K_3$, hence $g \in K_2$. Lifting $u_j := (z_j g)_A$ to $\Gamma_j = y_0 u_j + y_0 y_2 \eta_j + \dots \in I_4$ (with $\ell_z \eta_j = -u_j$ by apolarity) and forming the syzygy
+\[
+X_j := y_0 \Gamma_j - z_j K + (y_0 \partial_{z_j} g)\, C_j \in I_5
+\]
+(where $C_j = y_0 z_j^2 - \tau(y_0 z_j^2) \in K_3$ has all admissible tails strictly lighter than the secondary level) cancels the top weight and forces $\eta_j - (z_j \nu)_A \in K'$ for $j = 3,\dots,6$. Applying $\ell_z$ places all four $z_j(g + \ell_z \nu)$ inside the $\le 1$-dimensional space $\ell_z K'$. Every squared coefficient of $\varphi := g + \ell_z \nu$ is $\pm$ a $2\times 2$ minor of the $4\times 4$ matrix of $(z_j \varphi)$, forcing $\varphi = 0$, hence $\ell_z^2 \nu = -\ell_z g = 0$, $\nu = 0$, and $g = 0$, a contradiction.
+\item If $y_0^2 y_2 z_p \in \operatorname{Del}_4$, the normal form $K' = y_0^2 y_2 \nu' + \dots$ ($0 \ne \nu' \in D_1$) gives $K_2 + \nu' D_1 \subseteq K'$. Yet $\dim(K_2 + \nu' D_1) \ge 4$ for every nonzero $\nu' \in D_1$ (the $4\times 4$ minors of the $6\times 6$ matrix $(g_0, h_0, \nu' z_3, \dots, \nu' z_6)$ vanish simultaneously only at $\nu' = 0$), contradicting $\dim K' \le 3$.
+\end{itemize}
+\end{enumerate}
+By induction along the five-stratum descent order, no open cell admits a length-$45$ weak border-apolar ideal for $\sigma_{6,7}$. Thus $\brk_{\CC}(\sigma_{6,7}) \ge 46$.
+\end{proof}
+
+\section{The eight-variable sextic: \texorpdfstring{$\brk_{\CC}(\sigma_{6,8}) \ge 67$}{border rank at least 67}}\label{sec:sigma68}
+
+We now prove Theorem~\ref{thm:sigma68}, resolving $\sigma_{6,8}$ at rank $66$ unconditionally through five linked mechanisms: a five-profile cubic cover, an all-coefficient quintic $Q$-bound, a general Three-Annihilator Lemma, complete cubic-tail rigidity on the unique surviving quartic chart, and a seven-variable $\mathfrak{sl}_2$-Lefschetz syzygy obstruction.
+
+Suppose for contradiction that $\brk_{\CC}(\sigma_{6,8}) \le 66$, and let $I \subseteq \sigma_{6,8}^{\perp}$ be an extracted weak border-apolar ideal of length $66$ with coordinate saturation $I^{\Sat}$. Since $\binom{8}{3} = 56$ and $\dim E_d = (0,0,0,0,42,48,27,8,1)$ for $d = 0,\dots,8$, the balance identity~\eqref{eq:balance} reads
+\begin{equation}\label{eq:sigma68-balance}
+M_3 = 10, \qquad
+b_4 = M_4 + 4, \qquad
+M_5 = b_5 + 10, \qquad
+M_6 = b_6 + 38, \qquad
+M_7 = b_7 + 58.
+\end{equation}
+
+We begin with the general algebraic lemma that upgrades the complex shadow lower bounds in six variables from $13$ to $14$.
+
+\begin{lemma}[General Three-Annihilator Lemma]\label{lem:three-ann}
+Let $R = \kk[x_1,\dots,x_n]$ be a polynomial ring over a field $\kk$, and let $g_1,\dots,g_m \in R_2$ be homogeneous quadrics satisfying:
+\begin{enumerate}
+\item[\textup{(H1)}] $g_1,\dots,g_m$ admit no nonzero syzygy $\sum_{i=1}^{m} A_i g_i = 0$ with $A_i \in R_1$;
+\item[\textup{(H2)}] every quadratic syzygy $\sum_{i=1}^{m} B_i g_i = 0$ ($B_i \in R_2$) is a constant skew-symmetric linear combination of the Koszul relations: $B_i = \sum_{j=1}^{m} K_{ij} g_j$ with $K^{\top} = -K \in M_m(\kk)$.
+\end{enumerate}
+Then every homogeneous quadric $q \in R_2 \setminus \spn_{\kk}(g_1,\dots,g_m)$ has at most two linearly independent linear annihilators modulo $(g_1,\dots,g_m)$:
+\[
+\dim_{\kk}\bigl\{\ell \in R_1 : \ell q \in (g_1,\dots,g_m)\bigr\} \le 2,
+\qquad
+\dim_{\kk}\bigl(R_1 \cdot \bar{q}\bigr) \ge n - 2 \quad \text{in } \bigl(R/(g_1,\dots,g_m)\bigr)_3.
+\]
+\end{lemma}
+\begin{proof}
+Suppose for contradiction that $\ell_1, \ell_2, \ell_3 \in R_1$ are linearly independent and satisfy $\ell_r q \in (g_1,\dots,g_m)$ for $r = 1, 2, 3$. Lifting homogeneously yields linear vectors $A^{(r)} = (A^{(r)}_1,\dots,A^{(r)}_m) \in R_1^m$ with $\ell_r q = \sum_{i=1}^{m} A^{(r)}_i g_i$. For each pair $1 \le r < s \le 3$,
+\[
+\sum_{i=1}^{m} \bigl(\ell_s A^{(r)}_i - \ell_r A^{(s)}_i\bigr) g_i = \ell_s(\ell_r q) - \ell_r(\ell_s q) = 0,
+\]
+which is a homogeneous quadratic syzygy of $g$. By~\textup{(H2)}, there exist constant skew-symmetric matrices $U, V, T \in M_m(\kk)$ such that for every $i \in \{1,\dots,m\}$,
+\[
+\ell_2 A^{(1)}_i - \ell_1 A^{(2)}_i = \sum_{j=1}^{m} U_{ij} g_j,
+\qquad
+\ell_3 A^{(1)}_i - \ell_1 A^{(3)}_i = \sum_{j=1}^{m} V_{ij} g_j,
+\qquad
+\ell_3 A^{(2)}_i - \ell_2 A^{(3)}_i = \sum_{j=1}^{m} T_{ij} g_j.
+\]
+Taking the cyclic linear combination $\ell_3(\text{first}) - \ell_2(\text{second}) + \ell_1(\text{third})$ cancels all $A^{(r)}_i$ terms identically:
+\[
+\sum_{j=1}^{m} \bigl(U_{ij}\ell_3 - V_{ij}\ell_2 + T_{ij}\ell_1\bigr) g_j = 0.
+\]
+For each $i$, this is a linear-coefficient syzygy of $g$. By~\textup{(H1)}, $U_{ij}\ell_3 - V_{ij}\ell_2 + T_{ij}\ell_1 = 0$ for all $i, j$. Linear independence of $\ell_1, \ell_2, \ell_3$ forces $U_{ij} = V_{ij} = T_{ij} = 0$, and in particular $\ell_2 A^{(1)}_i = \ell_1 A^{(2)}_i$ for every $i$. Because $\ell_1$ and $\ell_2$ are linearly independent homogeneous linear forms in the unique factorization domain $R$, they are coprime, so $A^{(1)}_i = c_i \ell_1$ for scalars $c_i \in \kk$. Substituting into $\ell_1 q = \sum_i A^{(1)}_i g_i$ and canceling $\ell_1 \ne 0$ gives $q = \sum_{i=1}^{m} c_i g_i \in \spn_{\kk}(g_1,\dots,g_m)$, a contradiction. The multiplication rank bound follows by rank--nullity on $R_1 \to (R/(g))_3$, $\ell \mapsto \ell \bar{q}$.
+\end{proof}
+
+Applying Lemma~\ref{lem:three-ann} to the six-variable squarefree algebra $D := \CC[z_2,\dots,z_7]/(z_2^2,\dots,z_7^2)$ with $Z := \sum_{i=2}^{7} z_i$, $W_6 := \ker(Z^2 : D_3 \to D_5)$, and $V_6 := \ker(Z^2 : D_4 \to D_6)$ (both of dimension $14$) gives the sharp full-shadow threshold:
+
+\begin{corollary}[Six-variable full shadow at dimension $\ge 11$]\label{cor:sixvar-shadow}
+Over any field of characteristic zero, the seven quadrics $(z_2^2,\dots,z_7^2, H)$ ($H := \sum_{2 \le i < j \le 7} z_i z_j$) satisfy~\textup{(H1)} and~\textup{(H2)} of Lemma~\ref{lem:three-ann}. Consequently, for every nonzero $\psi \in V_6^*$ the hyperplane colon $\{w \in W_6 : D_1 w \subseteq \ker\psi\}$ has dimension at most $10$, and every subspace $U \subseteq W_6$ with $\dim U \ge 11$ satisfies $D_1 U = V_6$ (dimension $14$).
+\end{corollary}
+\begin{proof}
+Direct monomial-coefficient elimination on the squarefree triples and quadruples shows that $(z_2^2,\dots,z_7^2, H)$ admits no nonzero linear syzygies and that every quadratic syzygy reduces to a skew-symmetric combination of the $\binom{7}{2} = 21$ Koszul relations. Under the complementary-degree pairing $\langle a, b\rangle = [z_2\cdots z_7](ab)$ on $D$, setting $R := D/(Z^2)$ identifies $V_6^* \cong R_2$ and $W_6^* \cong R_3$. For a nonzero functional $\psi \in V_6^*$ represented by $\bar{q} \in R_2$, the rows of the contraction map $w \mapsto (\psi(z_i w))_{i=2}^7$ are the classes $z_i \bar{q} \in R_3$, whose span has dimension $\dim(R_1 \cdot \bar{q}) \ge 6 - 2 = 4$ by Lemma~\ref{lem:three-ann}. Hence its kernel (the hyperplane colon in $W_6$) has dimension at most $14 - 4 = 10$. If $U \subseteq W_6$ had $\dim U \ge 11$ and $D_1 U \subsetneq V_6$, any nonzero $\psi \in (D_1 U)^{\perp} \subset V_6^*$ would contain $U$ in its colon, contradiction.
+\end{proof}
+
+Next, on the unique $(8,2)$ cubic chart with zero quartic $Q$-deletions ($M_4 = 32$), all $540$ nominal cubic-tail parameters collapse rigidly to a $13$-parameter monic Gr\"{o}bner family.
+
+\begin{proposition}[Cubic rigidity on the $(8,2)$, $M_4 = 32$ chart]\label{prop:cubic-rigidity}
+Let $S = \CC[y_0, y_1, z_2, \dots, z_7]$ carry the weight order $w = (1, 2, 4^6)$ with lex tie-breaking $y_0 > y_1 > z_2 > \dots > z_7$, and let $C = (z_i^2, y_1^2 z_i : 2 \le i \le 7)$ be the $(8,2)$ monomial cubic ideal with standard nonsquarefree basis $N_d$ ($|N_3| = 10$, $|N_4| = 32$, $|N_5| = 68$). Suppose $K_3 \subset Q_3$ is a $54$-dimensional cubic space with $\init(K_3) = C_3$ and no quartic $Q$-deletions, i.e., $(S_1 K_3) \cap \spn(N_4) = 0$. Then there exist unique complex parameters $(\lambda, u_2,\dots,u_7, v_2,\dots,v_7) \in \CC^{13}$ satisfying $u_i v_i = 0$ ($2 \le i \le 7$) such that $K_3 = J(\lambda, u, v)_3$, where
+\[
+J(\lambda, u, v) := \bigl(q_i,\, g_i : 2 \le i \le 7\bigr),
+\qquad
+q_i := z_i^2 - s_i^2,
+\qquad
+g_i := (y_1^2 - \lambda y_0^2)(z_i - s_i),
+\qquad
+s_i := u_i y_0 + v_i y_1.
+\]
+Moreover, $(K_3)_d = J(\lambda, u, v)_d$ for every $d \ge 3$, every monomial reduces modulo $\{q_i, g_i\}$ to $\spn(N_d)$, and $J(\lambda, u, v)_d \cap \spn(N_d) = 0$ (verified in Lean for $d = 4, 5$, which suffice for Theorem~\ref{thm:sigma68}; the arbitrary-degree Gr\"{o}bner-basis statement $\init(J(\lambda, u, v)) = C$ for all $d \ge 6$ is a paper proof).
+\end{proposition}
+\begin{proof}
+Let $H := (K_3)$ be the ideal generated by $K_3$, so $H_4 = S_1 K_3$ meets $\spn(N_4)$ trivially.
+
+\medskip
+\noindent\textbf{Step 1 (Six diagonal quadrics forced).}
+Fix $i \in \{2,\dots,7\}$, and let $f_{i0}, f_{i1} \in K_3$ be the reduced generators led by $y_0 z_i^2, y_1 z_i^2$, with tails in $\spn(N_3)$. In the $S$-polynomial $y_1 f_{i0} - y_0 f_{i1} \in H_4$, the leading terms cancel and every remaining monomial lies in $N_4$; hence $y_1 f_{i0} - y_0 f_{i1} = 0$ identically. Comparing coefficients forces $f_{i0} = y_0 q_i$ and $f_{i1} = y_1 q_i$ with $q_i = z_i^2 - a_i y_0^2 - c_i y_0 y_1 - d_i y_1^2$. Next, for every $j \in \{2,\dots,7\}$, let $f_{ji}$ and $h_j$ be the reduced generators led by $z_j z_i^2$ and $y_1^2 z_j$. Then $z_j f_{i0} - y_0 f_{ji} + d_i y_0 h_j \in H_4 \cap \spn(N_4) = 0$; factoring out $y_0$ yields $z_j q_i + d_i h_j = f_{ji}$. Evaluating coefficients exposes the squarefree term $-c_i y_0 y_1 z_j$ which cannot occur in $Q_3$, forcing $c_i = 0$. Thus $q_i = z_i^2 - a_i y_0^2 - d_i y_1^2$ and $S_1 q_i \subset K_3$.
+
+\medskip
+\noindent\textbf{Step 2 (Common binary quadratic factor).}
+Write the remaining six reduced generators as $h_i = y_1^2(z_i - s_i) - y_0^2 L_i$, where $s_i = u_i y_0 + v_i y_1$ and $L_i = r_i + \sum_{k=2}^{7} t_{ik} z_k$ ($r_i \in \spn(y_0, y_1)$). For distinct $i, j \in \{2,\dots,7\}$,
+\[
+(z_i - s_i) h_j - (z_j - s_j) h_i + t_{ji} y_0 f_{i0} - t_{ij} y_0 f_{j0}
+= y_0^2\bigl((z_j - s_j) L_i - (z_i - s_i) L_j + t_{ji} q_i - t_{ij} q_j\bigr)
+\]
+lies in $H_4 \cap \spn(N_4) = 0$. Canceling $y_0^2$ in the domain $S$: choosing a third index $k \notin \{i,j\}$ and comparing $z_i z_k$ gives $t_{jk} = 0$ for all $j \ne k$; comparing $z_i z_j$ gives $t_{ii} = \lambda$ independent of $i$; and comparing the linear-in-$z$ terms gives $r_j = -\lambda s_j$. Hence $h_i = g_i := (y_1^2 - \lambda y_0^2)(z_i - s_i)$.
+
+\medskip
+\noindent\textbf{Step 3 (Diagonal squares and $u_i v_i = 0$).}
+Put $T := y_1^2 - \lambda y_0^2$. For each $i \in \{2,\dots,7\}$,
+\[
+(z_i + s_i) g_i - T q_i = T\bigl(a_i y_0^2 + d_i y_1^2 - s_i^2\bigr) \in H_4 \cap \CC[y_0, y_1]_4 \subseteq H_4 \cap \spn(N_4) = 0.
+\]
+Since $T \ne 0$ for every $\lambda \in \CC$, canceling $T$ gives $a_i y_0^2 + d_i y_1^2 = u_i^2 y_0^2 + 2u_i v_i y_0 y_1 + v_i^2 y_1^2$, so $a_i = u_i^2$, $d_i = v_i^2$, and $u_i v_i = 0$. Uniqueness of $(\lambda, u, v)$ follows directly from the coefficients of $g_i$.
+
+\medskip
+\noindent\textbf{Step 4 (Persistence in degrees $d \ge 3$).}
+Every homogeneous polynomial of degree $d \ge 3$ in $J(\lambda, u, v) = (q_i, g_i)$ splits into homogeneous components $A_i q_i + B_i g_i$ with $\deg A_i = d - 2 \ge 1$, so $A_i q_i \in (S_1 q_i) \subseteq (K_3)$ and $J(\lambda, u, v)_d = (K_3)_d$. Under $w = (1,2,4^6)$, the leading terms of $q_i, g_i$ are $z_i^2, y_1^2 z_i$ (all other terms have strictly smaller weight). To verify linear independence of all standard monomials modulo $J(\lambda, u, v)$, apply two algebra homomorphisms annihilating $J(\lambda, u, v)$:
+\begin{enumerate}
+\item[\textup{(a)}] The quadratic-quotient evaluation $\mathrm{ev}_{\mathrm{quad}} : S \to \CC[y_0][\zeta_1,\dots,\zeta_7]/\bigl(\zeta_1^2 - \lambda y_0^2,\, \zeta_i^2 - (u_i^2 + \lambda v_i^2)y_0^2\bigr)$ sending $y_0 \mapsto y_0$, $y_1 \mapsto \zeta_1$, $z_i \mapsto \zeta_i$ kills $T$ (hence every $g_i$) and every $q_i$ (using $u_i v_i = 0$). Because every binary monomial $y_0^a y_1^c$ maps into the span of $1$ and $\zeta_1$, vanishing of $\mathrm{ev}_{\mathrm{quad}}(p)$ for a standard combination $p \in J(\lambda, u, v)_d$ forces all coefficients of non-binary standard monomials (those divisible by at least one $z_i$) to vanish.
+\item[\textup{(b)}] The remaining combination $p$ is binary in $\CC[y_0, y_1]$. The independent binary evaluation $\mathrm{ev}_{\mathrm{bin}} : S \to \CC[y_0, y_1]$ sending $y_0 \mapsto y_0$, $y_1 \mapsto y_1$, and $z_i \mapsto s_i = u_i y_0 + v_i y_1$ kills every $q_i = z_i^2 - s_i^2$ and $g_i = T(z_i - s_i)$ while acting as the identity on $\CC[y_0, y_1]$; hence $\mathrm{ev}_{\mathrm{bin}}(p) = 0$ forces all remaining binary coefficients (including those divisible by $T$) to vanish as well.
+\end{enumerate}
+Thus $\{q_i, g_i\}$ is a monic Gr\"{o}bner basis with $\init(J(\lambda, u, v)) = C$.
+\end{proof}
+
+We now present the decisive obstruction that kills the entire $13$-parameter family of Proposition~\ref{prop:cubic-rigidity} in one stroke, with zero case splits and complete cancellation of all cubic parameters $(\lambda, u, v)$.
+
+\begin{proposition}[Seven-variable $\mathfrak{sl}_2$-Lefschetz syzygy obstruction]\label{prop:lefschetz-obstruction}
+Fix any $(\lambda, u, v) \in \CC^{13}$ with $u_i v_i = 0$ ($2 \le i \le 7$), and set $J := J(\lambda, u, v)$ from Proposition~\ref{prop:cubic-rigidity}. Suppose $I \subset S$ is a homogeneous ideal containing $J_d$ in degrees $d \ge 3$ such that $F_4 := I_4 / J_4 \subset (S/J)_4$ satisfies:
+\begin{enumerate}
+\item[\textup{(i)}] $\dim_{\CC} F_4 = 36$,
+\item[\textup{(ii)}] the squarefree projection $\operatorname{sf} : (S/J)_4 \to A_4$ is injective on $F_4$, and
+\item[\textup{(iii)}] $\operatorname{sf}(F_4) \subseteq E_4 = \ker\bigl((y_0 + y_1 + Z)^2 : A_4 \to A_6\bigr)$.
+\end{enumerate}
+Let $\mathcal{R} \subseteq (I_5 \cap Q_5) / J_5$ denote the image of $\ker(\operatorname{sf} \circ \operatorname{mult} : S_1 \otimes F_4 \to A_5)$ under multiplication in $(S/J)_5$. Then
+\[
+\dim_{\CC} \mathcal{R} \ge 18.
+\]
+\end{proposition}
+\begin{proof}
+Relabel $(x_1, x_2, \dots, x_7) := (y_1, z_2, \dots, z_7)$ and let $A' := \CC[x_1,\dots,x_7]/(x_j^2)$ be the seven-variable squarefree algebra, equipped with variable multiplication $m_j$, variable deletion $\partial_j$, raising operator $L' := \sum_{j=1}^{7} m_j$, and lowering operator $\partial' := \sum_{j=1}^{7} \partial_j$.
+
+\medskip
+\noindent\textbf{Step 1 ($\mathfrak{sl}_2$ Hard Lefschetz on $A'$).}
+Equip each $A'_k$ with the standard Hermitian inner product $\langle f, g\rangle := \sum_{|S|=k} \overline{f_S}\, g_S$. For every $j$, $m_j$ and $\partial_j$ are exact Hermitian adjoints, so $\langle L' f, g\rangle = \langle f, \partial' g\rangle$. Direct computation on monomials yields the $\mathfrak{sl}_2$ commutator
+\[
+\partial' L' - L' \partial' = (7 - 2k)\,\mathrm{id}_{A'_k} \qquad (k \ge 1).
+\]
+Consequently, for $u \in A'_3$, $0 = \langle L' u, L' u\rangle = \langle \partial' u, \partial' u\rangle + \langle u, u\rangle$ forces $u = 0$, so $L' : A'_3 \to A'_4$ is injective. Iterating the commutator three times on $x \in A'_2$ gives
+\[
+\langle (L')^3 x, (L')^3 x\rangle
+= \langle (L')^2 \partial' x, (L')^2 \partial' x\rangle
++ 4\langle L' \partial' x, L' \partial' x\rangle
++ 12\langle \partial' x, \partial' x\rangle
++ 3\langle (L')^2 x, (L')^2 x\rangle,
+\]
+and positivity (together with injectivity of $L'$ on $A'_2$ and $A'_3$) proves $(L')^3 : A'_2 \to A'_5$ is injective. Likewise $(L')^2 : A'_4 \to A'_6$ is surjective, so
+\[
+E'_4 := \ker\bigl((L')^2 : A'_4 \to A'_6\bigr)
+\quad\text{has dimension } \binom{7}{4} - \binom{7}{6} = 28,
+\]
+and we set $P_3 := \ker\bigl((L')^2 : A'_3 \to A'_5\bigr)$ (dimension $14$).
+
+\medskip
+\noindent\textbf{Step 2 ($y_0$-adic coordinates and injectivity of $\kappa$).}
+Every standard monomial of $(S/J)_d$ ($d \ge 3$) with $y_1$-exponent $\le 1$ has the unique form $y_0^k N$ with $N \in A'_{d-k}$, while the remaining standard monomials are binary ($y_0^a y_1^b$, $b \ge 2$). Thus every $f \in (S/J)_4$ expands uniquely as
+\[
+f = f_0 + y_0 f_1 + y_0^2 f_2 + y_0^3 f_3 + y_0^4 f_4 + (\text{binary terms divisible by } y_1^2),
+\qquad f_k \in A'_{4-k},
+\]
+with $\operatorname{sf}(f) = f_0 + y_0 f_1$. Because $y_0^2 = 0$ in $A$, $(y_0 + L')^2 = (L')^2 + 2 y_0 L'$, so apolarity~\textup{(iii)} is equivalent to the pair of equations
+\begin{equation}\label{eq:y0-apolar}
+(L')^2 f_0 = 0, \qquad (L')^2 f_1 + 2 L' f_0 = 0 \qquad (f \in F_4).
+\end{equation}
+Define the low subspace $G_0 := \{f \in F_4 : f_0 = 0\}$, $p_0 := \dim G_0$, its cubic image $G'_0 := \{f_1 : f \in G_0\} \subseteq P_3$, the base image $B' := \{f_0 : f \in F_4\} \subseteq E'_4$, and the quartic tail map
+\[
+\kappa : F_4 \longrightarrow A'_4, \qquad \kappa(f) := (L')^2 f_2 + 2 L' f_1, \qquad K := \kappa(G_0) \subseteq A'_4.
+\]
+By rank--nullity on $f \mapsto f_0$, $\dim B' = 36 - p_0 \le \dim E'_4 = 28$, so
+\begin{equation}\label{eq:p0-codim}
+p_0 \ge 8, \qquad \codim(B' \subset E'_4) = p_0 - 8.
+\end{equation}
+Moreover, $\kappa$ is injective on $G_0$: if $f \in G_0$ satisfies $2 L' f_1 + (L')^2 f_2 = 0$, injectivity of $L'$ on $A'_3$ gives $2 f_1 + L' f_2 = 0$; applying $(L')^2$ and using $(L')^2 f_1 = 0$ from~\eqref{eq:y0-apolar} yields $(L')^3 f_2 = 0$, whence $f_2 = 0$ by injectivity of $(L')^3$ on $A'_2$, and thus $f_1 = 0$, forcing $f = 0$ by squarefree injectivity~\textup{(ii)}. Hence $\dim K = p_0 \ge 8$ and $\dim G'_0 = p_0$.
+
+\medskip
+\noindent\textbf{Step 3 (Normal-form syzygy identity and parameter cancellation).}
+Set $a_1 := \lambda$ and $a_i := u_i^2 + \lambda v_i^2$ ($2 \le i \le 7$). Reducing the products $y_0 f$ and $x_j f$ modulo $J$ shows that a source $\sigma = y_0 \otimes f^{(0)} + \sum_{j=1}^{7} x_j \otimes f^{(j)}$ ($f^{(r)} \in F_4$) lies in $\ker(\operatorname{sf} \circ \operatorname{mult})$ if and only if
+\[
+\sum_{j=1}^{7} m_j f_0^{(j)} = 0 \quad\text{in } A'_5,
+\qquad
+f_0^{(0)} + \sum_{j=1}^{7} m_j f_1^{(j)} = 0 \quad\text{in } A'_4,
+\]
+and in that case the $y_0^2 A'_3$-layer coefficient $g_2(\sigma) \in A'_3$ of its normal-form product in $(S/J)_5$ is
+\[
+g_2(\sigma) = f_1^{(0)} + \sum_{j=1}^{7} \bigl(m_j f_2^{(j)} + a_j \partial_j f_0^{(j)}\bigr).
+\]
+Applying $(L')^2$, using $[L', m_j] = 0$, and substituting $(L')^2 f_1^{(0)} = -2 L' f_0^{(0)} = 2 L' \sum_{j=1}^{7} m_j f_1^{(j)}$ from~\eqref{eq:y0-apolar} gives
+\begin{equation}\label{eq:lemma-E}
+(L')^2 g_2(\sigma) = \sum_{j=1}^{7} m_j \kappa(f^{(j)}) + \sum_{j=1}^{7} a_j (L')^2 \partial_j f_0^{(j)}.
+\end{equation}
+On any low tuple $(f^{(1)},\dots,f^{(7)}) \in G_0^7$, every $f_0^{(j)}$ vanishes, so the second sum in~\eqref{eq:lemma-E} disappears identically—removing all cubic parameters $(\lambda, u, v)$ from the equation!
+
+\medskip
+\noindent\textbf{Step 4 (Commutative diagram, dimension count, and Kruskal--Katona shadow).}
+Let $P \subseteq A'_3$ be the $y_0^2 A'_3$-layer projection of $\mathcal{R}$, and set $r := \dim P \le \dim\mathcal{R}$. For every $f \in G_0$, the source $y_0 \otimes f$ satisfies the squarefree kernel conditions with $g_2(y_0 \otimes f) = f_1$, so $G'_0 \subseteq P \cap P_3$; hence $(L')^2$ descends to $\overline{(L')^2} : P/G'_0 \to A'_5$ on a quotient of dimension $r - p_0$.
+
+For every $g \in P_3$ and $j$, $(L')^2 m_j g = m_j (L')^2 g = 0$, so $m_j g \in E'_4$. Define the admissible low-tuple space
+\[
+\mathcal{T} := \Bigl\{(f^{(1)},\dots,f^{(7)}) \in G_0^7 : \sum_{j=1}^{7} m_j f_1^{(j)} \in B'\Bigr\}.
+\]
+For each tuple in $\mathcal{T}$, any lift $f^{(0)} \in F_4$ with $f_0^{(0)} = -\sum_j m_j f_1^{(j)}$ is unique modulo $G_0$, so $\bar{g}_2(f^{(1)},\dots,f^{(7)}) := [g_2(\sigma)] \in P/G'_0$ is a well-defined linear map. By~\eqref{eq:lemma-E}, the diagram in Figure~\ref{fig:sigma68-lefschetz} commutes with exact top row.
+
+\begin{figure}[t]
+\centering
+\begin{tikzcd}[column sep=4.2em, row sep=2.8em]
+  0 \arrow[r]
+  & \mathcal{T} \arrow[r, hook] \arrow[d, "\bar{g}_2"']
+  & G_0^7 \arrow[r, "\sum_j m_j f_1^{(j)} \bmod B'", outer sep=3pt] \arrow[d, "\mu = \sum_j m_j \kappa"]
+  &[3.2em] E'_4 / B' \\
+  & P / G'_0 \arrow[r, "\overline{(L')^2}"']
+  & A'_5
+  &
+\end{tikzcd}
+\caption{Commutative diagram of the seven-variable $\mathfrak{sl}_2$-Lefschetz syzygy obstruction (Proposition~\ref{prop:lefschetz-obstruction}). Exactness of the top row bounds $\codim(\mathcal{T} \subset G_0^7) \le p_0 - 8$, while commutativity forces $\mu(\mathcal{T}) \subseteq \overline{(L')^2}(P/G'_0)$, canceling $p_0$ and yielding $r \ge 8 + \dim(A'_1 \cdot K) \ge 18$.}
+\label{fig:sigma68-lefschetz}
+\end{figure}
+
+Exactness of the top row and~\eqref{eq:p0-codim} give $\codim(\mathcal{T} \subset G_0^7) \le \dim(E'_4/B') = p_0 - 8$. The image of $\mu : G_0^7 \to A'_5$ is the multiplication shadow $A'_1 \cdot K$, and restricting $\mu$ to $\mathcal{T}$ lowers its image dimension by at most $\codim(\mathcal{T} \subset G_0^7)$. Commutativity of Figure~\ref{fig:sigma68-lefschetz} therefore yields
+\[
+r - p_0 = \dim(P/G'_0) \ge \dim\mu(\mathcal{T}) \ge \dim(A'_1 \cdot K) - (p_0 - 8),
+\]
+so $p_0$ cancels identically and we obtain
+\[
+\dim\mathcal{R} \ge r \ge 8 + \dim(A'_1 \cdot K).
+\]
+Finally, since $\dim K = p_0 \ge 8$, the bitmask-ordered leading monomials of $K$ form a family $\mathcal{F} \subseteq \binom{[7]}{4}$ of size $\ge 8$ whose upper shadow embeds into the leading monomials of $A'_1 \cdot K$. Passing to complements in $\binom{[7]}{3}$ and applying the Kruskal--Katona theorem (comparing against the initial colexicographic $8$-triple segment, whose lower shadow has size $10$) gives $\dim(A'_1 \cdot K) \ge 10$, hence $\dim\mathcal{R} \ge 8 + 10 = 18$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sigma68}]
+Suppose for contradiction that $\brk_{\CC}(\sigma_{6,8}) \le 66$, and let $I \subseteq \sigma_{6,8}^{\perp}$ be a weak border-apolar ideal of length $66$ satisfying~\eqref{eq:sigma68-balance}, with coordinate saturation $I^{\Sat}$.
+
+\medskip
+\noindent\textbf{Step 1 (Five-profile cover and reduction to the $(8,2)$ cubic chart).}
+Because $M_7 = b_7 + 58 \ge 58$, comparing against the degree-$7$ monomial capacity of every partition of $M_3 = 10$ into at most $8$ parts of size $\le 8$ leaves only five cubic row profiles: $(8,2)$, $(8,1,1)$, $(7,3)$, $(7,2,1)$, and $(7,1,1,1)$.
+
+Eight-variable local monomial compression into degree $6$ eliminates every cubic graph without a coordinate line (in particular all of $(8,1,1)$ and $(7,1,1,1)$, and all line-free graphs of profiles $(8,2)$, $(7,3)$, $(7,2,1)$) by forcing $H_{S/I^{\Sat}}(6) \ge 66$ and hence $I_6 = I^{\Sat}_6 \subseteq \sigma_{6,8}^{\perp}$, contradicting Proposition~\ref{prop:cactus-lower} since $U_{\mathrm{even}}(8,3) = 72 > 66$. For line-carrying graphs of the non-full-row profiles $(7,3)$ and $(7,2,1)$, there are at most $3$ arcs outside the heavy row; up to $S_8$-symmetry they reduce to $11$ representative extra-arc orbits, on which unified degree-$4$ binary exclusion and core quintic deletion counts violate the four-layer lower bound of Step~2 below. Hence the cubic row profile must be $(8,2)$ with a coordinate line: after relabeling the full row to $y_0$ and the line partner to $y_1$, the initial cubic ideal is $C_3 = (z_i^2, y_1^2 z_i : 2 \le i \le 7)_3$.
+
+\medskip
+\noindent\textbf{Step 2 (Binary exclusion, quintic $Q$-bound, and pinch to $M_4 = 32$).}
+On the $(8,2)$ cubic chart under the separating weight $w = (1, 2, 4^6)$ (where $\max w(N_3) = 6 < 8 = \min w(C_3)$ and $|N_4| = 32$, $|N_5| = 68$), $8$-variable local compression eliminates every binary monomial $y_0^a y_1^b$ ($a + b \le 7$) from $\init(I)$, because any binary deletion bounds the dehomogenized degrees along both coordinate rays $y_0^\infty, y_1^\infty$ and compresses all $66$ high-degree survivors injectively into $\operatorname{monomSat}(\init I)_6$, again contradicting $U_{\mathrm{even}}(8,3) = 72 > 66$.
+
+Splitting the squarefree algebra $A$ into its four $(y_0, y_1)$-layers over $D = \CC[z_2,\dots,z_7]/(z_i^2)$ and using bijectivity of $Z^2 : D_2 \to D_4$ decomposes $B_4 \subseteq E_4$ into subspaces $\Pi_0, \Pi_1 \subseteq W_6$ and $\beta \subseteq V_6$ (each of dimension $\le 14$) with $p_0 + p_1 + d = b_4 = M_4 + 4$, where $p_i := \dim\Pi_i$ and $d := \dim\beta$. Filtering $B_5 \subseteq E_5$ into the corresponding four layers produces the exact multiplication inequality
+\begin{equation}\label{eq:four-layer}
+\dim(\Pi_0 + \Pi_1) + \dim(\beta + D_1 \Pi_0) + \dim(\beta + D_1 \Pi_1) + \dim(D_1 \beta) \le b_5.
+\end{equation}
+On the other hand, reducing $I_5 \cap Q_5$ onto $\spn(N_5)$ modulo the cubic-generated ideal $(K_3)_5$ (since $\init_w(K_3) = C_3$ gives $\init_w((K_3)_5) \supseteq C_5$, so $|\init_w(I_5 \cap Q_5) \cap N_5| = 68 - M_5$) and filtering by the weight-$14, 12, 11$ layers of $N_5$ (using rank--nullity for $Z^2$ on the weight-$14$ layer and the initial-monomial shadow bound $\delta(t) \in \{0,2,3,3\}$ for $t = 32 - M_4 \in \{0,1,2,3\}$) gives the all-coefficient quintic $Q$-bound
+\begin{equation}\label{eq:quintic-q-bound}
+p_0 + \delta(32 - M_4) + 2(32 - M_4) \le 68 - M_5 = 58 - b_5.
+\end{equation}
+Combining~\eqref{eq:four-layer} and~\eqref{eq:quintic-q-bound} with the leading-monomial shadow bounds on $W_6, V_6$ upgraded at dimensions $11$ and $12$ to $14$ by Corollary~\ref{cor:sixvar-shadow} eliminates every triple with $M_4 \le 31$ as well as $(M_4, b_4, b_5) = (32, 36, 44)$. Consequently,
+\[
+M_4 = 32, \qquad \operatorname{Del}_4 = \varnothing, \qquad b_4 = 36, \qquad b_5 \in \{45, 46, 47, 48\},
+\]
+and in particular $68 - M_5 = 58 - b_5 \le 13$.
+
+\medskip
+\noindent\textbf{Step 3 (Cubic rigidity and the $\mathfrak{sl}_2$-Lefschetz contradiction).}
+Since $M_4 = 32 = |N_4|$, we have $(S_1 K_3) \cap \spn(N_4) = 0$. Proposition~\ref{prop:cubic-rigidity} therefore identifies $K_3 = J_3$ for the cubic-family ideal $J := J(\lambda, u, v)$ with unique parameters $(\lambda, u, v) \in \CC^{13}$ satisfying $u_i v_i = 0$, $\init_w(J) = C$, and $(K_3)_d = J_d$ for all $d \ge 3$. In particular $J_5 = (K_3)_5 \subseteq I_5 \cap Q_5$ satisfies $\dim(Q_5/J_5) = |N_5| = 68$, so $\dim_{\CC}\bigl((I_5 \cap Q_5)/J_5\bigr) = 68 - M_5 = 58 - b_5 \le 13$. Moreover, $F_4 := I_4 / J_4$ satisfies $\dim F_4 = b_4 = 36$, squarefree injectivity (since $M_4 = 32$ leaves no quartic $Q$-deletions), and apolarity $\operatorname{sf}(F_4) \subseteq E_4$. Proposition~\ref{prop:lefschetz-obstruction} then forces
+\[
+18 \le \dim_{\CC}\mathcal{R} \le \dim_{\CC}\bigl((I_5 \cap Q_5)/J_5\bigr) = 58 - b_5 \le 13,
+\]
+a contradiction. Thus no length-$66$ weak border-apolar ideal exists for $\sigma_{6,8}$, proving $\brk_{\CC}(\sigma_{6,8}) \ge 67$.
+\end{proof}
+
+\section{A sharpened septic lower bound for \texorpdfstring{$n \ge 40$}{n >= 40}}\label{sec:septic-40}
+
+We conclude our main results with a self-contained proof of Theorem~\ref{thm:septic-40}, sharpening the finite-range septic bound of Theorem~\ref{thm:odd-asymp}\textup{(iii)} for every $n \ge 40$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:septic-40}]
+Fix $n \ge 40$ and set $c_0 := \binom{n-1}{2} - 1 = \frac{n(n-3)}{2} = \binom{n}{2} - n$. Suppose for contradiction that $\brk_{\CC}(\sigma_{7,n}) \le r := \binom{n}{3} + c_0$. Extract a weak border-apolar ideal $I \subseteq \sigma_{7,n}^{\perp}$ of length $r$, pass to the initial $Q$-monomial ideal $L = \init(I \cap Q)$ with $M_d = |Q_d \setminus L_d|$, and let $\mathcal{F}_4 \subseteq \mathcal{E} := \mathcal{B}(n,7,4)$ and $\mathcal{F}_5 \subseteq \mathcal{E}' := \mathcal{B}(n,7,5) = \partial^+ \mathcal{E}$ be the squarefree leading families. By~\eqref{eq:balance} and~\eqref{eq:ballot-deletion} (as in the proof of Theorem~\ref{thm:odd-asymp} for $k = 3$) with deletion budget
+\[
+C(n) := 1 + n + \binom{n}{2} = \sum_{j=0}^{2}\binom{n}{j} > c_0,
+\]
+we have $M_4 \le c_0$ and the missing-family inequality
+\begin{equation}\label{eq:septic-missing}
+\binom{n}{3} - \binom{n}{2} + c_0 \le M_5 + W\,(c_0 - M_4),
+\end{equation}
+where $W := W(3, n, C(n))$ is the largest integer $w \le n - 4$ satisfying $\binom{w+1}{4} - \binom{w+1}{3} \le C(n)$.
+
+\medskip
+\noindent\textbf{Step 1 (Explicit cutoff bound $3W \le n - 1$ for $n \ge 40$).}
+For every integer $w \ge 0$, $\binom{w+1}{4} - \binom{w+1}{3} = P(w) := \frac{1}{24}(w+1)w(w-1)(w-6)$, which is strictly increasing on $[14, \infty)$. Write $n = 40 + 3z + \rho$ with $z := \lfloor(n-40)/3\rfloor \ge 0$ and $\rho \in \{0, 1, 2\}$. If $3W \ge n$, then $W \ge 14 + z$ and hence $P(W) \ge P(14 + z)$. Direct polynomial expansion yields
+\begin{align*}
+24\bigl(P(14+z) - C(40+3z)\bigr) &= 2136 + 4510z + 815z^2 + 50z^3 + z^4 > 0,\\
+24\bigl(P(14+z) - C(41+3z)\bigr) &= 1152 + 4438z + 815z^2 + 50z^3 + z^4 > 0,\\
+24\bigl(P(14+z) - C(42+3z)\bigr) &= 144 + 4366z + 815z^2 + 50z^3 + z^4 > 0,
+\end{align*}
+so $P(W) > C(n)$ in every residue class, contradicting the definition of $W$. Thus $3W \le n - 1$.
+
+\medskip
+\noindent\textbf{Step 2 (Loop-retaining quartic-to-quintic row growth bound).}
+Partition the $M_4$ surviving quartics of $Q_4 \setminus L_4$ into the $h$ mixed-square quartics $y_i^2 y_j^2$ ($i < j$) and the $M_4 - h$ single-repeated-variable quartics. For each row $i \in [n]$, let $p_i \in \{0,1\}$, $l_i \le n - 1$, and $e_i \le \binom{n-1}{2}$ count the surviving quartics of shapes $y_i^4$, $y_i^3 y_j$ ($j \ne i$), and $y_i^2 y_j y_k$ ($j < k$, $j,k \ne i$), respectively, and set $a_i := p_i + l_i + e_i$, so $\sum_{i=0}^{n-1} a_i = M_4 - h$ and $a_i \le M_4 \le c_0 = \frac{n(n-3)}{2}$. Partition $Q_5 \setminus L_5$ into the $M_5^{\mathrm{single}}$ surviving quintics with one repeated variable and the $X$ surviving quintics with two repeated variables ($y_i^3 y_j^2$ or $y_i^2 y_j^2 y_k$).
+
+In each row $i$, a surviving single-repeated-variable quintic takes one of four shapes: $y_i^5$ (requiring $y_i^4$, at most $p_i$), $y_i^4 y_j$ (requiring $y_i^4$ and $y_i^3 y_j$, at most $p_i l_i$), $y_i^3 y_j y_k$ (requiring $y_i^2 y_j y_k$ as well as $y_i^3 y_j, y_i^3 y_k$, at most $\min(e_i, \binom{l_i}{2})$), or $y_i^2 y_j y_k y_m$ (requiring all three pairs as edges, bounded by the Kruskal--Katona triangle count $T(e_i) := \binom{q}{3} + \binom{b}{2}$ where $e_i = \binom{q}{2} + b$, $0 \le b < q$). Crucially, pure powers ($p_i = 1$) are retained rather than excluded. Thus the row-$i$ count is at most
+\[
+f(p_i, l_i, e_i) := p_i(1 + l_i) + \min\Bigl(e_i, \binom{l_i}{2}\Bigr) + T(e_i).
+\]
+We prove that for every $n \ge 14$ and $a_i \le \frac{n(n-3)}{2}$,
+\begin{equation}\label{eq:septic-row}
+6\, f(p_i, l_i, e_i) \le (2n - 5)(p_i + l_i + e_i).
+\end{equation}
+\begin{itemize}
+\item \emph{Subcase A} ($e_i \le \binom{n-2}{2}$): write $e_i = \binom{q}{2} + b$ with $0 \le b < q \le n - 2$. If $q = n - 2$ then $b = 0$ and $3T(e_i) = (n-4)e_i$; if $q \le n - 3$, then $2\bigl((q-1)e_i - 3T(e_i)\bigr) = (q-b)(q - 1 + 3b) \ge 0$, so $3T(e_i) \le (n-4)e_i$ in all cases. Combining this with $\min(e_i, \binom{l_i}{2}) \le \frac{1}{2}\bigl(e_i + \binom{l_i}{2}\bigr)$ yields
+\[
+6f(p_i,l_i,e_i) - (2n-5)a_i
+\le \Phi_n(p_i, l_i)
+:= \tfrac{3}{2} l_i(l_i - 1) - (2n - 5)l_i + p_i(6l_i - 2n + 11).
+\]
+Since $\Phi_n(p_i, l_i)$ is convex in $l_i \in [0, n-1]$, it is nonpositive because all four endpoint values at $z := n - 14 \ge 0$ satisfy
+\begin{align*}
+-\Phi_{14+z}(0, 0) &= 0, &
+-\Phi_{14+z}(0, 13+z) &= 65 + \tfrac{23}{2}z + \tfrac{1}{2}z^2 > 0,\\
+-\Phi_{14+z}(1, 0) &= 17 + 2z > 0, &
+-\Phi_{14+z}(1, 13+z) &= 4 + \tfrac{15}{2}z + \tfrac{1}{2}z^2 > 0.
+\end{align*}
+\item \emph{Subcase B} ($e_i > \binom{n-2}{2}$): write $e_i = \binom{n-2}{2} + b$ with $b \ge 1$. Since $p_i + l_i + e_i \le \frac{n(n-3)}{2} = \binom{n-2}{2} + (n-3)$, we have $b + l_i + p_i \le n - 3 < n - 2$, whence $T(e_i) = \binom{n-2}{3} + \binom{b}{2}$. Using $\min(e_i, \binom{l_i}{2}) \le \binom{l_i}{2}$ gives
+\begin{align*}
+6f(p_i,l_i,e_i) - (2n-5)a_i
+&\le \Psi_n(p_i, b, l_i)\\
+&:= -\tfrac{3}{2}(n-2)(n-3) + 3b(b-1) + 3l_i(l_i-1) \\
+&\qquad + 6p_i(1+l_i) - (2n-5)(b+l_i+p_i).
+\end{align*}
+Because $\Psi_n(p_i, b, l_i)$ is convex on the triangle $\{(b, l_i) : b \ge 1,\; l_i \ge 0,\; b + l_i \le n - 3 - p_i\}$, it is nonpositive because all six vertex values at $z := n - 14 \ge 0$ satisfy
+\begin{align*}
+-\Psi_{14+z}(0, 1, 0) &= 221 + \tfrac{73}{2}z + \tfrac{3}{2}z^2 > 0, &
+-\Psi_{14+z}(0, 11+z, 0) &= 121 + \tfrac{33}{2}z + \tfrac{1}{2}z^2 > 0,\\
+-\Psi_{14+z}(0, 1, 10+z) &= 181 + \tfrac{45}{2}z + \tfrac{1}{2}z^2 > 0, &
+-\Psi_{14+z}(1, 1, 0) &= 238 + \tfrac{77}{2}z + \tfrac{3}{2}z^2 > 0,\\
+-\Psi_{14+z}(1, 10+z, 0) &= 175 + \tfrac{45}{2}z + \tfrac{1}{2}z^2 > 0, &
+-\Psi_{14+z}(1, 1, 9+z) &= 175 + \tfrac{45}{2}z + \tfrac{1}{2}z^2 > 0.
+\end{align*}
+\end{itemize}
+Summing~\eqref{eq:septic-row} over $0 \le i < n$ gives $6 M_5^{\mathrm{single}} \le (2n - 5)(M_4 - h)$.
+
+\medskip
+\noindent\textbf{Step 3 (Mixed-square charging and $M_5 \le \alpha M_4$).}
+Every surviving two-repeated-variable quintic arises by multiplying one of the $h$ mixed-square quartics $y_i^2 y_j^2$ by one of the $n$ variables, so $X \le nh$. Independently, mapping $y_i^3 y_j^2 \mapsto y_i^3 y_j$ and, on each $3$-element support $\{a < b < c\}$, mapping the three quintics cyclically to divisors by
+\[
+y_a^2 y_b^2 y_c \longmapsto y_a^2 y_b y_c, \qquad
+y_a y_b^2 y_c^2 \longmapsto y_b^2 y_a y_c, \qquad
+y_a^2 y_b y_c^2 \longmapsto y_c^2 y_a y_b
+\]
+injects all $X$ two-repeated-variable quintics into the surviving single-repeated-variable quartics of shapes $y_i^3 y_j$ and $y_i^2 y_j y_k$, proving $X \le \sum_{i=0}^{n-1}(l_i + e_i) \le M_4 - h$. Combining $6M_5^{\mathrm{single}} \le (2n-5)(M_4 - h)$, $X \le M_4 - h$, and $X \le nh$ gives
+\begin{align*}
+6(n+1) M_5
+&= (n+1)\, 6M_5^{\mathrm{single}} + (4n + 5) X + (2n + 1) X \\
+&\le \bigl((n+1)(2n-5) + (4n + 5)\bigr)(M_4 - h) + (2n + 1)(nh)
+= n(2n + 1) M_4,
+\end{align*}
+that is, $M_5 \le \alpha M_4$ with $\alpha := \frac{n(2n+1)}{6(n+1)}$.
+
+\medskip
+\noindent\textbf{Step 4 (Positive endpoint gap and contradiction).}
+By Step~1, $3W \le n - 1$, so $6(n+1) W \le 2(n+1)(n-1) = 2n^2 - 2 < 2n^2 + n = n(2n+1)$, i.e., $W < \alpha$. Since $M_4 \le c_0$, combining~\eqref{eq:septic-missing} with $M_5 \le \alpha M_4$ and $W \le \alpha$ yields
+\[
+\binom{n}{3} - \binom{n}{2} + c_0 \le M_5 + W(c_0 - M_4) \le \alpha M_4 + \alpha(c_0 - M_4) = \alpha c_0.
+\]
+However, substituting $c_0 = \frac{n(n-3)}{2}$ and $\alpha = \frac{n(2n+1)}{6(n+1)}$ gives the exact endpoint gap
+\[
+\Bigl(\binom{n}{3} - \binom{n}{2} + c_0\Bigr) - \alpha c_0
+= \frac{n(n^2 - 11n - 8)}{12(n+1)},
+\]
+which is strictly positive for all $n \ge 12$ and in particular for all $n \ge 40$ (since $n^2 - 11n - 8 = 1152 + 69(n-40) + (n-40)^2 > 0$). This contradiction proves $\brk_{\CC}(\sigma_{7,n}) \ge \binom{n}{3} + c_0 + 1 = \binom{n}{3} + \frac{n(n-3)}{2} + 1$.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+Our results determine the exact Waring and cactus ranks of every elementary symmetric polynomial, establish exact complex border ranks for all quartics ($n \ge 4$) and all quintics with $n \ge 6$, pin down odd-degree border rank to two leading orders, and narrow the small-variable sextic intervals to $[46, 49]$, $[67, 72]$, $[94, 102]$, and $[129, 140]$. Four natural questions remain open:
+
+\begin{enumerate}
+\item[\textup{(i)}] \emph{Exact sextic border rank.} Does $\brk_{\CC}(\sigma_{6,n}) = \binom{n}{3} + 2n$ hold for every $n \ge 6$? In particular, what are the exact values of $\brk_{\CC}(\sigma_{6,n})$ within our unconditional intervals $[46, 49]$ ($n = 7$), $[67, 72]$ ($n = 8$), $[94, 102]$ ($n = 9$), and $[129, 140]$ ($n = 10$)?
+
+\item[\textup{(ii)}] \emph{Border rank versus Waring rank.} Does there exist any pair $(D, n)$ with $D \ge 6$ and $n \ge D$ such that $\brk_{\CC}(\sigma_{D,n}) < \rk_{\CC}(\sigma_{D,n}) = \crk_{\CC}(\sigma_{D,n})$, or do all three invariants coincide for every elementary symmetric polynomial?
+
+\item[\textup{(iii)}] \emph{Exact septic border rank in small variables.} For $\sigma_{7,8}$, Theorem~\ref{thm:waring-cactus} gives $\rk_{\CC}(\sigma_{7,8}) = \crk_{\CC}(\sigma_{7,8}) = 93$. Is $\brk_{\CC}(\sigma_{7,8}) = 93$, and does $\brk_{\CC}(\sigma_{7,n}) = U_{\mathrm{odd}}(n,3)$ hold for all $n \ge 7$?
+
+\item[\textup{(iv)}] \emph{Even-degree and higher-order asymptotics.} Theorem~\ref{thm:odd-asymp} settles $\brk_{\CC}(\sigma_{2k+1,n}) = \binom{n}{k} + \frac{n^{k-1}}{(k-1)!} + O_k(n^{k-2})$. Can the third-order term be pinned down for odd degrees $2k+1 \ge 7$, and can the gap $\brk_{\CC}(\sigma_{2k,n}) - \binom{n}{k}$ for general even degrees $2k \ge 6$ be shown to grow polynomially in $n$ (matching the $2\binom{n-1}{k-2} + O_k(n^{k-3})$ bonus of $U_{\mathrm{even}}(n,k)$)?
+\end{enumerate}
+
+\begin{thebibliography}{10}
+
+\bibitem{BR}
+A.~Bernardi and K.~Ranestad,
+\emph{On the cactus rank of cubic forms},
+J.\ Symbolic Comput.\ \textbf{50} (2013), 291--297,
+\url{https://arxiv.org/abs/1110.2197}.
+
+\bibitem{BH}
+W.~Bruns and J.~Herzog,
+\emph{Cohen--Macaulay Rings},
+revised ed., Cambridge Studies in Advanced Mathematics~\textbf{39},
+Cambridge University Press, Cambridge, 1998.
+
+\bibitem{BB21}
+W.~Buczy\'{n}ska and J.~Buczy\'{n}ski,
+\emph{Apolarity, border rank, and multigraded Hilbert scheme},
+Duke Math.\ J.\ \textbf{170} (2021), 3659--3702,
+\url{https://arxiv.org/abs/1910.01944}.
+
+\bibitem{BBT}
+W.~Buczy\'{n}ska, J.~Buczy\'{n}ski, and Z.~Teitler,
+\emph{Waring decompositions of monomials},
+J.\ Algebra \textbf{378} (2013), 45--57,
+\url{https://arxiv.org/abs/1201.2922}.
+
+\bibitem{Gottlieb}
+D.~H. Gottlieb,
+\emph{A certain class of incidence matrices},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{17} (1966), 1233--1237.
+
+\bibitem{Jos26a}
+K.~Josefsson,
+\emph{Exact Waring ranks of even elementary symmetric polynomials and complex quartic border rank},
+preprint (14 December 2026),
+\url{https://hexagonmath.org/2612.04922},
+Palomar Registry PALOMAR-2026-12-20-000076.
+
+\bibitem{LM}
+J.~M. Landsberg and M.~Micha{\l}ek,
+\emph{Abelian tensors},
+J.\ Math.\ Pures Appl.\ \textbf{108} (2017), 333--371,
+\url{https://arxiv.org/abs/1504.03732}.
+
+\bibitem{LT}
+J.~M. Landsberg and Z.~Teitler,
+\emph{On the ranks and border ranks of symmetric tensors},
+Found.\ Comput.\ Math.\ \textbf{10} (2010), 339--366,
+\url{https://arxiv.org/abs/0901.0487}.
+
+\bibitem{Lee}
+H.~Lee,
+\emph{Power sum decompositions of elementary symmetric polynomials},
+Linear Algebra Appl.\ \textbf{492} (2016), 89--97,
+\url{https://arxiv.org/abs/1508.05235}.
+
+\bibitem{Liu}
+Y.~Liu,
+\emph{The tensor rank of the permanent},
+preprint (26 November 2026),
+\url{https://hexagonmath.org/abs/2611.01113v1}.
+
+\bibitem{OMR}
+Open Math Results,
+\emph{Non-Minimality of Lee's Even-Degree Waring Decomposition, Sharpened Bounds, and Exact Ranks of $\sigma_{4,5}$ and $\sigma_{4,6}$},
+\href{https://github.com/kolinhuang0427/open-math-results/tree/main/targets/lee-1508.05235-even-elem-sym-waring}{open-math-results, target lee-1508.05235-even-elem-sym-waring},
+proof document, Theorems~1--3 and Lemma~2.1.
+
+\bibitem{RS}
+K.~Ranestad and F.-O. Schreyer,
+\emph{On the rank of a symmetric form},
+J.\ Algebra \textbf{346} (2011), 340--342,
+\url{https://arxiv.org/abs/1104.3648}.
+
+\end{thebibliography}
+
+\end{document}

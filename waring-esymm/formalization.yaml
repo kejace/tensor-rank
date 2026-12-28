@@ -1,0 +1,456 @@
+version: "v0.4"
+
+project:
+  name: "Waring, cactus, and complex border ranks of elementary symmetric polynomials"
+  description: >-
+    Lean 4.36 formalization (with standalone Mathlib-only Challenge.lean and proof modules
+    building on kejace/tensor-rank-core) establishing: (1) exact weighted and complex
+    unweighted Waring ranks and exact cactus (saturated apolar-scheme) ranks for every elementary
+    symmetric polynomial sigma_{D,n} (D >= 2, n >= D) over any field K of characteristic zero;
+    (2) exact complex border Waring rank for all quartics sigma_{4,n} (n >= 4, C(n,2) + 2) and
+    all quintics sigma_{5,n} (n >= 6, C(n,2) + n + 1); (3) exact second-order complex border-rank
+    asymptotics C(n,k) + n^{k-1}/(k-1)! + O_k(n^{k-2}) for every odd degree 2k+1 (k >= 2),
+    together with the explicit septic bounds C(n,3) + floor(n(n-5)/2) for n >= 36
+    and C(n,3) + n(n-3)/2 + 1 for n >= 40; and
+    (4) unconditional even-degree complex border-rank lower bounds via cubic and quartic border
+    removal (C(n,3) + 6 for sextics, C(n,4) + 14 for octics) and full border-apolar saturation
+    transfer (brk_C(sigma_{6,7}) >= 46, brk_C(sigma_{6,8}) >= 67, brk_C(sigma_{6,9}) >= 94,
+    and brk_C(sigma_{6,10}) >= 129). Verified across Lean 4.36
+    module files using only propext, Classical.choice, and Quot.sound, and independently rechecked
+    with con-ron and nanoda_bin.
+  license: "Apache-2.0"
+  authors:
+    - "Kristoffer Josefsson"
+  responsible_maintainers:
+    - "Kristoffer Josefsson"
+
+classification:
+  arxiv:
+    - "math.AG"
+    - "math.AC"
+    - "math.CO"
+  msc2020:
+    - "14N07"
+    - "15A69"
+    - "05E05"
+    - "13F20"
+
+sources:
+  - title: "Waring, cactus, and complex border ranks of elementary symmetric polynomials"
+    authors:
+      - "Kristoffer Josefsson"
+    contributors:
+      - name: "Kristoffer Josefsson"
+        role: "author"
+    id: "paper/waring-rank-esymm.tex (this repository)"
+    type: "preprint"
+    location: "Theorems 1.1-1.7 (all 17 declarations formalized in Challenge.lean)"
+    relationship: "formalizes"
+    note: >-
+      Companion manuscript included under paper/, superseding and substantially extending the
+      earlier preprint hexagonmath.org/2612.04922 (PALOMAR-2026-12-20-000076). All seven numbered
+      theorems (Theorems 1.1-1.7), comprising all 17 exported Lean declarations, are fully verified
+      in Lean 4.36. Theorems 1.5 and 1.6 are the sextic bounds in seven and eight variables;
+      Theorem 1.7 is the sharpened septic bound C(n,3) + n(n-3)/2 + 1 for n >= 40.
+      Only Remark 6.2 (higher-degree Q-module Macaulay growth) and the arbitrary-degree (d >= 6)
+      Grobner-basis extension in Proposition 8.3 (degrees 4 and 5 suffice for Theorem 1.6 and are
+      formalized in Lean) remain paper proofs.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Non-Minimality of Lee's Even-Degree Waring Decomposition, Sharpened Bounds, and Exact Ranks of sigma_{4,5} and sigma_{4,6}"
+    authors:
+      - "Open Math Results"
+    id: "https://github.com/kolinhuang0427/open-math-results/tree/main/targets/lee-1508.05235-even-elem-sym-waring"
+    type: "preprint"
+    location: "PROOF.md (Theorems 1-3; Lemma 2.1)"
+    relationship: "adapts"
+    note: >-
+      Substantive source for two ingredients proved from scratch in Lean here: (1) the asymmetric
+      rational even-degree Waring decomposition of length evenEsymmRank n k (Theorem 1; verified
+      via Pascal pushforward recurrence in WaringEsymm4/EvenUpperBound.lean); and (2) the
+      inclusion-exclusion invertibility of the Kneser disjointness matrix D_{n,k} (Lemma 2.1;
+      WaringEsymm4/KneserDisjointness.lean). Theorem 2 of PROOF.md proves the general
+      even-degree lower bound C(n,k) + 1 and the quartic bracket C(n,2) + 1 through
+      C(n,2) + 2. Theorem 3 already establishes the exact Waring ranks 12 and 17 for
+      sigma_{4,5} and sigma_{4,6}. The general sharp Waring lower bound formalized here
+      extends beyond those prior results; exact cactus ranks, general quartic and quintic
+      border ranks, odd border-rank asymptotics, and higher sextic/octic border-rank bounds
+      are proved here.
+    author_endorsement: "not-contacted"
+  - title: "Power sum decompositions of elementary symmetric polynomials"
+    authors:
+      - "Hwangrae Lee"
+    id: "arXiv:1508.05235"
+    type: "article"
+    location: "Linear Algebra Appl. 492 (2016), 89-97"
+    relationship: "adapts"
+    note: >-
+      Substantive source for the odd-degree Fischer/signed-power upper-bound Waring decomposition
+      of length sum_{j=0}^k C(n, j) (proved from scratch in Lean in
+      WaringEsymm4/GeneralUpperBounds.lean); also establishes exact odd Waring rank and poses
+      minimality of the symmetric even-degree decomposition.
+    author_endorsement: "not-contacted"
+  - title: "Apolarity, border rank, and multigraded Hilbert scheme"
+    authors:
+      - "Weronika Buczynska"
+      - "Jaroslaw Buczynski"
+    id: "arXiv:1910.01944"
+    type: "article"
+    location: "Duke Math. J. 170 (2021), 3659-3702 (Theorem 3.15)"
+    relationship: "background"
+    note: >-
+      Border apolarity framework; our Lean formalization constructs the finite-cutoff and
+      full graded border-apolar ideals directly from sequential complex border decompositions
+      via Grassmannian compactness in WaringEsymm4/BorderApolarityExtraction.lean and
+      WaringEsymm4/BorderApolarityFullIdeal.lean.
+    author_endorsement: "not-contacted"
+  - title: "The tensor rank of the permanent"
+    authors:
+      - "Yilin Liu"
+    id: "https://hexagonmath.org/abs/2611.01113v1"
+    type: "preprint"
+    location: "Lemma 2.1 and Theorem 4.1 (26 November 2026)"
+    relationship: "background"
+    note: >-
+      Methodological precedent for the graded evaluation-rank recurrence used in our self-contained
+      Waring and cactus rank lower bounds.
+    author_endorsement: "not-contacted"
+  - title: "Abelian tensors"
+    authors:
+      - "J. M. Landsberg"
+      - "Mateusz Michalek"
+    id: "arXiv:1504.03732"
+    type: "article"
+    location: "J. Math. Pures Appl. 108 (2017), 333-371"
+    relationship: "background"
+    note: "Border-substitution framework inspiring our elementary two-sided flattening removal proofs."
+    author_endorsement: "not-contacted"
+  - title: "A certain class of incidence matrices"
+    authors:
+      - "Daniel H. Gottlieb"
+    id: "Proc. Amer. Math. Soc. 17 (1966), 1233-1237"
+    type: "article"
+    location: "Theorem 1"
+    relationship: "background"
+    note: "Full rank of subset-disjointness incidence matrices."
+    author_endorsement: "not-contacted"
+  - title: "On the ranks and border ranks of symmetric tensors"
+    authors:
+      - "J. M. Landsberg"
+      - "Zach Teitler"
+    id: "arXiv:0901.0487"
+    type: "article"
+    location: "Found. Comput. Math. 10 (2010), 339-366"
+    relationship: "background"
+    note: "Catalecticant and apolarity lower bounds for Waring and border rank."
+    author_endorsement: "not-contacted"
+  - title: "On the rank of a symmetric form"
+    authors:
+      - "Kristian Ranestad"
+      - "Frank-Olaf Schreyer"
+    id: "arXiv:1104.3648"
+    type: "article"
+    location: "J. Algebra 346 (2011), 340-342"
+    relationship: "background"
+    note: "Regular-element apolarity lower bounds and monomial rank."
+    author_endorsement: "not-contacted"
+  - title: "Waring decompositions of monomials"
+    authors:
+      - "Weronika Buczynska"
+      - "Jaroslaw Buczynski"
+      - "Zach Teitler"
+    id: "arXiv:1201.2922"
+    type: "article"
+    location: "J. Algebra 378 (2013), 45-57"
+    relationship: "background"
+    note: "Hilbert-function and apolar-support lower bounds for Waring rank."
+    author_endorsement: "not-contacted"
+  - title: "Border ranks of monomials"
+    authors:
+      - "Luke Oeding"
+    id: "arXiv:1608.02530"
+    type: "article"
+    location: "Linear Algebra Appl. 518 (2017), 305-321"
+    relationship: "background"
+    note: "Monomial border-rank boundary case n = D."
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: "complete-core"
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WaringEsymm4Challenge.exactWaringRank_esymm_even"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "Asymmetric rational even-degree Waring decomposition and Kneser disjointness invertibility (proved from scratch in Lean 4)"
+          source: "Non-Minimality of Lee's Even-Degree Waring Decomposition, Sharpened Bounds, and Exact Ranks of sigma_{4,5} and sigma_{4,6}"
+    - declaration: "WaringEsymm4Challenge.exactWaringRank_esymm_odd"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "Odd-degree signed-power Waring decomposition of length sum_{j=0}^k C(n, j) (adapted and proved from scratch in Lean 4, not assumed as an axiom)"
+          source: "Power sum decompositions of elementary symmetric polynomials"
+    - declaration: "WaringEsymm4Challenge.exactWaringRank_esymm_even_complex"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "Asymmetric rational even-degree Waring decomposition and Kneser disjointness invertibility (proved from scratch in Lean 4)"
+          source: "Non-Minimality of Lee's Even-Degree Waring Decomposition, Sharpened Bounds, and Exact Ranks of sigma_{4,5} and sigma_{4,6}"
+    - declaration: "WaringEsymm4Challenge.exactWaringRank_esymm_odd_complex"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "Odd-degree signed-power Waring decomposition of length sum_{j=0}^k C(n, j) (adapted and proved from scratch in Lean 4, not assumed as an axiom)"
+          source: "Power sum decompositions of elementary symmetric polynomials"
+    - declaration: "WaringEsymm4Challenge.exactCactusRank_esymm_all"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "Even-degree asymmetric rational Waring decomposition (adapted and proved from scratch in Lean 4)"
+          source: "Non-Minimality of Lee's Even-Degree Waring Decomposition, Sharpened Bounds, and Exact Ranks of sigma_{4,5} and sigma_{4,6}"
+        - statement: "Odd-degree signed-power Waring decomposition (adapted and proved from scratch in Lean 4)"
+          source: "Power sum decompositions of elementary symmetric polynomials"
+    - declaration: "WaringEsymm4Challenge.exactBorderWaringRank_esymm_four_complex"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "Quartic upper-bound decomposition (adapted and proved from scratch in Lean 4)"
+          source: "Non-Minimality of Lee's Even-Degree Waring Decomposition, Sharpened Bounds, and Exact Ranks of sigma_{4,5} and sigma_{4,6}"
+    - declaration: "WaringEsymm4Challenge.exactBorderWaringRank_esymm_five_complex"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "Quintic upper-bound Waring decomposition of length C(n,2) + n + 1 (adapted and proved from scratch in Lean 4)"
+          source: "Power sum decompositions of elementary symmetric polynomials"
+    - declaration: "WaringEsymm4Challenge.esymm_six_borderRank_ge_cubicRemoval"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "WaringEsymm4Challenge.esymm_six_seven_borderRank_ge_46"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "WaringEsymm4Challenge.esymm_six_eight_borderRank_ge_67"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "WaringEsymm4Challenge.esymm_six_nine_borderRank_ge_94"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "WaringEsymm4Challenge.esymm_six_ten_borderRank_ge_129"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "WaringEsymm4Challenge.esymm_seven_borderRank_ge_of_36"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "WaringEsymm4Challenge.esymm_eight_borderRank_ge_quarticRemoval"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "WaringEsymm4Challenge.esymm_odd_borderRank_eventually_sharp"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "WaringEsymm4Challenge.esymm_odd_borderRank_asymptotic_exact"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "Odd-degree signed-power upper-bound Waring decomposition (adapted and proved from scratch in Lean 4)"
+          source: "Power sum decompositions of elementary symmetric polynomials"
+    - declaration: "WaringEsymm4Challenge.esymm_seven_borderRank_ge_of_40"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.1-sol"
+        - "gpt-6-astra"
+        - "claude-fable-5-2"
+        - "gemini-4-neon"
+      framework: "aimax / Lean 4.36"
+      tool_setup: "Lean 4 v4.36.0 with Mathlib v4.36.0, leanexport, con-ron, nanoda_bin"
+      cost:
+        wall_time: "~36 hours of modular proof discovery, cross-family auditing, and Lean formalization"
+        spend_usd: "subscription quota"
+        hardware: "Linux x86_64 workstation (40 cores, 250 GB RAM)"
+      prompting_notes: >-
+        Modular Lean 4.36 formalization covering exact Waring ranks,
+        regular diagonal-quadric cactus rank telescoping, elementary two-sided symmetric
+        flattening removal, finite-cutoff and full graded border-apolar ideal extraction,
+        ballot-family shifted shadow deletion, quintic weight-filtration obstructions,
+        quadratic Q-module Macaulay growth, local saturation transfer, and profile-capacity bounds.
+  spend_usd: "subscription quota"
+  notes: "Zero custom axioms, zero sorry outside Challenge.lean, zero native_decide."
+
+fidelity:
+  divergences: >-
+    All seventeen theorems exposed in Challenge.lean (including the two sealed sextic bounds)
+    are completely kernel-checked in Lean 4.36 with zero unproved hypotheses. Complex border
+    Waring rank is formulated directly via sequential coefficientwise convergence in C, which
+    coincides with Euclidean closure in the finite-dimensional homogeneous degree-d space.
+    Cactus rank lower bounds in Challenge.lean are formulated directly in terms of proper
+    homogeneous coordinate-saturated apolar ideals I with hilbertFun I d <= r for all d.
+    All seven numbered manuscript theorems (Theorems 1.1-1.7) are fully verified in Lean 4.36.
+    Theorems 1.5 and 1.6 give the sextic bounds in seven and eight variables, respectively;
+    Theorem 1.7 gives C(n,3) + n(n-3)/2 + 1 for septics with n >= 40.
+    Only Remark 6.2 (higher-degree Q-module Macaulay growth) and the arbitrary-degree (d >= 6)
+    Grobner-basis extension in Proposition 8.3 (degrees 4 and 5 suffice for Theorem 1.6 and are
+    formalized in Lean) remain paper proofs.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Kristoffer Josefsson"
+  notes: >-
+    Verified via check-lean-sources.py, validate-formalization.rb, standalone Mathlib-only
+    Challenge.lean compilation, and local lake comparator (Lean 4.36 + con-ron + nanoda_bin).
+
+alignment:
+  namespace: "WaringEsymm4Challenge"
+  statements:
+    - source: "Theorem 1.1 (Exact weighted Waring rank of sigma_{2k,n}, k >= 1, n >= 2k, char K = 0)"
+      lean: "WaringEsymm4Challenge.exactWaringRank_esymm_even"
+      module: "Challenge"
+      status: "proved"
+      note: "Combines even-degree upper bound with sharp avoiding-squares evaluation-rank lower bound."
+    - source: "Theorem 1.1 (Exact weighted Waring rank of sigma_{2k+1,n}, k >= 1, n >= 2k+1, char K = 0)"
+      lean: "WaringEsymm4Challenge.exactWaringRank_esymm_odd"
+      module: "Challenge"
+      status: "proved"
+      note: "Combines Lee's odd decomposition with derivative descent and square-moment orthogonality."
+    - source: "Theorem 1.1 (Unweighted complex even-degree Waring rank)"
+      lean: "WaringEsymm4Challenge.exactWaringRank_esymm_even_complex"
+      module: "Challenge"
+      status: "proved"
+      note: "Algebraically closed equivalence specialized to C."
+    - source: "Theorem 1.1 (Unweighted complex odd-degree Waring rank)"
+      lean: "WaringEsymm4Challenge.exactWaringRank_esymm_odd_complex"
+      module: "Challenge"
+      status: "proved"
+      note: "Algebraically closed equivalence specialized to C."
+    - source: "Theorem 1.1 (Exact Waring and cactus rank for all D >= 2, n >= D, char K = 0)"
+      lean: "WaringEsymm4Challenge.exactCactusRank_esymm_all"
+      module: "Challenge"
+      status: "proved"
+      note: "Regular diagonal-quadric existence on saturated quotients and parity-telescoped catalecticant lower bound."
+    - source: "Theorem 1.2 (Exact complex border Waring rank of sigma_{4,n} = C(n,2) + 2, n >= 4)"
+      lean: "WaringEsymm4Challenge.exactBorderWaringRank_esymm_four_complex"
+      module: "Challenge"
+      status: "proved"
+      note: "Elementary two-sided bordered flattening and unit-sphere compactness."
+    - source: "Theorem 1.2 (Exact complex border Waring rank of sigma_{5,n} = C(n,2) + n + 1, n >= 6)"
+      lean: "WaringEsymm4Challenge.exactBorderWaringRank_esymm_five_complex"
+      module: "Challenge"
+      status: "proved"
+      note: "Combines n = 6..10 exact cases with ballot-shadow full-row forcing and single-row weight-filtration obstruction for all n >= 11."
+    - source: "Theorem 1.4 (Uniform sextic cubic-removal bound brk_C(sigma_{6,n}) >= C(n,3) + 6, n >= 6)"
+      lean: "WaringEsymm4Challenge.esymm_six_borderRank_ge_cubicRemoval"
+      module: "Challenge"
+      status: "proved"
+      note: "Two-sided 6-summand cubic symmetric flattening border removal."
+    - source: "Theorem 1.5 (Unconditional brk_C(sigma_{6,7}) >= 46)"
+      lean: "WaringEsymm4Challenge.esymm_six_seven_borderRank_ge_46"
+      module: "Challenge"
+      status: "proved"
+      note: "Sealed unconditional border-apolar extraction and chart exclusion."
+    - source: "Theorem 1.6 (Unconditional brk_C(sigma_{6,8}) >= 67)"
+      lean: "WaringEsymm4Challenge.esymm_six_eight_borderRank_ge_67"
+      module: "Challenge"
+      status: "proved"
+      note: "Sealed unconditional border-apolar extraction and chart exclusion."
+    - source: "Theorem 1.4 (Unconditional brk_C(sigma_{6,9}) >= 94)"
+      lean: "WaringEsymm4Challenge.esymm_six_nine_borderRank_ge_94"
+      module: "Challenge"
+      status: "proved"
+      note: "Full graded border-apolar extraction, quadratic Q-module Macaulay theorem, Formula (4) profile sieve, and local saturation transfer."
+    - source: "Theorem 1.4 (Unconditional brk_C(sigma_{6,10}) >= 129)"
+      lean: "WaringEsymm4Challenge.esymm_six_ten_borderRank_ge_129"
+      module: "Challenge"
+      status: "proved"
+      note: "Full graded border-apolar extraction; degree-5/6 balance and the degree-5 Kruskal-Katona shadow yield M_6 >= 44; the degree-6 cubic-row Formula (4) profile capacity sieve over partitions of M_3 = 8 leaves only (8) and (7,1); local saturation transfer concludes."
+    - source: "Theorem 1.3 (Explicit septic quadratic-bonus bound brk_C(sigma_{7,n}) >= C(n,3) + floor(n(n-5)/2), n >= 36)"
+      lean: "WaringEsymm4Challenge.esymm_seven_borderRank_ge_of_36"
+      module: "Challenge"
+      status: "proved"
+      note: "Specialization of the sharp odd-degree ballot-shadow lower bound to k = 3."
+    - source: "Theorem 1.7 (Sharpened septic bound C(n,3) + n(n-3)/2 + 1, n >= 40)"
+      lean: "WaringEsymm4Challenge.esymm_seven_borderRank_ge_of_40"
+      module: "Challenge"
+      status: "proved"
+      note: "Loop-retaining quartic-to-quintic growth and sealed border-apolar exclusion."
+    - source: "Theorem 1.4 (Uniform octic quartic-removal bound brk_C(sigma_{8,n}) >= C(n,4) + 14, n >= 8)"
+      lean: "WaringEsymm4Challenge.esymm_eight_borderRank_ge_quarticRemoval"
+      module: "Challenge"
+      status: "proved"
+      note: "Two-sided 14-summand quartic symmetric flattening border removal."
+    - source: "Theorem 1.3 (Eventual sharp normalized-growth bound for all odd degrees 2k+1, k >= 2)"
+      lean: "WaringEsymm4Challenge.esymm_odd_borderRank_eventually_sharp"
+      module: "Challenge"
+      status: "proved"
+      note: "Ballot-family shifted shadow deletion and the elementary normalized Q-module growth inequality k M_{k+2} <= (n + k - 1) M_{k+1} (OddBorderRankNormalizedGrowth.lean)."
+    - source: "Theorem 1.3 (Exact second-order odd border-rank asymptotics for every k >= 2)"
+      lean: "WaringEsymm4Challenge.esymm_odd_borderRank_asymptotic_exact"
+      module: "Challenge"
+      status: "proved"
+      note: "Two-sided asymptotic sandwich with leading term C(n,k) and exact subleading term n^{k-1}/(k-1)! + O_k(n^{k-2})."
+
+acknowledgements: "Built with Lean 4 (v4.36.0), Mathlib, TensorRankCore (kejace/tensor-rank-core), and Palomar Registry tooling."
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-20-000076"
+    relationship: "supersedes"
+    note: >-
+      Supersedes and substantially extends kejace/waring-rank-esymm4 (exact even Waring rank
+      and quartic complex border rank) by adding exact odd Waring rank, exact cactus rank for
+      all D >= 2, exact quintic border rank (n >= 6), sharp odd second-order asymptotics,
+      unconditional sextic border-rank lower bounds for n = 7, 8, 9, 10, uniform sextic/octic
+      removal bounds, and sharpened septic bounds (n >= 36 and n >= 40), while factoring shared
+      symmetric-tensor and Kneser primitives into kejace/tensor-rank-core.

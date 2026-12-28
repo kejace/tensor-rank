@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WaringEsymm4Challenge.exactWaringRank_esymm_even",
+    "WaringEsymm4Challenge.exactWaringRank_esymm_odd",
+    "WaringEsymm4Challenge.exactWaringRank_esymm_even_complex",
+    "WaringEsymm4Challenge.exactWaringRank_esymm_odd_complex",
+    "WaringEsymm4Challenge.exactCactusRank_esymm_all",
+    "WaringEsymm4Challenge.exactBorderWaringRank_esymm_four_complex",
+    "WaringEsymm4Challenge.exactBorderWaringRank_esymm_five_complex",
+    "WaringEsymm4Challenge.esymm_six_borderRank_ge_cubicRemoval",
+    "WaringEsymm4Challenge.esymm_six_seven_borderRank_ge_46",
+    "WaringEsymm4Challenge.esymm_six_eight_borderRank_ge_67",
+    "WaringEsymm4Challenge.esymm_six_nine_borderRank_ge_94",
+    "WaringEsymm4Challenge.esymm_six_ten_borderRank_ge_129",
+    "WaringEsymm4Challenge.esymm_seven_borderRank_ge_of_36",
+    "WaringEsymm4Challenge.esymm_seven_borderRank_ge_of_40",
+    "WaringEsymm4Challenge.esymm_eight_borderRank_ge_quarticRemoval",
+    "WaringEsymm4Challenge.esymm_odd_borderRank_eventually_sharp",
+    "WaringEsymm4Challenge.esymm_odd_borderRank_asymptotic_exact"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
