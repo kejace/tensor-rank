@@ -155,6 +155,13 @@ private theorem pair_bound (d : ℕ) (hd : 1 ≤ d) : PairBound d := by
       exact pair_one ha hb he
     · exact pair_step (by omega) (ih (by omega))
 
+/-- Carry-bound pair inequality, including zero excess and exact binomial caps. -/
+public theorem macaulayUp_pair_bound {q a b c e : ℕ} (hq : 1 ≤ q)
+    (ha : a ≤ c) (hb : b ≤ c) (he : a + b = c + e)
+    (hcap : e = 0 ∨ ∃ K, q ≤ K ∧ c = K.choose q) :
+    macaulayUp a q + macaulayUp b q ≤ macaulayUp c q + macaulayUp e q :=
+  pair_bound q hq b a c e ha hb he hcap
+
 /-- Macaulay raising is superadditive in every positive degree. -/
 public theorem macaulayUp_superadditive (a b : ℕ) {q : ℕ} (hq : 1 ≤ q) :
     macaulayUp a q + macaulayUp b q ≤ macaulayUp (a + b) q := by

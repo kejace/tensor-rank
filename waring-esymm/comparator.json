@@ -18,7 +18,11 @@
     "WaringEsymm4Challenge.esymm_seven_borderRank_ge_of_40",
     "WaringEsymm4Challenge.esymm_eight_borderRank_ge_quarticRemoval",
     "WaringEsymm4Challenge.esymm_odd_borderRank_eventually_sharp",
-    "WaringEsymm4Challenge.esymm_odd_borderRank_asymptotic_exact"
+    "WaringEsymm4Challenge.esymm_odd_borderRank_asymptotic_exact",
+    "WaringEsymm4Challenge.exactBorderWaringRank_esymm_three_complex",
+    "WaringEsymm4Challenge.arbitraryDegreeGrobner",
+    "WaringEsymm4Challenge.higherDegreeMacaulay_pair",
+    "WaringEsymm4Challenge.higherDegreeMacaulay_filtration_bound"
   ],
   "definition_names": [],
   "permitted_axioms": [

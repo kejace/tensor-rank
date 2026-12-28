@@ -657,7 +657,9 @@ public theorem slotMult_congruence (lam : ℂ) (u v : Fin 6 → ℂ)
 
 /-! ### Part 4A: Injectivity of `toPoly 5` modulo `familyIdeal lam u v` -/
 
-private structure QuadAlg (R : Type*) (c : Fin 7 → R) where
+@[expose] public section
+
+public structure QuadAlg (R : Type*) (c : Fin 7 → R) where
   coeff : Finset (Fin 7) → R
 
 namespace QuadAlg
@@ -665,31 +667,31 @@ namespace QuadAlg
 variable {R : Type*} {c : Fin 7 → R}
 
 @[ext]
-private theorem ext {f g : QuadAlg R c} (h : ∀ F, f.coeff F = g.coeff F) : f = g := by
+public theorem ext {f g : QuadAlg R c} (h : ∀ F, f.coeff F = g.coeff F) : f = g := by
   cases f; cases g; congr; funext F; exact h F
 
 variable [CommRing R]
 
-private instance : Zero (QuadAlg R c) := ⟨⟨0⟩⟩
-private instance : One (QuadAlg R c) := ⟨⟨fun F => if F = ∅ then 1 else 0⟩⟩
-private instance : Add (QuadAlg R c) := ⟨fun f g => ⟨f.coeff + g.coeff⟩⟩
-private instance : Neg (QuadAlg R c) := ⟨fun f => ⟨-f.coeff⟩⟩
-private instance : Sub (QuadAlg R c) := ⟨fun f g => ⟨f.coeff - g.coeff⟩⟩
-private instance : Mul (QuadAlg R c) :=
+public instance : Zero (QuadAlg R c) := ⟨⟨0⟩⟩
+public instance : One (QuadAlg R c) := ⟨⟨fun F => if F = ∅ then 1 else 0⟩⟩
+public instance : Add (QuadAlg R c) := ⟨fun f g => ⟨f.coeff + g.coeff⟩⟩
+public instance : Neg (QuadAlg R c) := ⟨fun f => ⟨-f.coeff⟩⟩
+public instance : Sub (QuadAlg R c) := ⟨fun f g => ⟨f.coeff - g.coeff⟩⟩
+public instance : Mul (QuadAlg R c) :=
   ⟨fun f g => ⟨fun H => ∑ F : Finset (Fin 7),
     f.coeff F * g.coeff (symmDiff F H) * ∏ i ∈ F \ H, c i⟩⟩
 
-private theorem add_coeff (f g : QuadAlg R c) (H : Finset (Fin 7)) :
+public theorem add_coeff (f g : QuadAlg R c) (H : Finset (Fin 7)) :
     (f + g).coeff H = f.coeff H + g.coeff H := rfl
 
-private theorem mul_coeff (f g : QuadAlg R c) (H : Finset (Fin 7)) :
+public theorem mul_coeff (f g : QuadAlg R c) (H : Finset (Fin 7)) :
     (f * g).coeff H = ∑ F : Finset (Fin 7),
       f.coeff F * g.coeff (symmDiff F H) * ∏ i ∈ F \ H, c i := rfl
 
-private theorem symmDiff_empty_left (H : Finset (Fin 7)) : symmDiff ∅ H = H := by
+public theorem symmDiff_empty_left (H : Finset (Fin 7)) : symmDiff ∅ H = H := by
   ext x; simp [symmDiff_def]
 
-private theorem mul_comm' (f g : QuadAlg R c) : f * g = g * f := by
+public theorem mul_comm' (f g : QuadAlg R c) : f * g = g * f := by
   apply QuadAlg.ext; intro H; simp only [mul_coeff]
   refine Fintype.sum_equiv ⟨fun F => symmDiff F H, fun F => symmDiff F H,
     fun F => symmDiff_symmDiff_cancel_right H F,
@@ -697,7 +699,7 @@ private theorem mul_comm' (f g : QuadAlg R c) : f * g = g * f := by
   have hs : (symmDiff F H) \ H = F \ H := by ext i; simp [symmDiff_def]; tauto
   simp only [Equiv.coe_fn_mk, symmDiff_symmDiff_cancel_right, hs]; ring
 
-private theorem one_mul' (f : QuadAlg R c) : 1 * f = f := by
+public theorem one_mul' (f : QuadAlg R c) : 1 * f = f := by
   apply QuadAlg.ext; intro H; simp only [mul_coeff]
   rw [sum_eq_single (∅ : Finset (Fin 7))]
   · change (if (∅ : Finset (Fin 7)) = ∅ then 1 else 0) * f.coeff (symmDiff ∅ H) *
@@ -706,7 +708,7 @@ private theorem one_mul' (f : QuadAlg R c) : 1 * f = f := by
   · intro F _ hF; change (if F = ∅ then 1 else 0) * _ * _ = 0; simp [hF]
   · intro h; exact absurd (mem_univ ∅) h
 
-private theorem mul_assoc' (f g h : QuadAlg R c) : f * g * h = f * (g * h) := by
+public theorem mul_assoc' (f g h : QuadAlg R c) : f * g * h = f * (g * h) := by
   apply QuadAlg.ext; intro K; simp only [mul_coeff, sum_mul, mul_sum]; rw [sum_comm]
   refine sum_congr rfl fun F _ =>
     Fintype.sum_equiv ⟨fun G => symmDiff F G, fun G => symmDiff F G,
@@ -735,7 +737,7 @@ private theorem mul_assoc' (f g h : QuadAlg R c) : f * g * h = f * (g * h) := by
     _ = f.coeff F * (g.coeff (symmDiff F G) * h.coeff (symmDiff G K) *
           (∏ i ∈ (symmDiff F G) \ symmDiff F K, c i)) * (∏ i ∈ F \ K, c i) := by ring
 
-private instance : CommRing (QuadAlg R c) where
+public instance : CommRing (QuadAlg R c) where
   add_assoc a b d := by apply QuadAlg.ext; intro H; exact add_assoc _ _ _
   zero_add a := by apply QuadAlg.ext; intro H; exact zero_add _
   add_zero a := by apply QuadAlg.ext; intro H; exact add_zero _
@@ -759,14 +761,14 @@ private instance : CommRing (QuadAlg R c) where
   mul_one a := (mul_comm' a 1).trans (one_mul' a)
   mul_comm := mul_comm'
 
-private theorem sum_coeff {ι : Type*} (s : Finset ι) (f : ι → QuadAlg R c) (H : Finset (Fin 7)) :
+public theorem sum_coeff {ι : Type*} (s : Finset ι) (f : ι → QuadAlg R c) (H : Finset (Fin 7)) :
     (∑ x ∈ s, f x).coeff H = ∑ x ∈ s, (f x).coeff H := by
   classical
   induction s using Finset.induction_on with
   | empty => rfl
   | @insert x s hx ih => rw [sum_insert hx, sum_insert hx, add_coeff, ih]
 
-private def ofBase : R →+* QuadAlg R c where
+public def ofBase : R →+* QuadAlg R c where
   toFun r := ⟨fun F => if F = ∅ then r else 0⟩
   map_one' := rfl
   map_mul' r s := by
@@ -777,14 +779,14 @@ private def ofBase : R →+* QuadAlg R c where
   map_zero' := by apply QuadAlg.ext; intro H; simp; rfl
   map_add' r s := by apply QuadAlg.ext; intro H; simp only [add_coeff]; split_ifs <;> simp
 
-private def basis (F : Finset (Fin 7)) : QuadAlg R c :=
+public def basis (F : Finset (Fin 7)) : QuadAlg R c :=
   ⟨fun H => if H = F then 1 else 0⟩
 
-private def zeta (j : Fin 7) : QuadAlg R c := basis {j}
+public def zeta (j : Fin 7) : QuadAlg R c := basis {j}
 
-private theorem basis_empty : basis (c := c) ∅ = 1 := rfl
+public theorem basis_empty : basis (c := c) ∅ = 1 := rfl
 
-private theorem zeta_sq (j : Fin 7) : zeta (c := c) j ^ 2 = ofBase (c j) := by
+public theorem zeta_sq (j : Fin 7) : zeta (c := c) j ^ 2 = ofBase (c j) := by
   rw [sq]; apply QuadAlg.ext; intro H
   simp only [mul_coeff, zeta, basis, ofBase, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk]
   rw [sum_eq_single ({j} : Finset (Fin 7))]
@@ -796,7 +798,7 @@ private theorem zeta_sq (j : Fin 7) : zeta (c := c) j ^ 2 = ofBase (c j) := by
   · intro F _ hF; simp [hF]
   · intro h; exact absurd (mem_univ {j}) h
 
-private theorem prod_zeta (F : Finset (Fin 7)) :
+public theorem prod_zeta (F : Finset (Fin 7)) :
     ∏ j ∈ F, zeta (c := c) j = basis F := by
   classical
   induction F using Finset.induction_on with
@@ -820,7 +822,7 @@ private theorem prod_zeta (F : Finset (Fin 7)) :
     · intro G _ hG; simp [hG]
     · intro h; exact absurd (mem_univ {j}) h
 
-private theorem ofBase_mul_basis (r : R) (F H : Finset (Fin 7)) :
+public theorem ofBase_mul_basis (r : R) (F H : Finset (Fin 7)) :
     (ofBase (c := c) r * basis F).coeff H = if H = F then r else 0 := by
   simp only [mul_coeff, ofBase, basis, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk]
   rw [sum_eq_single (∅ : Finset (Fin 7))]
@@ -830,14 +832,14 @@ private theorem ofBase_mul_basis (r : R) (F H : Finset (Fin 7)) :
 
 end QuadAlg
 
-private def diagParams (lam : ℂ) (u v : Fin 6 → ℂ) : Fin 7 → Polynomial ℂ :=
+public def diagParams (lam : ℂ) (u v : Fin 6 → ℂ) : Fin 7 → Polynomial ℂ :=
   fun r => Polynomial.C (parameters lam u v r) * Polynomial.X ^ 2
 
-private instance (lam : ℂ) (u v : Fin 6 → ℂ) :
+public instance (lam : ℂ) (u v : Fin 6 → ℂ) :
     SMul ℂ (QuadAlg (Polynomial ℂ) (diagParams lam u v)) :=
   ⟨fun z f => ⟨fun H => Polynomial.C z * f.coeff H⟩⟩
 
-private instance (lam : ℂ) (u v : Fin 6 → ℂ) :
+public instance (lam : ℂ) (u v : Fin 6 → ℂ) :
     Algebra ℂ (QuadAlg (Polynomial ℂ) (diagParams lam u v)) where
   algebraMap := (QuadAlg.ofBase (c := diagParams lam u v)).comp Polynomial.C
   commutes' _ _ := mul_comm _ _
@@ -851,29 +853,29 @@ private instance (lam : ℂ) (u v : Fin 6 → ℂ) :
     · intro F _ hF; simp [hF]
     · intro h; exact absurd (mem_univ ∅) h
 
-private def evalQuad (lam : ℂ) (u v : Fin 6 → ℂ) :
+public def evalQuad (lam : ℂ) (u v : Fin 6 → ℂ) :
     S ℂ →ₐ[ℂ] QuadAlg (Polynomial ℂ) (diagParams lam u v) :=
   MvPolynomial.aeval (Fin.cases (QuadAlg.ofBase Polynomial.X) QuadAlg.zeta)
 
-private theorem evalQuad_y0 (lam : ℂ) (u v : Fin 6 → ℂ) :
+public theorem evalQuad_y0 (lam : ℂ) (u v : Fin 6 → ℂ) :
     evalQuad lam u v y0 = QuadAlg.ofBase Polynomial.X := by
   simp [evalQuad, y0]
 
-private theorem evalQuad_y1 (lam : ℂ) (u v : Fin 6 → ℂ) :
+public theorem evalQuad_y1 (lam : ℂ) (u v : Fin 6 → ℂ) :
     evalQuad lam u v y1 = QuadAlg.zeta 0 := by
   rw [y1, evalQuad, aeval_X]
   exact Fin.cases_succ (0 : Fin 7)
 
-private theorem evalQuad_z (lam : ℂ) (u v : Fin 6 → ℂ) (i : Fin 6) :
+public theorem evalQuad_z (lam : ℂ) (u v : Fin 6 → ℂ) (i : Fin 6) :
     evalQuad lam u v (z i) = QuadAlg.zeta i.succ := by
   rw [z, evalQuad, aeval_X]
   exact Fin.cases_succ i.succ
 
-private theorem evalQuad_C (lam : ℂ) (u v : Fin 6 → ℂ) (a : ℂ) :
+public theorem evalQuad_C (lam : ℂ) (u v : Fin 6 → ℂ) (a : ℂ) :
     evalQuad lam u v (C a) = QuadAlg.ofBase (Polynomial.C a) := by
   rw [evalQuad, aeval_C]; rfl
 
-private theorem evalQuad_kills_familyIdeal (lam : ℂ) (u v : Fin 6 → ℂ)
+public theorem evalQuad_kills_familyIdeal (lam : ℂ) (u v : Fin 6 → ℂ)
     (huv : ∀ i, u i * v i = 0) {p : S ℂ} (hp : p ∈ familyIdeal lam u v) :
     evalQuad lam u v p = 0 := by
   have hT : evalQuad lam u v (T lam) = 0 := by
@@ -898,7 +900,7 @@ private theorem evalQuad_kills_familyIdeal (lam : ℂ) (u v : Fin 6 → ℂ)
       rw [g, map_mul, hT, zero_mul]
   exact hker hp
 
-private theorem evalQuad_binary_coeff_zero (lam : ℂ) (u v : Fin 6 → ℂ)
+public theorem evalQuad_binary_coeff_zero (lam : ℂ) (u v : Fin 6 → ℂ)
     {M : Finset (Fin 7)} (hM0 : M ≠ ∅) (hM1 : M ≠ {0}) (a c : ℕ) :
     (evalQuad lam u v ((y0 : S ℂ) ^ a * y1 ^ c)).coeff M = 0 := by
   have hy1 : ∀ c : ℕ, ∃ r : Polynomial ℂ,
@@ -925,24 +927,24 @@ private theorem evalQuad_binary_coeff_zero (lam : ℂ) (u v : Fin 6 → ℂ)
     QuadAlg.ofBase_mul_basis]
   split_ifs <;> simp_all
 
-private def evalBin (u v : Fin 6 → ℂ) : S ℂ →ₐ[ℂ] MvPolynomial (Fin 2) ℂ :=
+public def evalBin (u v : Fin 6 → ℂ) : S ℂ →ₐ[ℂ] MvPolynomial (Fin 2) ℂ :=
   MvPolynomial.aeval (Fin.cases (X 0) (Fin.cases (X 1)
     fun i => C (u i) * X 0 + C (v i) * X 1))
 
-private theorem evalBin_y0 (u v : Fin 6 → ℂ) : evalBin u v y0 = X 0 := by
+public theorem evalBin_y0 (u v : Fin 6 → ℂ) : evalBin u v y0 = X 0 := by
   rw [y0, evalBin, aeval_X]; rfl
 
-private theorem evalBin_y1 (u v : Fin 6 → ℂ) : evalBin u v y1 = X 1 := by
+public theorem evalBin_y1 (u v : Fin 6 → ℂ) : evalBin u v y1 = X 1 := by
   rw [y1, evalBin, aeval_X]; rfl
 
-private theorem evalBin_z (u v : Fin 6 → ℂ) (i : Fin 6) :
+public theorem evalBin_z (u v : Fin 6 → ℂ) (i : Fin 6) :
     evalBin u v (z i) = C (u i) * X 0 + C (v i) * X 1 := by
   rw [z, evalBin, aeval_X]; rfl
 
-private theorem evalBin_C (u v : Fin 6 → ℂ) (a : ℂ) : evalBin u v (C a) = C a := by
+public theorem evalBin_C (u v : Fin 6 → ℂ) (a : ℂ) : evalBin u v (C a) = C a := by
   rw [evalBin, aeval_C]; rfl
 
-private theorem evalBin_kills_familyIdeal (lam : ℂ) (u v : Fin 6 → ℂ)
+public theorem evalBin_kills_familyIdeal (lam : ℂ) (u v : Fin 6 → ℂ)
     {p : S ℂ} (hp : p ∈ familyIdeal lam u v) :
     evalBin u v p = 0 := by
   have hker : familyIdeal lam u v ≤ RingHom.ker (evalBin u v).toRingHom := by
@@ -955,6 +957,8 @@ private theorem evalBin_kills_familyIdeal (lam : ℂ) (u v : Fin 6 → ℂ)
       simp only [g, s, map_mul, map_sub, map_add, evalBin_C, evalBin_z, evalBin_y0,
         evalBin_y1, sub_self, mul_zero]
   exact hker hp
+
+end
 
 /-- Under `∀ i, u i * v i = 0`, `toPoly 5` is injective modulo `familyIdeal lam u v`. -/
 public theorem toPoly5_mem_familyIdeal_iff (lam : ℂ) (u v : Fin 6 → ℂ)

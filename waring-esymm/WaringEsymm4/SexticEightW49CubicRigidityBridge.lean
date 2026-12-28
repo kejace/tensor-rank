@@ -1193,7 +1193,7 @@ public def extractStd (d : ℕ) : S ℂ →ₗ[ℂ] StdPoly d where
   map_smul' c p := Prod.ext
     (funext fun _ => funext fun _ => map_smul _ c p) (funext fun _ => map_smul _ c p)
 
-private theorem extractStd_toPoly (d : ℕ) (x : StdPoly d) :
+public theorem extractStd_toPoly (d : ℕ) (x : StdPoly d) :
     extractStd d (toPoly d x) = x := by
   have hsub (F : Finset (Fin 7)) :
       subsetPoly F = monomial (∑ j ∈ F, Finsupp.single j.succ 1) (1 : ℂ) := by
