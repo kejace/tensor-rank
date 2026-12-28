@@ -10,7 +10,7 @@ rev = "v4.36.0"
 [[require]]
 name = "TensorRankCore"
 git = "https://github.com/kejace/tensor-rank-core"
-rev = "15f04a48e9641ff3be3d3258fc39fd1ca8a3a4d0"
+rev = "fda1edec9a38ed97cb6cc39676f7f8b309015129"
 
 [[lean_lib]]
 name = "Maxrank444"

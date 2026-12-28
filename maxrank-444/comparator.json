@@ -5,9 +5,19 @@
     "Maxrank444Challenge.exactMaxRank_444_eight",
     "Maxrank444Challenge.exactMaxRank_real_444_eight",
     "Maxrank444Challenge.exactMaxRank_real_443_seven",
-    "Maxrank444Challenge.m2c_universal_real_rank_le_eight"
+    "Maxrank444Challenge.m2c_universal_real_rank_le_eight",
+    "Maxrank444Challenge.exists_444_not_hasRankLe_seven",
+    "Maxrank444Challenge.exists_443_exact_rank_seven",
+    "Maxrank444Challenge.maxRankLe_of_complex",
+    "Maxrank444Challenge.exactMaxRank_444_eight_algClosed",
+    "Maxrank444Challenge.exactMaxRank_443_seven_algClosed",
+    "Maxrank444Challenge.quatMulTensor_exact_rank_eight",
+    "Maxrank444Challenge.exactMaxRank_444_eight_realClosed",
+    "Maxrank444Challenge.exactMaxRank_443_seven_realClosed"
   ],
-  "definition_names": [],
+  "definition_names": [
+    "Maxrank444Challenge.quatMulTensor"
+  ],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

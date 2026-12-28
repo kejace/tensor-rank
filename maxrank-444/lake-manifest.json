@@ -115,10 +115,10 @@
       "type": "git",
       "subDir": null,
       "scope": "",
-      "rev": "15f04a48e9641ff3be3d3258fc39fd1ca8a3a4d0",
+      "rev": "fda1edec9a38ed97cb6cc39676f7f8b309015129",
       "name": "TensorRankCore",
       "manifestFile": "lake-manifest.json",
-      "inputRev": "15f04a48e9641ff3be3d3258fc39fd1ca8a3a4d0",
+      "inputRev": "fda1edec9a38ed97cb6cc39676f7f8b309015129",
       "inherited": false,
       "configFile": "lakefile.toml"
     }

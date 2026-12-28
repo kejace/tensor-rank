@@ -4,6 +4,8 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Basic.Complex.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.FieldTheory.IsRealClosed.Basic
 
 set_option warn.sorry false
 
@@ -36,16 +38,47 @@ def realify₂ (X : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Fin 4) (Fin 4) ℝ :=
      (X 1 0).re, -(X 1 0).im, (X 1 1).re, -(X 1 1).im;
      (X 1 0).im, (X 1 0).re, (X 1 1).im, (X 1 1).re]
 
-theorem exactMaxRank_444_eight : ExactMaxRank ℂ 4 4 4 8 :=
-  by sorry
+theorem exactMaxRank_444_eight : ExactMaxRank ℂ 4 4 4 8 := by sorry
 
-theorem exactMaxRank_real_444_eight : ExactMaxRank ℝ 4 4 4 8 :=
-  by sorry
+theorem exactMaxRank_real_444_eight : ExactMaxRank ℝ 4 4 4 8 := by sorry
 
-theorem exactMaxRank_real_443_seven : ExactMaxRank ℝ 4 4 3 7 :=
-  by sorry
+theorem exactMaxRank_real_443_seven : ExactMaxRank ℝ 4 4 3 7 := by sorry
 
-theorem m2c_universal_real_rank_le_eight : ∀ T : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ, HasRankLe (fun k => realify₂ (T k)) 8 :=
-  by sorry
+theorem m2c_universal_real_rank_le_eight : ∀ T : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ, HasRankLe (fun k => realify₂ (T k)) 8 := by sorry
+
+
+/-- Hamilton quaternion multiplication in the real basis `(1,i,j,k)`. -/
+def quatMulTensor : Tensor3 ℝ 4 4 4 := fun k =>
+  let a : Fin 4 → ℝ := fun i => if i = k then 1 else 0
+  !![a 0, -a 1, -a 2, -a 3;
+     a 1, a 0, -a 3, a 2;
+     a 2, a 3, a 0, -a 1;
+     a 3, -a 2, a 1, a 0]
+
+theorem exists_444_not_hasRankLe_seven {K : Type*} [Field K] :
+    ∃ T : Tensor3 K 4 4 4, ¬ HasRankLe T 7 := by sorry
+
+theorem exists_443_exact_rank_seven {K : Type*} [Field K] :
+    ∃ T : Tensor3 K 4 4 3, HasRankLe T 7 ∧ ¬ HasRankLe T 6 := by sorry
+
+theorem maxRankLe_of_complex {K : Type*} [Field K] [CharZero K] [IsAlgClosed K]
+    {m n p r : ℕ} : MaxRankLe ℂ m n p r → MaxRankLe K m n p r := by sorry
+
+theorem exactMaxRank_444_eight_algClosed {K : Type*} [Field K] [CharZero K]
+    [IsAlgClosed K] : ExactMaxRank K 4 4 4 8 := by sorry
+
+theorem exactMaxRank_443_seven_algClosed {K : Type*} [Field K] [CharZero K]
+    [IsAlgClosed K] : ExactMaxRank K 4 4 3 7 := by sorry
+
+theorem quatMulTensor_exact_rank_eight :
+    HasRankLe quatMulTensor 8 ∧ ¬ HasRankLe quatMulTensor 7 := by sorry
+
+/-- Exact maximal rank 4 × 4 × 4 over any real-closed field. -/
+theorem exactMaxRank_444_eight_realClosed {R : Type*} [Field R] [IsRealClosed R] :
+    ExactMaxRank R 4 4 4 8 := by sorry
+
+/-- Exact maximal rank 4 × 4 × 3 over any real-closed field. -/
+theorem exactMaxRank_443_seven_realClosed {R : Type*} [Field R] [IsRealClosed R] :
+    ExactMaxRank R 4 4 3 7 := by sorry
 
 end Maxrank444Challenge
