@@ -50,18 +50,23 @@ sources:
   - Open Math Results
   id: https://github.com/kolinhuang0427/open-math-results/tree/main/targets/atkinson-1980-max-rank-4x4x4-c
   type: preprint
-  location: Exterior-algebra lower-bound witness, substitution argument, and identically singular complex slice-space reduction (Section 5, Subcases 3B.1-3B.2)
+  location: Exterior-algebra lower-bound witness (Lemmas 4.1-4.2), diagonal-pencil perturbation (Lemma 3.1), and identically singular complex slice-space reduction (Section 5, Subcases 3B.1-3B.2)
   relationship: adapts
-  note: Substantive mathematical source for (1) the exterior-algebra lower-bound witness and substitution
-    argument establishing MaxR_C(4,4,4) >= 8 and MaxR_R(4,4,4) >= 8 (proved from scratch in Lean 4 in
-    TensorRankCore.Tensor3.ExteriorAlgebra inside the pinned Git dependency
-    kejace/tensor-rank-core@15f04a48e9641ff3be3d3258fc39fd1ca8a3a4d0, and re-exported by
-    Maxrank444/LowerBound/ExteriorAlgebra.lean), and (2) the identically singular complex slice-space
-    reduction and rank-eight certificates of Section 5 (Subcases 3B.1-3B.2), adapted and verified in
-    Maxrank444/Closure/SingularSliceReduction.lean and Maxrank444/UpperBound/SingularSlice.lean.
-    All remaining complex nonsingular-slice upper bounds, exact MaxR_R(4,4,3) = 7, real division
-    4-space closure, real singular-plane and border-engine closures, semidefinite/ER/Leaf-R/Leaf-C/nonconical
-    closures, and real absorption theorems are independent contributions of this repository.
+  note: >-
+    Substantive mathematical source for three ingredients verified from scratch in Lean 4:
+    (1) the exterior-algebra lower-bound witness and substitution argument (Lemmas 4.1-4.2)
+    establishing MaxR_C(4,4,4) >= 8 and MaxR_R(4,4,4) >= 8 (proved in
+    TensorRankCore.Tensor3.ExteriorAlgebra inside kejace/tensor-rank-core@15f04a48e9641ff3be3d3258fc39fd1ca8a3a4d0,
+    re-exported by Maxrank444/LowerBound/ExteriorAlgebra.lean);
+    (2) the diagonal-pencil rank-four perturbation (Lemma 3.1, proved in
+    TensorRankCore.Tensor3.DiagonalizablePencil, re-exported by Maxrank444/UpperBound/DiagonalizablePencil.lean);
+    and (3) the identically singular complex slice-space reduction and rank-eight certificates of
+    Section 5 (Subcases 3B.1-3B.2, verified in Maxrank444/Closure/SingularSliceReduction.lean and
+    Maxrank444/UpperBound/SingularSlice.lean). The complex rank-eight closure lowering [8,9] to 8
+    (binary-Pfaffian 5+3 perturbation, quotient cubics, kernel planes, repeated planes), the real
+    (4,4,3) quaternion lower bound, and all real upper bounds (exact MaxR_R(4,4,3) = 7, real
+    division 4-spaces, M_2(C)/invariant-plane bounds, semidefinite/ER/Leaf-R/Leaf-C/nonconical
+    closures, and real absorption theorems) are independent contributions of this repository.
   author_endorsement: not-contacted
 - title: Bounds on the ranks of some 3-tensors
   authors:
