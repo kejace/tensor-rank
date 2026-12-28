@@ -574,9 +574,9 @@ column-mode slices $B_j$, with columns indexed by $x,y,z,t$, gives
 \]
 These have rank two and invertible sum, so the last assertion of
 Lemma~\ref{lem:pencil} applies in the column mode. No normal form of
-$B$ is needed. The complex formal proof follows \cite[Section 5]{OMR},
-using Jordan form and an explicit kernel-checked eight-term integer
-certificate for $B=J_2(0)$.
+$B$ is needed. (Over $\mathbb C$, the Lean formalization instead reduces
+$B$ to Jordan form and discharges $B=J_2(0)$ by an explicit eight-term
+integer decomposition.)
 \end{proof}
 
 \begin{remark}[Real form]\label{rem:sing-real}
@@ -605,7 +605,7 @@ by $1,x,yx,y$, respectively. Here $x^2=y^2=xy+yx=0$.
 For the upper bound the rows of the following table specify the
 three factors of eight summands, with vectors written horizontally.
 Their outer products sum to the indicated slices entry by entry
-over $\mathbb Z$ \cite[Section 4]{OMR}.
+over $\mathbb Z$.
 \[
 \begin{array}{ccc}
 \toprule
