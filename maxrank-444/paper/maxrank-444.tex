@@ -130,10 +130,13 @@ The generic rank of a complex $4\times4\times4$ tensor is
 $\lceil64/10\rceil=7$ by Lickteig's formula \cite{Lick}, so the complex
 maximum exceeds the generic rank by one. The classical
 estimates \cite{AS,AL,SMS} give an upper bound of ten, using the
-even-slice bound of Atkinson and Lloyd \cite{AL}. An unpublished
-manuscript \cite{OMR} proposes the interval $[8,9]$ over $\mathbb C$. We
-use its exterior-algebra example and substitution argument, giving the
-details below. Our upper bounds are independent of that manuscript.
+even-slice bound of Atkinson and Lloyd \cite{AL}. An unpublished manuscript \cite{OMR} proposes the interval $[8,9]$ over $\mathbb C$. We
+adapt its exterior-algebra lower-bound example and substitution argument
+(Proposition~\ref{prop:witness}), as well as its identically singular complex
+slice-space reduction and rank-eight certificates (Proposition~\ref{prop:sing},
+corresponding to its Section~5, Subcases~3B.1--3B.2). All nonsingular-slice
+complex upper bounds and all real upper and lower bounds are independent of that
+manuscript.
 
 The exterior algebra on two generators is local of dimension $n=4$.
 Its multiplication has rank one above the Alder--Strassen lower bound
@@ -552,16 +555,18 @@ For diagonal $B$ the diagonal positions and $(4,3)$ account for
 $t,z$ with four terms. Each of $x,y$ needs one last-column term
 and one column supported on rows three and four.
 For $B=J_2(\lambda)$ subtract $\lambda$ times the $t$ slice from
-the $z$ slice and add $\lambda$ times row four to row three. The
-$x,y,z,t$ slices are now
+the $z$ slice and add $\lambda$ times row four to row three, reducing to
+$B=J_2(0)$ with $x,y,z,t$ slices
 \[
  E_{14}+E_{42},\quad E_{24}+E_{32}-E_{41},\quad E_{12}+E_{43},
  \quad E_{11}+E_{22}+E_{33}.
 \]
-Let $B_j$ collect their $j$th columns in that order. Then
-$B_2=[e_4,e_3,e_1,e_2]$ and
-$B_2^{-1}(B_3+B_4)=\smat{0&I_2\\I_2&0}$, a nonscalar involution.
-Apply Lemma~\ref{lem:pencil} in this mode.
+In the paper proof, collecting the $j$th columns into $B_j$ gives
+$B_2=[e_4,e_3,e_1,e_2]$ and $B_2^{-1}(B_3+B_4)=\smat{0&I_2\\I_2&0}$, a
+nonscalar involution to which Lemma~\ref{lem:pencil} applies; in the Lean
+formalization (adapting \cite{OMR}, Section~5), this reduced $B=J_2(0)$
+normal form is discharged directly by an explicit kernel-checked
+eight-term integer decomposition certificate.
 \end{proof}
 
 \begin{proposition}[Exterior multiplication]\label{prop:witness}
@@ -1483,7 +1488,10 @@ the six rank-one matrices
  \binom{u_i}{v_i}\begin{pmatrix}0&v_i^T\end{pmatrix}
  \qquad (1\le i\le3)
 \]
-together with $H_1,H_2$ in the upper right block span $W$.
+together with $H_1,H_2$ in the upper right block span $W$. (In the Lean
+formalization, the same equal-block linear system is solved using a fixed
+$12\times12$ rational Vandermonde lift matrix, a kernel-checked
+$11\times11$ rational inverse, and a kernel-checked left-null functional.)
 \end{proof}
 
 \subsection{The identically zero Pfaffian}
@@ -4255,8 +4263,11 @@ data, the real spectrum of $F=M-uu^*$ being supplied by
 Lemma~\ref{lem:lorentz}.
 
 When $q$ has inertia $(2,2)$, the form $\phi$ is irreducible over
-$\mathbb C$. If it changes sign we argue as for $(3,1)$; if not, it is
-semidefinite and Theorem~\ref{thm:semidef} applies to the column mode.
+$\mathbb R$. If it changes sign, Lemma~\ref{lem:real-irred} lifts
+irreducibility over $\mathbb R$ to irreducibility over $\mathbb C$ and we
+argue as for $(3,1)$; if not, $\phi$ is semidefinite (in which case it may
+factor over $\mathbb C$, e.g.\ for $B=\diag(a,a,-c,-c)$ with $p=0$) and
+Theorem~\ref{thm:semidef} applies directly to the column mode.
 
 Let $h$ have rank two, with radical $H_0$. Every nonzero singular member
 of the net has kernel $H_0$, the singular members form a line, and the
