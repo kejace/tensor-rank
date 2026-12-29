@@ -1,0 +1,391 @@
+module
+
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse0
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse1
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse2
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse3
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse4
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse5
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse6
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse7
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse8
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse9
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse10
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse11
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse12
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse13
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse14
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse15
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse16
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse17
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse18
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse19
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse20
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse21
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse22
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse23
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse24
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse25
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse26
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse27
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse28
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse29
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse30
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse31
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse32
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse33
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse34
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse35
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse36
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse37
+public import MaxrankRdzAsymptotics.MaxRank899Le39Inverse38
+import Mathlib.Tactic
+
+@[expose] public section
+namespace MaxrankRdzAsymptotics.Cert899
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+
+theorem inverse_chunk_0 (p : Fin 338) : rRow (0+p) ≤ 3224000 := by
+  fin_cases p
+  · exact r_bound_0
+  · exact r_bound_1
+  · exact r_bound_2
+  · exact r_bound_3
+  · exact r_bound_4
+  · exact r_bound_5
+  · exact r_bound_6
+  · exact r_bound_7
+  · exact r_bound_8
+  · exact r_bound_9
+  · exact r_bound_10
+  · exact r_bound_11
+  · exact r_bound_12
+  · exact r_bound_13
+  · exact r_bound_14
+  · exact r_bound_15
+  · exact r_bound_16
+  · exact r_bound_17
+  · exact r_bound_18
+  · exact r_bound_19
+  · exact r_bound_20
+  · exact r_bound_21
+  · exact r_bound_22
+  · exact r_bound_23
+  · exact r_bound_24
+  · exact r_bound_25
+  · exact r_bound_26
+  · exact r_bound_27
+  · exact r_bound_28
+  · exact r_bound_29
+  · exact r_bound_30
+  · exact r_bound_31
+  · exact r_bound_32
+  · exact r_bound_33
+  · exact r_bound_34
+  · exact r_bound_35
+  · exact r_bound_36
+  · exact r_bound_37
+  · exact r_bound_38
+  · exact r_bound_39
+  · exact r_bound_40
+  · exact r_bound_41
+  · exact r_bound_42
+  · exact r_bound_43
+  · exact r_bound_44
+  · exact r_bound_45
+  · exact r_bound_46
+  · exact r_bound_47
+  · exact r_bound_48
+  · exact r_bound_49
+  · exact r_bound_50
+  · exact r_bound_51
+  · exact r_bound_52
+  · exact r_bound_53
+  · exact r_bound_54
+  · exact r_bound_55
+  · exact r_bound_56
+  · exact r_bound_57
+  · exact r_bound_58
+  · exact r_bound_59
+  · exact r_bound_60
+  · exact r_bound_61
+  · exact r_bound_62
+  · exact r_bound_63
+  · exact r_bound_64
+  · exact r_bound_65
+  · exact r_bound_66
+  · exact r_bound_67
+  · exact r_bound_68
+  · exact r_bound_69
+  · exact r_bound_70
+  · exact r_bound_71
+  · exact r_bound_72
+  · exact r_bound_73
+  · exact r_bound_74
+  · exact r_bound_75
+  · exact r_bound_76
+  · exact r_bound_77
+  · exact r_bound_78
+  · exact r_bound_79
+  · exact r_bound_80
+  · exact r_bound_81
+  · exact r_bound_82
+  · exact r_bound_83
+  · exact r_bound_84
+  · exact r_bound_85
+  · exact r_bound_86
+  · exact r_bound_87
+  · exact r_bound_88
+  · exact r_bound_89
+  · exact r_bound_90
+  · exact r_bound_91
+  · exact r_bound_92
+  · exact r_bound_93
+  · exact r_bound_94
+  · exact r_bound_95
+  · exact r_bound_96
+  · exact r_bound_97
+  · exact r_bound_98
+  · exact r_bound_99
+  · exact r_bound_100
+  · exact r_bound_101
+  · exact r_bound_102
+  · exact r_bound_103
+  · exact r_bound_104
+  · exact r_bound_105
+  · exact r_bound_106
+  · exact r_bound_107
+  · exact r_bound_108
+  · exact r_bound_109
+  · exact r_bound_110
+  · exact r_bound_111
+  · exact r_bound_112
+  · exact r_bound_113
+  · exact r_bound_114
+  · exact r_bound_115
+  · exact r_bound_116
+  · exact r_bound_117
+  · exact r_bound_118
+  · exact r_bound_119
+  · exact r_bound_120
+  · exact r_bound_121
+  · exact r_bound_122
+  · exact r_bound_123
+  · exact r_bound_124
+  · exact r_bound_125
+  · exact r_bound_126
+  · exact r_bound_127
+  · exact r_bound_128
+  · exact r_bound_129
+  · exact r_bound_130
+  · exact r_bound_131
+  · exact r_bound_132
+  · exact r_bound_133
+  · exact r_bound_134
+  · exact r_bound_135
+  · exact r_bound_136
+  · exact r_bound_137
+  · exact r_bound_138
+  · exact r_bound_139
+  · exact r_bound_140
+  · exact r_bound_141
+  · exact r_bound_142
+  · exact r_bound_143
+  · exact r_bound_144
+  · exact r_bound_145
+  · exact r_bound_146
+  · exact r_bound_147
+  · exact r_bound_148
+  · exact r_bound_149
+  · exact r_bound_150
+  · exact r_bound_151
+  · exact r_bound_152
+  · exact r_bound_153
+  · exact r_bound_154
+  · exact r_bound_155
+  · exact r_bound_156
+  · exact r_bound_157
+  · exact r_bound_158
+  · exact r_bound_159
+  · exact r_bound_160
+  · exact r_bound_161
+  · exact r_bound_162
+  · exact r_bound_163
+  · exact r_bound_164
+  · exact r_bound_165
+  · exact r_bound_166
+  · exact r_bound_167
+  · exact r_bound_168
+  · exact r_bound_169
+  · exact r_bound_170
+  · exact r_bound_171
+  · exact r_bound_172
+  · exact r_bound_173
+  · exact r_bound_174
+  · exact r_bound_175
+  · exact r_bound_176
+  · exact r_bound_177
+  · exact r_bound_178
+  · exact r_bound_179
+  · exact r_bound_180
+  · exact r_bound_181
+  · exact r_bound_182
+  · exact r_bound_183
+  · exact r_bound_184
+  · exact r_bound_185
+  · exact r_bound_186
+  · exact r_bound_187
+  · exact r_bound_188
+  · exact r_bound_189
+  · exact r_bound_190
+  · exact r_bound_191
+  · exact r_bound_192
+  · exact r_bound_193
+  · exact r_bound_194
+  · exact r_bound_195
+  · exact r_bound_196
+  · exact r_bound_197
+  · exact r_bound_198
+  · exact r_bound_199
+  · exact r_bound_200
+  · exact r_bound_201
+  · exact r_bound_202
+  · exact r_bound_203
+  · exact r_bound_204
+  · exact r_bound_205
+  · exact r_bound_206
+  · exact r_bound_207
+  · exact r_bound_208
+  · exact r_bound_209
+  · exact r_bound_210
+  · exact r_bound_211
+  · exact r_bound_212
+  · exact r_bound_213
+  · exact r_bound_214
+  · exact r_bound_215
+  · exact r_bound_216
+  · exact r_bound_217
+  · exact r_bound_218
+  · exact r_bound_219
+  · exact r_bound_220
+  · exact r_bound_221
+  · exact r_bound_222
+  · exact r_bound_223
+  · exact r_bound_224
+  · exact r_bound_225
+  · exact r_bound_226
+  · exact r_bound_227
+  · exact r_bound_228
+  · exact r_bound_229
+  · exact r_bound_230
+  · exact r_bound_231
+  · exact r_bound_232
+  · exact r_bound_233
+  · exact r_bound_234
+  · exact r_bound_235
+  · exact r_bound_236
+  · exact r_bound_237
+  · exact r_bound_238
+  · exact r_bound_239
+  · exact r_bound_240
+  · exact r_bound_241
+  · exact r_bound_242
+  · exact r_bound_243
+  · exact r_bound_244
+  · exact r_bound_245
+  · exact r_bound_246
+  · exact r_bound_247
+  · exact r_bound_248
+  · exact r_bound_249
+  · exact r_bound_250
+  · exact r_bound_251
+  · exact r_bound_252
+  · exact r_bound_253
+  · exact r_bound_254
+  · exact r_bound_255
+  · exact r_bound_256
+  · exact r_bound_257
+  · exact r_bound_258
+  · exact r_bound_259
+  · exact r_bound_260
+  · exact r_bound_261
+  · exact r_bound_262
+  · exact r_bound_263
+  · exact r_bound_264
+  · exact r_bound_265
+  · exact r_bound_266
+  · exact r_bound_267
+  · exact r_bound_268
+  · exact r_bound_269
+  · exact r_bound_270
+  · exact r_bound_271
+  · exact r_bound_272
+  · exact r_bound_273
+  · exact r_bound_274
+  · exact r_bound_275
+  · exact r_bound_276
+  · exact r_bound_277
+  · exact r_bound_278
+  · exact r_bound_279
+  · exact r_bound_280
+  · exact r_bound_281
+  · exact r_bound_282
+  · exact r_bound_283
+  · exact r_bound_284
+  · exact r_bound_285
+  · exact r_bound_286
+  · exact r_bound_287
+  · exact r_bound_288
+  · exact r_bound_289
+  · exact r_bound_290
+  · exact r_bound_291
+  · exact r_bound_292
+  · exact r_bound_293
+  · exact r_bound_294
+  · exact r_bound_295
+  · exact r_bound_296
+  · exact r_bound_297
+  · exact r_bound_298
+  · exact r_bound_299
+  · exact r_bound_300
+  · exact r_bound_301
+  · exact r_bound_302
+  · exact r_bound_303
+  · exact r_bound_304
+  · exact r_bound_305
+  · exact r_bound_306
+  · exact r_bound_307
+  · exact r_bound_308
+  · exact r_bound_309
+  · exact r_bound_310
+  · exact r_bound_311
+  · exact r_bound_312
+  · exact r_bound_313
+  · exact r_bound_314
+  · exact r_bound_315
+  · exact r_bound_316
+  · exact r_bound_317
+  · exact r_bound_318
+  · exact r_bound_319
+  · exact r_bound_320
+  · exact r_bound_321
+  · exact r_bound_322
+  · exact r_bound_323
+  · exact r_bound_324
+  · exact r_bound_325
+  · exact r_bound_326
+  · exact r_bound_327
+  · exact r_bound_328
+  · exact r_bound_329
+  · exact r_bound_330
+  · exact r_bound_331
+  · exact r_bound_332
+  · exact r_bound_333
+  · exact r_bound_334
+  · exact r_bound_335
+  · exact r_bound_336
+  · exact r_bound_337
+
+end MaxrankRdzAsymptotics.Cert899

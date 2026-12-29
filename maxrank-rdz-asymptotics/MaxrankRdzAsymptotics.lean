@@ -5,5 +5,6 @@ public import TensorRankCore.ForMathlib.KrawczykCert
 public import MaxrankRdzAsymptotics.RdzCertBridge
 public import MaxrankRdzAsymptotics.MaxRank888Le35
 public import MaxrankRdzAsymptotics.MaxRank889Le37
+public import MaxrankRdzAsymptotics.MaxRank899Le39
 public import MaxrankRdzAsymptotics.MaxRank181818Le168
 public import MaxrankRdzAsymptotics.DihedralENTF
