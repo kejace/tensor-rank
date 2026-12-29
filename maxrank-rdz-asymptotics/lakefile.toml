@@ -1,6 +1,6 @@
 name = "MaxrankRdzAsymptotics"
 version = "0.1.0"
-defaultTargets = ["MaxrankRdzAsymptotics"]
+defaultTargets = ["MaxrankRdzAsymptotics", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -13,3 +13,11 @@ path = "../../tensor-rank-core"
 
 [[lean_lib]]
 name = "MaxrankRdzAsymptotics"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
