@@ -42,21 +42,24 @@ sources:
     role: author
   id: paper/maxrank-rdz-asymptotics.tex (this repository)
   type: preprint
-  location: Theorems 1.1-1.5 (finite inequality), Propositions 3.2, 5.4, Corollary 3.3, Corollary 7.5, and Theorem 7.6 (32 declarations formalized in Challenge.lean)
+  location: Theorems 1.1-1.3, rank bounds and length bound of Theorem 1.4, finite inequality of Theorem 1.5, Proposition 3.2, Corollary 3.3, Corollary 7.5, and Theorem 7.6 (32 declarations compared in Challenge.lean; seed existence of Proposition 5.4 and explicit cyclic-character RDZ existence of Theorem 1.4 proved in the library)
   relationship: formalizes
   note: >-
     Companion manuscript in paper/maxrank-rdz-asymptotics.tex. Challenge.lean exposes thirty-two
-    theorems over R, C, every real closed field, and arbitrary fields covering Theorems 1.1-1.4,
-    the finite inequality of Theorem 1.5, Proposition 3.2, Corollary 3.3, Corollary 7.5, and
-    Theorem 7.6 (while the proof library additionally contains Theorem 7.4 in full rectangular
-    form, Definition 2.1, Lemma 2.2, Theorem 2.3, Proposition 2.4, Corollary 2.5, Proposition 3.1,
-    Theorem 4.1, Lemma 4.2, Lemma 5.1, Proposition 5.2, Proposition 5.4, and Lemmas 7.1-7.2).
-    Statements marked "(paper proof)" (Remark 6.1, Proposition 6.2 beyond its final arithmetic
-    implication, Propositions 7.7-7.9, and derived asymptotic expansions) and statements marked
-    "(exact rational computation)" (Propositions 4.4-4.5 for n = 11..14 and cyclically symmetric
-    RDZs for n = 4..10, plus the n = 2 Kronecker-square example, archived with a standalone
-    exact-rational verifier under certificates/) sit outside the Lean formalization, as explicitly
-    tabulated in Section 1 of the manuscript.
+    compared theorems over R, C, every real closed field, and arbitrary fields covering Theorems
+    1.1-1.3, the maximal-rank bounds and length inequality of Theorem 1.4, the finite inequality
+    of Theorem 1.5, Proposition 3.2, Corollary 3.3, Corollary 7.5, and Theorem 7.6. The proof
+    library additionally proves the explicit {-1,0,1} seed existence of Proposition 5.4
+    (MaxRank181818Le168.lean), the explicit realified cyclic-character RDZ existence of
+    Theorem 1.4 (DihedralENTF.lean), full rectangular Theorem 7.4, Definition 2.1, Lemma 2.2,
+    Theorem 2.3, Proposition 2.4, Corollary 2.5, Proposition 3.1, Theorem 4.1, Lemma 4.2,
+    Lemma 5.1, Proposition 5.2, and Lemmas 7.1-7.2. Statements marked "(paper proof)" (Remark 6.1,
+    Proposition 6.2 beyond its final arithmetic implication, Propositions 7.7-7.9, and derived
+    asymptotic expansions) and statements marked "(exact rational computation)" (Propositions
+    4.4-4.5 for n = 11..14 and cyclically symmetric RDZs for n = 4..10, plus the n = 2
+    Kronecker-square example, archived with a standalone exact-rational verifier under
+    certificates/) sit outside the Lean formalization, as explicitly tabulated in Section 1 of
+    the manuscript.
   license: Apache-2.0
   author_endorsement: participated
 - title: The asymptotics of maximal rank of three-way tensors
@@ -366,11 +369,11 @@ alignment:
     module: Challenge
     status: proved
     note: Discharged from the explicit {-1,0,1} 14-term seed and packed ZMod 3 right inverse across R, C, and IsRealClosed R (6 exported theorems).
-  - source: Realified cyclic-character RDZ family for all n >= 2 with length <= (n^2+5n)/2 (Theorem 1.4; 4 declarations)
+  - source: Maximal-rank bounds and length inequality from the realified cyclic-character RDZ family for all n >= 2 (Theorem 1.4 rank consequences and length bound; 4 declarations; explicit RDZ existence proved in library DihedralENTF.lean)
     lean: MaxrankRdzAsymptoticsChallenge.maxRankLe_real_dihedralENTF
     module: Challenge
     status: proved
-    note: Covers R, C, IsRealClosed R rank bounds and the length bound 2(n * dihedralParam n) <= n^2 + 5n (4 exported theorems).
+    note: Compares the R, C, and IsRealClosed R maximal-rank bounds and the arithmetic length bound 2(n * dihedralParam n) <= n^2 + 5n (4 exported theorems), discharged from the explicit realified cyclic-character RDZ constructed in MaxrankRdzAsymptotics/DihedralENTF.lean.
   - source: Universal RDZ lower bound over every field, cubic specialization, degenerate length-ab existence, and no (5,5,5) RDZ of length <= 14 (Theorem 1.1, Proposition 3.2, Corollary 3.3; 4 declarations)
     lean: MaxrankRdzAsymptoticsChallenge.rdz_lower_bound_universal
     module: Challenge
