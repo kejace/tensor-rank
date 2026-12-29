@@ -1,0 +1,564 @@
+module
+
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual0
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual1
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual2
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual3
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual4
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual5
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual6
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual7
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual8
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual9
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual10
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual11
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual12
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual13
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual14
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual15
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual16
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual17
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual18
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual19
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual20
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual21
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual22
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual23
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual24
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual25
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual26
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual27
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual28
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual29
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual30
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual31
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual32
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual33
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual34
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual35
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual36
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual37
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual38
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual39
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual40
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual41
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual42
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual43
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual44
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual45
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual46
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual47
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual48
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Residual49
+import Mathlib.Tactic
+
+@[expose] public section
+namespace MaxrankRdzAsymptotics.Cert101010
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+
+theorem residual_bounds_1 (q : Fin 500) : (residual (500+q)).natAbs ≤ 12*10^23 := by
+  fin_cases q
+  · exact residual_row_500
+  · exact residual_row_501
+  · exact residual_row_502
+  · exact residual_row_503
+  · exact residual_row_504
+  · exact residual_row_505
+  · exact residual_row_506
+  · exact residual_row_507
+  · exact residual_row_508
+  · exact residual_row_509
+  · exact residual_row_510
+  · exact residual_row_511
+  · exact residual_row_512
+  · exact residual_row_513
+  · exact residual_row_514
+  · exact residual_row_515
+  · exact residual_row_516
+  · exact residual_row_517
+  · exact residual_row_518
+  · exact residual_row_519
+  · exact residual_row_520
+  · exact residual_row_521
+  · exact residual_row_522
+  · exact residual_row_523
+  · exact residual_row_524
+  · exact residual_row_525
+  · exact residual_row_526
+  · exact residual_row_527
+  · exact residual_row_528
+  · exact residual_row_529
+  · exact residual_row_530
+  · exact residual_row_531
+  · exact residual_row_532
+  · exact residual_row_533
+  · exact residual_row_534
+  · exact residual_row_535
+  · exact residual_row_536
+  · exact residual_row_537
+  · exact residual_row_538
+  · exact residual_row_539
+  · exact residual_row_540
+  · exact residual_row_541
+  · exact residual_row_542
+  · exact residual_row_543
+  · exact residual_row_544
+  · exact residual_row_545
+  · exact residual_row_546
+  · exact residual_row_547
+  · exact residual_row_548
+  · exact residual_row_549
+  · exact residual_row_550
+  · exact residual_row_551
+  · exact residual_row_552
+  · exact residual_row_553
+  · exact residual_row_554
+  · exact residual_row_555
+  · exact residual_row_556
+  · exact residual_row_557
+  · exact residual_row_558
+  · exact residual_row_559
+  · exact residual_row_560
+  · exact residual_row_561
+  · exact residual_row_562
+  · exact residual_row_563
+  · exact residual_row_564
+  · exact residual_row_565
+  · exact residual_row_566
+  · exact residual_row_567
+  · exact residual_row_568
+  · exact residual_row_569
+  · exact residual_row_570
+  · exact residual_row_571
+  · exact residual_row_572
+  · exact residual_row_573
+  · exact residual_row_574
+  · exact residual_row_575
+  · exact residual_row_576
+  · exact residual_row_577
+  · exact residual_row_578
+  · exact residual_row_579
+  · exact residual_row_580
+  · exact residual_row_581
+  · exact residual_row_582
+  · exact residual_row_583
+  · exact residual_row_584
+  · exact residual_row_585
+  · exact residual_row_586
+  · exact residual_row_587
+  · exact residual_row_588
+  · exact residual_row_589
+  · exact residual_row_590
+  · exact residual_row_591
+  · exact residual_row_592
+  · exact residual_row_593
+  · exact residual_row_594
+  · exact residual_row_595
+  · exact residual_row_596
+  · exact residual_row_597
+  · exact residual_row_598
+  · exact residual_row_599
+  · exact residual_row_600
+  · exact residual_row_601
+  · exact residual_row_602
+  · exact residual_row_603
+  · exact residual_row_604
+  · exact residual_row_605
+  · exact residual_row_606
+  · exact residual_row_607
+  · exact residual_row_608
+  · exact residual_row_609
+  · exact residual_row_610
+  · exact residual_row_611
+  · exact residual_row_612
+  · exact residual_row_613
+  · exact residual_row_614
+  · exact residual_row_615
+  · exact residual_row_616
+  · exact residual_row_617
+  · exact residual_row_618
+  · exact residual_row_619
+  · exact residual_row_620
+  · exact residual_row_621
+  · exact residual_row_622
+  · exact residual_row_623
+  · exact residual_row_624
+  · exact residual_row_625
+  · exact residual_row_626
+  · exact residual_row_627
+  · exact residual_row_628
+  · exact residual_row_629
+  · exact residual_row_630
+  · exact residual_row_631
+  · exact residual_row_632
+  · exact residual_row_633
+  · exact residual_row_634
+  · exact residual_row_635
+  · exact residual_row_636
+  · exact residual_row_637
+  · exact residual_row_638
+  · exact residual_row_639
+  · exact residual_row_640
+  · exact residual_row_641
+  · exact residual_row_642
+  · exact residual_row_643
+  · exact residual_row_644
+  · exact residual_row_645
+  · exact residual_row_646
+  · exact residual_row_647
+  · exact residual_row_648
+  · exact residual_row_649
+  · exact residual_row_650
+  · exact residual_row_651
+  · exact residual_row_652
+  · exact residual_row_653
+  · exact residual_row_654
+  · exact residual_row_655
+  · exact residual_row_656
+  · exact residual_row_657
+  · exact residual_row_658
+  · exact residual_row_659
+  · exact residual_row_660
+  · exact residual_row_661
+  · exact residual_row_662
+  · exact residual_row_663
+  · exact residual_row_664
+  · exact residual_row_665
+  · exact residual_row_666
+  · exact residual_row_667
+  · exact residual_row_668
+  · exact residual_row_669
+  · exact residual_row_670
+  · exact residual_row_671
+  · exact residual_row_672
+  · exact residual_row_673
+  · exact residual_row_674
+  · exact residual_row_675
+  · exact residual_row_676
+  · exact residual_row_677
+  · exact residual_row_678
+  · exact residual_row_679
+  · exact residual_row_680
+  · exact residual_row_681
+  · exact residual_row_682
+  · exact residual_row_683
+  · exact residual_row_684
+  · exact residual_row_685
+  · exact residual_row_686
+  · exact residual_row_687
+  · exact residual_row_688
+  · exact residual_row_689
+  · exact residual_row_690
+  · exact residual_row_691
+  · exact residual_row_692
+  · exact residual_row_693
+  · exact residual_row_694
+  · exact residual_row_695
+  · exact residual_row_696
+  · exact residual_row_697
+  · exact residual_row_698
+  · exact residual_row_699
+  · exact residual_row_700
+  · exact residual_row_701
+  · exact residual_row_702
+  · exact residual_row_703
+  · exact residual_row_704
+  · exact residual_row_705
+  · exact residual_row_706
+  · exact residual_row_707
+  · exact residual_row_708
+  · exact residual_row_709
+  · exact residual_row_710
+  · exact residual_row_711
+  · exact residual_row_712
+  · exact residual_row_713
+  · exact residual_row_714
+  · exact residual_row_715
+  · exact residual_row_716
+  · exact residual_row_717
+  · exact residual_row_718
+  · exact residual_row_719
+  · exact residual_row_720
+  · exact residual_row_721
+  · exact residual_row_722
+  · exact residual_row_723
+  · exact residual_row_724
+  · exact residual_row_725
+  · exact residual_row_726
+  · exact residual_row_727
+  · exact residual_row_728
+  · exact residual_row_729
+  · exact residual_row_730
+  · exact residual_row_731
+  · exact residual_row_732
+  · exact residual_row_733
+  · exact residual_row_734
+  · exact residual_row_735
+  · exact residual_row_736
+  · exact residual_row_737
+  · exact residual_row_738
+  · exact residual_row_739
+  · exact residual_row_740
+  · exact residual_row_741
+  · exact residual_row_742
+  · exact residual_row_743
+  · exact residual_row_744
+  · exact residual_row_745
+  · exact residual_row_746
+  · exact residual_row_747
+  · exact residual_row_748
+  · exact residual_row_749
+  · exact residual_row_750
+  · exact residual_row_751
+  · exact residual_row_752
+  · exact residual_row_753
+  · exact residual_row_754
+  · exact residual_row_755
+  · exact residual_row_756
+  · exact residual_row_757
+  · exact residual_row_758
+  · exact residual_row_759
+  · exact residual_row_760
+  · exact residual_row_761
+  · exact residual_row_762
+  · exact residual_row_763
+  · exact residual_row_764
+  · exact residual_row_765
+  · exact residual_row_766
+  · exact residual_row_767
+  · exact residual_row_768
+  · exact residual_row_769
+  · exact residual_row_770
+  · exact residual_row_771
+  · exact residual_row_772
+  · exact residual_row_773
+  · exact residual_row_774
+  · exact residual_row_775
+  · exact residual_row_776
+  · exact residual_row_777
+  · exact residual_row_778
+  · exact residual_row_779
+  · exact residual_row_780
+  · exact residual_row_781
+  · exact residual_row_782
+  · exact residual_row_783
+  · exact residual_row_784
+  · exact residual_row_785
+  · exact residual_row_786
+  · exact residual_row_787
+  · exact residual_row_788
+  · exact residual_row_789
+  · exact residual_row_790
+  · exact residual_row_791
+  · exact residual_row_792
+  · exact residual_row_793
+  · exact residual_row_794
+  · exact residual_row_795
+  · exact residual_row_796
+  · exact residual_row_797
+  · exact residual_row_798
+  · exact residual_row_799
+  · exact residual_row_800
+  · exact residual_row_801
+  · exact residual_row_802
+  · exact residual_row_803
+  · exact residual_row_804
+  · exact residual_row_805
+  · exact residual_row_806
+  · exact residual_row_807
+  · exact residual_row_808
+  · exact residual_row_809
+  · exact residual_row_810
+  · exact residual_row_811
+  · exact residual_row_812
+  · exact residual_row_813
+  · exact residual_row_814
+  · exact residual_row_815
+  · exact residual_row_816
+  · exact residual_row_817
+  · exact residual_row_818
+  · exact residual_row_819
+  · exact residual_row_820
+  · exact residual_row_821
+  · exact residual_row_822
+  · exact residual_row_823
+  · exact residual_row_824
+  · exact residual_row_825
+  · exact residual_row_826
+  · exact residual_row_827
+  · exact residual_row_828
+  · exact residual_row_829
+  · exact residual_row_830
+  · exact residual_row_831
+  · exact residual_row_832
+  · exact residual_row_833
+  · exact residual_row_834
+  · exact residual_row_835
+  · exact residual_row_836
+  · exact residual_row_837
+  · exact residual_row_838
+  · exact residual_row_839
+  · exact residual_row_840
+  · exact residual_row_841
+  · exact residual_row_842
+  · exact residual_row_843
+  · exact residual_row_844
+  · exact residual_row_845
+  · exact residual_row_846
+  · exact residual_row_847
+  · exact residual_row_848
+  · exact residual_row_849
+  · exact residual_row_850
+  · exact residual_row_851
+  · exact residual_row_852
+  · exact residual_row_853
+  · exact residual_row_854
+  · exact residual_row_855
+  · exact residual_row_856
+  · exact residual_row_857
+  · exact residual_row_858
+  · exact residual_row_859
+  · exact residual_row_860
+  · exact residual_row_861
+  · exact residual_row_862
+  · exact residual_row_863
+  · exact residual_row_864
+  · exact residual_row_865
+  · exact residual_row_866
+  · exact residual_row_867
+  · exact residual_row_868
+  · exact residual_row_869
+  · exact residual_row_870
+  · exact residual_row_871
+  · exact residual_row_872
+  · exact residual_row_873
+  · exact residual_row_874
+  · exact residual_row_875
+  · exact residual_row_876
+  · exact residual_row_877
+  · exact residual_row_878
+  · exact residual_row_879
+  · exact residual_row_880
+  · exact residual_row_881
+  · exact residual_row_882
+  · exact residual_row_883
+  · exact residual_row_884
+  · exact residual_row_885
+  · exact residual_row_886
+  · exact residual_row_887
+  · exact residual_row_888
+  · exact residual_row_889
+  · exact residual_row_890
+  · exact residual_row_891
+  · exact residual_row_892
+  · exact residual_row_893
+  · exact residual_row_894
+  · exact residual_row_895
+  · exact residual_row_896
+  · exact residual_row_897
+  · exact residual_row_898
+  · exact residual_row_899
+  · exact residual_row_900
+  · exact residual_row_901
+  · exact residual_row_902
+  · exact residual_row_903
+  · exact residual_row_904
+  · exact residual_row_905
+  · exact residual_row_906
+  · exact residual_row_907
+  · exact residual_row_908
+  · exact residual_row_909
+  · exact residual_row_910
+  · exact residual_row_911
+  · exact residual_row_912
+  · exact residual_row_913
+  · exact residual_row_914
+  · exact residual_row_915
+  · exact residual_row_916
+  · exact residual_row_917
+  · exact residual_row_918
+  · exact residual_row_919
+  · exact residual_row_920
+  · exact residual_row_921
+  · exact residual_row_922
+  · exact residual_row_923
+  · exact residual_row_924
+  · exact residual_row_925
+  · exact residual_row_926
+  · exact residual_row_927
+  · exact residual_row_928
+  · exact residual_row_929
+  · exact residual_row_930
+  · exact residual_row_931
+  · exact residual_row_932
+  · exact residual_row_933
+  · exact residual_row_934
+  · exact residual_row_935
+  · exact residual_row_936
+  · exact residual_row_937
+  · exact residual_row_938
+  · exact residual_row_939
+  · exact residual_row_940
+  · exact residual_row_941
+  · exact residual_row_942
+  · exact residual_row_943
+  · exact residual_row_944
+  · exact residual_row_945
+  · exact residual_row_946
+  · exact residual_row_947
+  · exact residual_row_948
+  · exact residual_row_949
+  · exact residual_row_950
+  · exact residual_row_951
+  · exact residual_row_952
+  · exact residual_row_953
+  · exact residual_row_954
+  · exact residual_row_955
+  · exact residual_row_956
+  · exact residual_row_957
+  · exact residual_row_958
+  · exact residual_row_959
+  · exact residual_row_960
+  · exact residual_row_961
+  · exact residual_row_962
+  · exact residual_row_963
+  · exact residual_row_964
+  · exact residual_row_965
+  · exact residual_row_966
+  · exact residual_row_967
+  · exact residual_row_968
+  · exact residual_row_969
+  · exact residual_row_970
+  · exact residual_row_971
+  · exact residual_row_972
+  · exact residual_row_973
+  · exact residual_row_974
+  · exact residual_row_975
+  · exact residual_row_976
+  · exact residual_row_977
+  · exact residual_row_978
+  · exact residual_row_979
+  · exact residual_row_980
+  · exact residual_row_981
+  · exact residual_row_982
+  · exact residual_row_983
+  · exact residual_row_984
+  · exact residual_row_985
+  · exact residual_row_986
+  · exact residual_row_987
+  · exact residual_row_988
+  · exact residual_row_989
+  · exact residual_row_990
+  · exact residual_row_991
+  · exact residual_row_992
+  · exact residual_row_993
+  · exact residual_row_994
+  · exact residual_row_995
+  · exact residual_row_996
+  · exact residual_row_997
+  · exact residual_row_998
+  · exact residual_row_999
+
+end MaxrankRdzAsymptotics.Cert101010

@@ -1,0 +1,577 @@
+module
+
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha0
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha1
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha2
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha3
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha4
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha5
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha6
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha7
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha8
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha9
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha10
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha11
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha12
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha13
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha14
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha15
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha16
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha17
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha18
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha19
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha20
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha21
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha22
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha23
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha24
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha25
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha26
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha27
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha28
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha29
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha30
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha31
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha32
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha33
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha34
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha35
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha36
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha37
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha38
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha39
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha40
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha41
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha42
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha43
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha44
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha45
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha46
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha47
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha48
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha49
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha50
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha51
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha52
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha53
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha54
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha55
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha56
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha57
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha58
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha59
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha60
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha61
+public import MaxrankRdzAsymptotics.MaxRank101010Le49Alpha62
+import Mathlib.Tactic
+
+@[expose] public section
+namespace MaxrankRdzAsymptotics.Cert101010
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+
+theorem alpha_bounds_1 (q : Fin 500) : alphaRow (500+q) ≤ 380000000000000000000000000 := by
+  fin_cases q
+  · exact alpha_row_500
+  · exact alpha_row_501
+  · exact alpha_row_502
+  · exact alpha_row_503
+  · exact alpha_row_504
+  · exact alpha_row_505
+  · exact alpha_row_506
+  · exact alpha_row_507
+  · exact alpha_row_508
+  · exact alpha_row_509
+  · exact alpha_row_510
+  · exact alpha_row_511
+  · exact alpha_row_512
+  · exact alpha_row_513
+  · exact alpha_row_514
+  · exact alpha_row_515
+  · exact alpha_row_516
+  · exact alpha_row_517
+  · exact alpha_row_518
+  · exact alpha_row_519
+  · exact alpha_row_520
+  · exact alpha_row_521
+  · exact alpha_row_522
+  · exact alpha_row_523
+  · exact alpha_row_524
+  · exact alpha_row_525
+  · exact alpha_row_526
+  · exact alpha_row_527
+  · exact alpha_row_528
+  · exact alpha_row_529
+  · exact alpha_row_530
+  · exact alpha_row_531
+  · exact alpha_row_532
+  · exact alpha_row_533
+  · exact alpha_row_534
+  · exact alpha_row_535
+  · exact alpha_row_536
+  · exact alpha_row_537
+  · exact alpha_row_538
+  · exact alpha_row_539
+  · exact alpha_row_540
+  · exact alpha_row_541
+  · exact alpha_row_542
+  · exact alpha_row_543
+  · exact alpha_row_544
+  · exact alpha_row_545
+  · exact alpha_row_546
+  · exact alpha_row_547
+  · exact alpha_row_548
+  · exact alpha_row_549
+  · exact alpha_row_550
+  · exact alpha_row_551
+  · exact alpha_row_552
+  · exact alpha_row_553
+  · exact alpha_row_554
+  · exact alpha_row_555
+  · exact alpha_row_556
+  · exact alpha_row_557
+  · exact alpha_row_558
+  · exact alpha_row_559
+  · exact alpha_row_560
+  · exact alpha_row_561
+  · exact alpha_row_562
+  · exact alpha_row_563
+  · exact alpha_row_564
+  · exact alpha_row_565
+  · exact alpha_row_566
+  · exact alpha_row_567
+  · exact alpha_row_568
+  · exact alpha_row_569
+  · exact alpha_row_570
+  · exact alpha_row_571
+  · exact alpha_row_572
+  · exact alpha_row_573
+  · exact alpha_row_574
+  · exact alpha_row_575
+  · exact alpha_row_576
+  · exact alpha_row_577
+  · exact alpha_row_578
+  · exact alpha_row_579
+  · exact alpha_row_580
+  · exact alpha_row_581
+  · exact alpha_row_582
+  · exact alpha_row_583
+  · exact alpha_row_584
+  · exact alpha_row_585
+  · exact alpha_row_586
+  · exact alpha_row_587
+  · exact alpha_row_588
+  · exact alpha_row_589
+  · exact alpha_row_590
+  · exact alpha_row_591
+  · exact alpha_row_592
+  · exact alpha_row_593
+  · exact alpha_row_594
+  · exact alpha_row_595
+  · exact alpha_row_596
+  · exact alpha_row_597
+  · exact alpha_row_598
+  · exact alpha_row_599
+  · exact alpha_row_600
+  · exact alpha_row_601
+  · exact alpha_row_602
+  · exact alpha_row_603
+  · exact alpha_row_604
+  · exact alpha_row_605
+  · exact alpha_row_606
+  · exact alpha_row_607
+  · exact alpha_row_608
+  · exact alpha_row_609
+  · exact alpha_row_610
+  · exact alpha_row_611
+  · exact alpha_row_612
+  · exact alpha_row_613
+  · exact alpha_row_614
+  · exact alpha_row_615
+  · exact alpha_row_616
+  · exact alpha_row_617
+  · exact alpha_row_618
+  · exact alpha_row_619
+  · exact alpha_row_620
+  · exact alpha_row_621
+  · exact alpha_row_622
+  · exact alpha_row_623
+  · exact alpha_row_624
+  · exact alpha_row_625
+  · exact alpha_row_626
+  · exact alpha_row_627
+  · exact alpha_row_628
+  · exact alpha_row_629
+  · exact alpha_row_630
+  · exact alpha_row_631
+  · exact alpha_row_632
+  · exact alpha_row_633
+  · exact alpha_row_634
+  · exact alpha_row_635
+  · exact alpha_row_636
+  · exact alpha_row_637
+  · exact alpha_row_638
+  · exact alpha_row_639
+  · exact alpha_row_640
+  · exact alpha_row_641
+  · exact alpha_row_642
+  · exact alpha_row_643
+  · exact alpha_row_644
+  · exact alpha_row_645
+  · exact alpha_row_646
+  · exact alpha_row_647
+  · exact alpha_row_648
+  · exact alpha_row_649
+  · exact alpha_row_650
+  · exact alpha_row_651
+  · exact alpha_row_652
+  · exact alpha_row_653
+  · exact alpha_row_654
+  · exact alpha_row_655
+  · exact alpha_row_656
+  · exact alpha_row_657
+  · exact alpha_row_658
+  · exact alpha_row_659
+  · exact alpha_row_660
+  · exact alpha_row_661
+  · exact alpha_row_662
+  · exact alpha_row_663
+  · exact alpha_row_664
+  · exact alpha_row_665
+  · exact alpha_row_666
+  · exact alpha_row_667
+  · exact alpha_row_668
+  · exact alpha_row_669
+  · exact alpha_row_670
+  · exact alpha_row_671
+  · exact alpha_row_672
+  · exact alpha_row_673
+  · exact alpha_row_674
+  · exact alpha_row_675
+  · exact alpha_row_676
+  · exact alpha_row_677
+  · exact alpha_row_678
+  · exact alpha_row_679
+  · exact alpha_row_680
+  · exact alpha_row_681
+  · exact alpha_row_682
+  · exact alpha_row_683
+  · exact alpha_row_684
+  · exact alpha_row_685
+  · exact alpha_row_686
+  · exact alpha_row_687
+  · exact alpha_row_688
+  · exact alpha_row_689
+  · exact alpha_row_690
+  · exact alpha_row_691
+  · exact alpha_row_692
+  · exact alpha_row_693
+  · exact alpha_row_694
+  · exact alpha_row_695
+  · exact alpha_row_696
+  · exact alpha_row_697
+  · exact alpha_row_698
+  · exact alpha_row_699
+  · exact alpha_row_700
+  · exact alpha_row_701
+  · exact alpha_row_702
+  · exact alpha_row_703
+  · exact alpha_row_704
+  · exact alpha_row_705
+  · exact alpha_row_706
+  · exact alpha_row_707
+  · exact alpha_row_708
+  · exact alpha_row_709
+  · exact alpha_row_710
+  · exact alpha_row_711
+  · exact alpha_row_712
+  · exact alpha_row_713
+  · exact alpha_row_714
+  · exact alpha_row_715
+  · exact alpha_row_716
+  · exact alpha_row_717
+  · exact alpha_row_718
+  · exact alpha_row_719
+  · exact alpha_row_720
+  · exact alpha_row_721
+  · exact alpha_row_722
+  · exact alpha_row_723
+  · exact alpha_row_724
+  · exact alpha_row_725
+  · exact alpha_row_726
+  · exact alpha_row_727
+  · exact alpha_row_728
+  · exact alpha_row_729
+  · exact alpha_row_730
+  · exact alpha_row_731
+  · exact alpha_row_732
+  · exact alpha_row_733
+  · exact alpha_row_734
+  · exact alpha_row_735
+  · exact alpha_row_736
+  · exact alpha_row_737
+  · exact alpha_row_738
+  · exact alpha_row_739
+  · exact alpha_row_740
+  · exact alpha_row_741
+  · exact alpha_row_742
+  · exact alpha_row_743
+  · exact alpha_row_744
+  · exact alpha_row_745
+  · exact alpha_row_746
+  · exact alpha_row_747
+  · exact alpha_row_748
+  · exact alpha_row_749
+  · exact alpha_row_750
+  · exact alpha_row_751
+  · exact alpha_row_752
+  · exact alpha_row_753
+  · exact alpha_row_754
+  · exact alpha_row_755
+  · exact alpha_row_756
+  · exact alpha_row_757
+  · exact alpha_row_758
+  · exact alpha_row_759
+  · exact alpha_row_760
+  · exact alpha_row_761
+  · exact alpha_row_762
+  · exact alpha_row_763
+  · exact alpha_row_764
+  · exact alpha_row_765
+  · exact alpha_row_766
+  · exact alpha_row_767
+  · exact alpha_row_768
+  · exact alpha_row_769
+  · exact alpha_row_770
+  · exact alpha_row_771
+  · exact alpha_row_772
+  · exact alpha_row_773
+  · exact alpha_row_774
+  · exact alpha_row_775
+  · exact alpha_row_776
+  · exact alpha_row_777
+  · exact alpha_row_778
+  · exact alpha_row_779
+  · exact alpha_row_780
+  · exact alpha_row_781
+  · exact alpha_row_782
+  · exact alpha_row_783
+  · exact alpha_row_784
+  · exact alpha_row_785
+  · exact alpha_row_786
+  · exact alpha_row_787
+  · exact alpha_row_788
+  · exact alpha_row_789
+  · exact alpha_row_790
+  · exact alpha_row_791
+  · exact alpha_row_792
+  · exact alpha_row_793
+  · exact alpha_row_794
+  · exact alpha_row_795
+  · exact alpha_row_796
+  · exact alpha_row_797
+  · exact alpha_row_798
+  · exact alpha_row_799
+  · exact alpha_row_800
+  · exact alpha_row_801
+  · exact alpha_row_802
+  · exact alpha_row_803
+  · exact alpha_row_804
+  · exact alpha_row_805
+  · exact alpha_row_806
+  · exact alpha_row_807
+  · exact alpha_row_808
+  · exact alpha_row_809
+  · exact alpha_row_810
+  · exact alpha_row_811
+  · exact alpha_row_812
+  · exact alpha_row_813
+  · exact alpha_row_814
+  · exact alpha_row_815
+  · exact alpha_row_816
+  · exact alpha_row_817
+  · exact alpha_row_818
+  · exact alpha_row_819
+  · exact alpha_row_820
+  · exact alpha_row_821
+  · exact alpha_row_822
+  · exact alpha_row_823
+  · exact alpha_row_824
+  · exact alpha_row_825
+  · exact alpha_row_826
+  · exact alpha_row_827
+  · exact alpha_row_828
+  · exact alpha_row_829
+  · exact alpha_row_830
+  · exact alpha_row_831
+  · exact alpha_row_832
+  · exact alpha_row_833
+  · exact alpha_row_834
+  · exact alpha_row_835
+  · exact alpha_row_836
+  · exact alpha_row_837
+  · exact alpha_row_838
+  · exact alpha_row_839
+  · exact alpha_row_840
+  · exact alpha_row_841
+  · exact alpha_row_842
+  · exact alpha_row_843
+  · exact alpha_row_844
+  · exact alpha_row_845
+  · exact alpha_row_846
+  · exact alpha_row_847
+  · exact alpha_row_848
+  · exact alpha_row_849
+  · exact alpha_row_850
+  · exact alpha_row_851
+  · exact alpha_row_852
+  · exact alpha_row_853
+  · exact alpha_row_854
+  · exact alpha_row_855
+  · exact alpha_row_856
+  · exact alpha_row_857
+  · exact alpha_row_858
+  · exact alpha_row_859
+  · exact alpha_row_860
+  · exact alpha_row_861
+  · exact alpha_row_862
+  · exact alpha_row_863
+  · exact alpha_row_864
+  · exact alpha_row_865
+  · exact alpha_row_866
+  · exact alpha_row_867
+  · exact alpha_row_868
+  · exact alpha_row_869
+  · exact alpha_row_870
+  · exact alpha_row_871
+  · exact alpha_row_872
+  · exact alpha_row_873
+  · exact alpha_row_874
+  · exact alpha_row_875
+  · exact alpha_row_876
+  · exact alpha_row_877
+  · exact alpha_row_878
+  · exact alpha_row_879
+  · exact alpha_row_880
+  · exact alpha_row_881
+  · exact alpha_row_882
+  · exact alpha_row_883
+  · exact alpha_row_884
+  · exact alpha_row_885
+  · exact alpha_row_886
+  · exact alpha_row_887
+  · exact alpha_row_888
+  · exact alpha_row_889
+  · exact alpha_row_890
+  · exact alpha_row_891
+  · exact alpha_row_892
+  · exact alpha_row_893
+  · exact alpha_row_894
+  · exact alpha_row_895
+  · exact alpha_row_896
+  · exact alpha_row_897
+  · exact alpha_row_898
+  · exact alpha_row_899
+  · exact alpha_row_900
+  · exact alpha_row_901
+  · exact alpha_row_902
+  · exact alpha_row_903
+  · exact alpha_row_904
+  · exact alpha_row_905
+  · exact alpha_row_906
+  · exact alpha_row_907
+  · exact alpha_row_908
+  · exact alpha_row_909
+  · exact alpha_row_910
+  · exact alpha_row_911
+  · exact alpha_row_912
+  · exact alpha_row_913
+  · exact alpha_row_914
+  · exact alpha_row_915
+  · exact alpha_row_916
+  · exact alpha_row_917
+  · exact alpha_row_918
+  · exact alpha_row_919
+  · exact alpha_row_920
+  · exact alpha_row_921
+  · exact alpha_row_922
+  · exact alpha_row_923
+  · exact alpha_row_924
+  · exact alpha_row_925
+  · exact alpha_row_926
+  · exact alpha_row_927
+  · exact alpha_row_928
+  · exact alpha_row_929
+  · exact alpha_row_930
+  · exact alpha_row_931
+  · exact alpha_row_932
+  · exact alpha_row_933
+  · exact alpha_row_934
+  · exact alpha_row_935
+  · exact alpha_row_936
+  · exact alpha_row_937
+  · exact alpha_row_938
+  · exact alpha_row_939
+  · exact alpha_row_940
+  · exact alpha_row_941
+  · exact alpha_row_942
+  · exact alpha_row_943
+  · exact alpha_row_944
+  · exact alpha_row_945
+  · exact alpha_row_946
+  · exact alpha_row_947
+  · exact alpha_row_948
+  · exact alpha_row_949
+  · exact alpha_row_950
+  · exact alpha_row_951
+  · exact alpha_row_952
+  · exact alpha_row_953
+  · exact alpha_row_954
+  · exact alpha_row_955
+  · exact alpha_row_956
+  · exact alpha_row_957
+  · exact alpha_row_958
+  · exact alpha_row_959
+  · exact alpha_row_960
+  · exact alpha_row_961
+  · exact alpha_row_962
+  · exact alpha_row_963
+  · exact alpha_row_964
+  · exact alpha_row_965
+  · exact alpha_row_966
+  · exact alpha_row_967
+  · exact alpha_row_968
+  · exact alpha_row_969
+  · exact alpha_row_970
+  · exact alpha_row_971
+  · exact alpha_row_972
+  · exact alpha_row_973
+  · exact alpha_row_974
+  · exact alpha_row_975
+  · exact alpha_row_976
+  · exact alpha_row_977
+  · exact alpha_row_978
+  · exact alpha_row_979
+  · exact alpha_row_980
+  · exact alpha_row_981
+  · exact alpha_row_982
+  · exact alpha_row_983
+  · exact alpha_row_984
+  · exact alpha_row_985
+  · exact alpha_row_986
+  · exact alpha_row_987
+  · exact alpha_row_988
+  · exact alpha_row_989
+  · exact alpha_row_990
+  · exact alpha_row_991
+  · exact alpha_row_992
+  · exact alpha_row_993
+  · exact alpha_row_994
+  · exact alpha_row_995
+  · exact alpha_row_996
+  · exact alpha_row_997
+  · exact alpha_row_998
+  · exact alpha_row_999
+
+end MaxrankRdzAsymptotics.Cert101010
