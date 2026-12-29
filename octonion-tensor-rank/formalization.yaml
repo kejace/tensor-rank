@@ -1,0 +1,221 @@
+version: v0.4
+project:
+  name: Real tensor rank of octonion multiplication, exact sub-additivity of the three-slice tensor, and real border-rank gaps
+  description: Lean 4.37.1 formalization of five results on real third-order tensors associated
+    with octonions, quaternions, and complex-rotation pencils. First, exact bounds
+    18 <= R_R(T_O) <= 25 for the real octonion multiplication tensor T_O via a substitution lower
+    bound and a V_4-equivariant 128 x 150 Krawczyk-certified decomposition. Second, exact real
+    rank R_R(tau_O) = 13 for the three-slice octonion tensor tau_O = (L_1, L_{e_1}, L_{e_2}) =
+    tau_H \oplus_A tau_H, proving strict real sub-additivity 13 < 7 + 7 via thirteen Krawczyk-certified
+    real solutions of a rational curve, four exact Z[i] cubic syzygies, sound 120-bit dyadic
+    interval arithmetic, and a 4-coefficient frame identification. Third, exact real ranks
+    R_R(T_H) = R_R(T_H^op) = 8 and shared-mode sub-additivity R_R(T_H \oplus_A T_H^op) <= 15 < 16
+    via a Z/2-equivariant 144 x 180 Krawczyk certificate, together with the equivalent four-slice
+    octonion restriction R_R(T_O|_{W_4}) <= 15. Fourth, exact real border rank 2m + 1 and exact
+    real rank 3m for the 2m x 2m x 2 rotation pencil P_m = (I_{2m}, J_m) for all m >= 2. Pattern B
+    uses a strictly Mathlib-only Challenge.lean and proof modules depending on TensorRankCore.
+    All five exported theorems and seventeen shared definitions are verified without custom axioms.
+  license: Apache-2.0
+  authors:
+  - Kristoffer Josefsson
+  responsible_maintainers:
+  - Kristoffer Josefsson
+classification:
+  arxiv:
+  - math.AG
+  - math.RA
+  - cs.CC
+  msc2020:
+  - 15A69
+  - 17A35
+  - 14P10
+  - 68Q17
+sources:
+- title: Real tensor rank of octonion multiplication -- Exact sub-additivity of the three-slice tensor and real border-rank gaps
+  authors:
+  - Kristoffer Josefsson
+  contributors:
+  - name: Kristoffer Josefsson
+    role: author
+  id: paper/octonion-tensor-rank.tex (this repository)
+  type: preprint
+  location: Theorems 1.1-1.4 and Remark 4.3 (5 theorems and 17 definitions formalized in Challenge.lean)
+  relationship: formalizes
+  note: >-
+    Companion manuscript in paper/octonion-tensor-rank.tex. Challenge.lean exposes all five
+    main theorems over R: Theorem 1.1 (18 <= R_R(T_O) <= 25), Theorem 1.2 (exact R_R(tau_O) = 13),
+    Theorem 1.3 (R_R(T_H) = R_R(T_H^op) = 8 and R_R(T_H \oplus_A T_H^op) <= 15), Remark 4.3
+    (R_R(T_O|_{W_4}) <= 15), and Theorem 1.4 for m >= 2 (exact real border rank 2m + 1 and exact
+    real rank 3m of P_m; note m = 1 in Theorem 1.4 is proved in the text and has border rank =
+    rank = 3). The six statements marked "paper proof" in the manuscript (including Proposition 3.4
+    on Hurwitz families and Proposition 5.14 on complex rank and border rank 12 of tau_O), remarks,
+    and numerical observations sit outside the Lean formalization, as explicitly tabulated in
+    Section 1 (Table 1) of the manuscript.
+  license: Apache-2.0
+  author_endorsement: participated
+- title: On the real tensor rank of octonion multiplication
+  authors:
+  - Hardik Jain
+  id: arXiv:2608.16649
+  type: preprint
+  location: Bounds 18 <= R_R(T_O) <= 25 and R_R(tau_H) = 7
+  relationship: background
+  note: Prior preprint establishing 18 <= R_R(T_O) <= 25 (via a 512 x 512 Krawczyk certificate)
+    and R_R(tau_H) = 7. Our formalization independently proves 18 <= R_R(T_O) <= 25 via a compact
+    V_4-equivariant 128 x 150 Krawczyk certificate and settles the open three-slice octonion rank
+    at R_R(tau_O) = 13 < 7 + 7.
+  author_endorsement: not-contacted
+- title: On the multiplicative complexity of algebras
+  authors:
+  - H. F. de Groote
+  id: Linear Algebra Appl. 10 (1975), 119-128
+  type: article
+  relationship: background
+  note: Classical real rank 8 of quaternion multiplication (proved from scratch in Lean here).
+  author_endorsement: not-contacted
+- title: The complexity of quaternion multiplication
+  authors:
+  - T. D. Howell
+  - J.-C. Lafon
+  id: Cornell University Technical Report TR 75-245 (1975)
+  type: article
+  relationship: background
+  note: Classical real rank 8 of quaternion multiplication.
+  author_endorsement: not-contacted
+- title: On the rank of 3-tensors over the real field
+  authors:
+  - V. de Silva
+  - L.-H. Lim
+  id: SIAM J. Matrix Anal. Appl. 30 (2008), 1084-1127
+  type: article
+  relationship: background
+  note: Real tensor rank, border rank, and ill-posedness of best low-rank approximation.
+  author_endorsement: not-contacted
+related_formalizations:
+- id: PALOMAR-2026-12-18-000149
+  relationship: builds-on
+  note: Reuses the Tensor3 rank definitions and shared Pattern B architecture from kejace/tensor-rank
+    and kejace/tensor-rank-core.
+status:
+  scope: complete-core
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: OctonionTensorRankChallenge.octonionMulTensor_exact_bounds
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: OctonionTensorRankChallenge.tauOctonion_exact_rank_13
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: OctonionTensorRankChallenge.real_quaternion_directSum_nonadditive
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: OctonionTensorRankChallenge.octonionW4_hasRankLe_15
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: OctonionTensorRankChallenge.rotPencil_exact_border_and_rank_gap
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.1-sol
+    - gpt-6-astra
+    - claude-fable-5-2
+    - gemini-4-neon
+    framework: aimax / Lean 4.37.1
+    tool_setup: Lean 4 v4.37.1 with Mathlib v4.37.1, leanexport, con-ron
+    cost:
+      wall_time: ~14 hours of proof discovery, cross-family auditing, and modular Lean formalization
+      spend_usd: subscription quota
+      hardware: Linux x86_64 workstation (40 cores, 250 GB RAM)
+    prompting_notes: Discovery of the 13-term rational-curve decomposition of tau_O by Fable,
+      independent cross-family verification and small-scroll dyadic bridge specification by Astra,
+      modular Lean 4.37.1 formalization by Sol, and adversarial Paper-vs-Lean audit by Astra.
+  spend_usd: subscription quota
+  notes: Zero custom axioms, zero sorry outside Challenge.lean, zero native_decide.
+fidelity:
+  divergences: All five exported theorems in Challenge.lean are proved unconditionally over R
+    without custom axioms. Theorem 1.4 in the companion manuscript states the formula for all
+    m >= 1 (noting m = 1 has border rank = rank = 3, with a strict gap for m >= 2), while
+    rotPencil_exact_border_and_rank_gap is stated for m >= 2 where the strict gap 2m + 1 < 3m
+    holds. Ten auxiliary lemmas and Theorem 2.6 (Krawczyk) are presented in the text in a slightly
+    more general form than needed for the main proofs and are formalized in the specialized form
+    used by the main proofs, as explicitly detailed in Table 1 of paper/octonion-tensor-rank.tex.
+    Six statements marked "(paper proof)" in the manuscript (including complex rank and border
+    rank 12 of tau_O and Proposition 3.4 on Hurwitz families) are proved in the text and not
+    formalized. In this working branch, lakefile.toml references TensorRankCore via local path
+    ../../tensor-rank-core (corresponding to wip/krawczyk-rdz-core @ 9cef460) and will be pinned
+    to a public Git commit on kejace/tensor-rank-core main prior to registry submission.
+review:
+  status: self-assessed
+  reviewers:
+  - Kristoffer Josefsson
+  notes: Full aimax math build exited zero with zero errors and zero warnings across all 6,938
+    jobs. Whole-repo check-lean-sources.py exited zero. All five exported Solution theorems depend
+    strictly on propext, Classical.choice, and Quot.sound. Joint leanexport Solution plus
+    con-ron --verified --jobs=32 accepted all 38,487 declarations with zero fuel errors.
+alignment:
+  namespace: OctonionTensorRankChallenge
+  statements:
+  - source: Bounds 18 <= R_R(T_O) <= 25 for real octonion multiplication (Theorem 1.1)
+    lean: OctonionTensorRankChallenge.octonionMulTensor_exact_bounds
+    module: Challenge
+    status: proved
+    note: Combines substitution lower bound 18 with V_4-equivariant 128 x 150 Krawczyk upper bound 25.
+  - source: Exact real rank R_R(tau_O) = 13 of the three-slice octonion tensor (Theorem 1.2)
+    lean: OctonionTensorRankChallenge.tauOctonion_exact_rank_13
+    module: Challenge
+    status: proved
+    note: Combines substitution lower bound 13 with 13-term rational-curve / dyadic-interval proof.
+  - source: Exact real ranks R_R(T_H) = R_R(T_H^op) = 8 and shared-mode non-additivity R_R(T_H \oplus_A T_H^op) <= 15 (Theorem 1.3)
+    lean: OctonionTensorRankChallenge.real_quaternion_directSum_nonadditive
+    module: Challenge
+    status: proved
+    note: Combines self-contained real rank-8 proofs for T_H and T_H^op with Z/2-equivariant 144 x 180 Krawczyk upper bound 15.
+  - source: Upper bound R_R(T_O|_{W_4}) <= 15 on the quaternionic four-slice restriction (Remark 4.3)
+    lean: OctonionTensorRankChallenge.octonionW4_hasRankLe_15
+    module: Challenge
+    status: proved
+    note: Transfer of the 15-term quaternion shared-mode decomposition to the first four octonion slices.
+  - source: Exact real border rank 2m + 1 and exact real rank 3m of the rotation pencil P_m for m >= 2 (Theorem 1.4, strict gap regime)
+    lean: OctonionTensorRankChallenge.rotPencil_exact_border_and_rank_gap
+    module: Challenge
+    status: proved
+    note: Discharged from TensorRankCore.Tensor3.PencilBorderRankGap.
+acknowledgements: Built with Lean 4 (v4.37.1), Mathlib, and Palomar Registry tooling.
