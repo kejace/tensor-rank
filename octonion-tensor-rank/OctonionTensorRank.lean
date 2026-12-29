@@ -1,3 +1,6 @@
 module
 
 public import TensorRankCore.Tensor3.Basic
+public import TensorRankCore.Tensor3.PencilBorderRankGap
+public import OctonionTensorRank.OctonionRank25
+public import OctonionTensorRank.QuaternionDirectSum15Cert
