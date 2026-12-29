@@ -37,13 +37,13 @@ Here `R` is any field with Mathlib’s `IsRealClosed R` instance; `K` is any fie
 | `maxRankLe_complex_dihedralENTF` | For every n ≥ 2, maximum rank over ℂ in (n, n, n) is at most n · dihedralParam n. |
 | `maxRankLe_realClosed_dihedralENTF` | For every n ≥ 2, maximum rank over R in (n, n, n) is at most n · dihedralParam n. |
 | `dihedralENTF_length_le` | For n ≥ 2, 2(n · dihedralParam n) ≤ n² + 5n. |
-| `rdz_lower_bound_universal` | Theorem B1 / Lemma B1*: for 2 ≤ a ≤ b ≤ c, any RDZ has ab ≤ r or abc + a² + b² + c² ≤ (a + b + c − 2)r + 2a. |
+| `rdz_lower_bound_universal` | Theorem 1.1: for 2 ≤ a ≤ b ≤ c, any RDZ has ab ≤ r or abc + a² + b² + c² ≤ (a + b + c − 2)r + 2a. |
 | `rdz_lower_bound_cube` | Any cubic RDZ with n ≥ 2 satisfies n³ + 3n² ≤ (3n − 2)r + 2n. |
 | `no_rdz_555_le_14` | No RDZ in (5, 5, 5) has length at most 14. |
 | `exists_rdz_ab` | Every format (a, b, c) admits an RDZ of length ab over K. |
-| `block_rdz_obstruction` | Theorem 3.1: a pair-spanning zero-block tangent cover, n ≥ 8, satisfies n³ ≤ (3n + 4 − 2√(6n + 4)) · Σ rᵢ. |
-| `kronFactors_not_surjective_of_efficient` | Corollary 4.2: 2r < n² and q < m² imply the Kronecker differential is not surjective. |
-| `diagonal_splitting_lower_bound` | Theorem 5.1: a full-tangent configuration reachable by diagonal splitting satisfies n² ≤ 2r. |
+| `block_rdz_obstruction` | Theorem 1.5: a pair-spanning zero-block tangent cover, n ≥ 8, satisfies n³ ≤ (3n + 4 − 2√(6n + 4)) · Σ rᵢ. |
+| `kronFactors_not_surjective_of_efficient` | Corollary 7.5: 2r < n² and q < m² imply the Kronecker differential is not surjective. |
+| `diagonal_splitting_lower_bound` | Theorem 7.6: a full-tangent configuration reachable by diagonal splitting satisfies n² ≤ 2r. |
 
 ## Build and verification
 

@@ -1,0 +1,394 @@
+version: v0.4
+project:
+  name: Regular decompositions of zero -- exact upper bounds on maximal tensor rank and structural obstructions
+  description: >-
+    Lean 4.37.1 formalization of thirty-two flagship theorems on regular decompositions of zero
+    (RDZs), exact maximal tensor rank upper bounds, and structural obstructions over R, C, every
+    real closed field, and arbitrary fields. First, universal RDZ length lower bounds over every
+    field (permitting zero factors) together with degenerate length-ab existence and the
+    exclusion of length <= 14 RDZs in format (5,5,5). Second, five Krawczyk-certified exact upper
+    bounds improving classical estimates simultaneously over R, C, and every real closed field:
+    MaxR(8,8,8) <= 35, MaxR(8,8,9) <= 37, MaxR(8,9,9) <= 39, MaxR(9,9,9) <= 42, and
+    MaxR(10,10,10) <= 49. Third, an explicit {-1,0,1} 14-term seed in (6,6,6) certified via a
+    packed ZMod 3 right inverse and Buczynski-Michalek split-algebra amplification giving
+    MaxR(6k,6k,6k) <= 14(k^2 + k) for every k >= 1 (including MaxR(18,18,18) <= 168 < 171) over
+    R, C, and every real closed field. Fourth, an explicit infinite realified cyclic-character
+    RDZ family for every n >= 2 with length <= (n^2 + 5n)/2. Fifth, three arbitrary-field
+    structural obstructions: the block-structured RDZ lower bound n^3 <= (3n + 4 - 2 sqrt(6n + 4))
+    sum r_i for n >= 8, the Kronecker-product non-surjectivity theorem, and the diagonal-splitting
+    lower bound n^2 <= 2r for n >= 2. Pattern B uses a strictly Mathlib-only Challenge.lean and
+    proof modules depending on TensorRankCore; all thirty-two exports use only standard axioms.
+  license: Apache-2.0
+  authors:
+  - Kristoffer Josefsson
+  responsible_maintainers:
+  - Kristoffer Josefsson
+classification:
+  arxiv:
+  - math.AG
+  - math.CO
+  - cs.CC
+  msc2020:
+  - 15A69
+  - 14N07
+  - 14P10
+  - 68Q17
+sources:
+- title: Regular decompositions of zero -- exact upper bounds on maximal tensor rank and structural obstructions
+  authors:
+  - Kristoffer Josefsson
+  contributors:
+  - name: Kristoffer Josefsson
+    role: author
+  id: paper/maxrank-rdz-asymptotics.tex (this repository)
+  type: preprint
+  location: Theorems 1.1-1.5 (finite inequality), Propositions 3.2, 5.4, Corollary 3.3, Corollary 7.5, and Theorem 7.6 (32 declarations formalized in Challenge.lean)
+  relationship: formalizes
+  note: >-
+    Companion manuscript in paper/maxrank-rdz-asymptotics.tex. Challenge.lean exposes thirty-two
+    theorems over R, C, every real closed field, and arbitrary fields covering Theorems 1.1-1.4,
+    the finite inequality of Theorem 1.5, Proposition 3.2, Corollary 3.3, Corollary 7.5, and
+    Theorem 7.6 (while the proof library additionally contains Theorem 7.4 in full rectangular
+    form, Definition 2.1, Lemma 2.2, Theorem 2.3, Proposition 2.4, Corollary 2.5, Proposition 3.1,
+    Theorem 4.1, Lemma 4.2, Lemma 5.1, Proposition 5.2, Proposition 5.4, and Lemmas 7.1-7.2).
+    Statements marked "(paper proof)" (Remark 6.1, Proposition 6.2 beyond its final arithmetic
+    implication, Propositions 7.7-7.9, and derived asymptotic expansions) and statements marked
+    "(exact rational computation)" (Propositions 4.4-4.5 for n = 11..14 and cyclically symmetric
+    RDZs for n = 4..10, plus the n = 2 Kronecker-square example, archived with a standalone
+    exact-rational verifier under certificates/) sit outside the Lean formalization, as explicitly
+    tabulated in Section 1 of the manuscript.
+  license: Apache-2.0
+  author_endorsement: participated
+- title: The asymptotics of maximal rank of three-way tensors
+  authors:
+  - Jaroslaw Buczynski
+  - Mateusz Michalek
+  id: arXiv:2611.34052v1
+  type: preprint
+  location: RDZ submersion criterion (Lemma 2.1 / Corollary 2.2) and split-algebra amplification (Lemma 3.1 / Proposition 3.2)
+  relationship: formalizes
+  note: >-
+    Introduces the regular decomposition of zero (RDZ) submersion criterion and split-algebra
+    amplification framework. Both the criterion and amplification are formalized from scratch in
+    TensorRankCore (RegularDecompositionOfZero.lean and BMAmplification.lean) and applied here
+    with our explicit ZMod 3 seed (yielding the s = 6 finite bound 14(k^2 + k) for all k >= 1),
+    our five Krawczyk-certified finite records, our universal RDZ lower bound, our realified
+    cyclic-character family, and our three structural obstructions.
+  author_endorsement: not-contacted
+- title: About the maximal rank of 3-tensors over the real and the complex number field
+  authors:
+  - Toshio Sumi
+  - Mitsuhiro Miyazaki
+  - Toshio Sakata
+  id: arXiv:0806.4048
+  type: article
+  relationship: background
+  note: Classical real and complex maximal-rank upper bounds (36, 39, 40, 45, 55 for our five formats).
+  author_endorsement: not-contacted
+- title: Bounds on the ranks of some 3-tensors
+  authors:
+  - M. D. Atkinson
+  - S. Lloyd
+  id: Linear Algebra Appl. 31 (1980), 19-31
+  type: article
+  relationship: background
+  note: Classical even-slice maximal tensor rank upper bounds.
+  author_endorsement: not-contacted
+- title: On the maximal multiplicative complexity of a family of bilinear forms
+  authors:
+  - M. D. Atkinson
+  - N. M. Stephens
+  id: Linear Algebra Appl. 27 (1979), 1-8
+  type: article
+  relationship: background
+  note: Classical odd-slice maximal tensor rank upper bounds.
+  author_endorsement: not-contacted
+related_formalizations:
+- id: PALOMAR-2026-12-18-000149
+  relationship: builds-on
+  note: Reuses the Tensor3 rank definitions and shared Pattern B architecture from kejace/tensor-rank
+    and kejace/tensor-rank-core (including Cohen-Hormander Tarski-Seidenberg real-closed transfer).
+status:
+  scope: complete-core
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_8_8_8_35_real
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_8_8_8_35_complex
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_8_8_8_35_realClosed
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_8_8_9_37_real
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_8_8_9_37_complex
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_8_8_9_37_realClosed
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_8_9_9_39_real
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_8_9_9_39_complex
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_8_9_9_39_realClosed
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_9_9_9_42_real
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_9_9_9_42_complex
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_9_9_9_42_realClosed
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_10_10_10_49_real
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_10_10_10_49_complex
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_10_10_10_49_realClosed
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_6k_bmSeed_real
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_6k_bmSeed_complex
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_6k_bmSeed_realClosed
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_18_18_18_168_real
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_18_18_18_168_complex
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_18_18_18_168_realClosed
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_real_dihedralENTF
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_complex_dihedralENTF
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.maxRankLe_realClosed_dihedralENTF
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.dihedralENTF_length_le
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.rdz_lower_bound_universal
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.rdz_lower_bound_cube
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.no_rdz_555_le_14
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.exists_rdz_ab
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.block_rdz_obstruction
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.kronFactors_not_surjective_of_efficient
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankRdzAsymptoticsChallenge.diagonal_splitting_lower_bound
+    file: Challenge.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    literature_dependencies: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.1-sol
+    - gpt-6-astra
+    - claude-fable-5-2
+    - gemini-4-neon
+    framework: aimax / Lean 4.37.1
+    tool_setup: Lean 4 v4.37.1 with Mathlib v4.37.1, leanexport, con-ron
+    cost:
+      wall_time: ~24 hours of discovery, exact Krawczyk/modular certificate generation, cross-family auditing, and parallel Lean formalization
+      spend_usd: subscription quota
+      hardware: Linux x86_64 workstation (40 cores, 250 GB RAM)
+    prompting_notes: Parallel discovery of structural obstructions and ENTF/cyclic witnesses by
+      Astra and Fable, chunked unsigned-shifted Nat decide +kernel Krawczyk and ZMod 3 right-inverse
+      formalization by Sol, and adversarial Gate 3 Paper-vs-Lean audit plus independent Python/FLINT
+      certificate replay by Astra.
+  spend_usd: subscription quota
+  notes: Zero custom axioms, zero sorry outside Challenge.lean, zero native_decide.
+fidelity:
+  divergences: >-
+    All thirty-two exported declarations in Challenge.lean are proved unconditionally without
+    custom axioms. Three auxiliary statements in the companion manuscript are formalized in a
+    specialized form (Proposition 4.3 for rational certificate scalars, Lemma 5.3 directly for
+    real surjectivity, and Proposition 6.2 for its final arithmetic step kn <= k + 2n - 2 =>
+    k <= 2), as explicitly tabulated in Section 1 of paper/maxrank-rdz-asymptotics.tex. Statements
+    marked "(paper proof)" (including Remark 6.1, Proposition 6.2, Propositions 7.7-7.9, and
+    asymptotic expansions) and statements marked "(exact rational computation)" (Propositions 4.4-4.5
+    and the n = 2 Kronecker-square example, reproducibly verifiable from certificates/) sit outside
+    the Lean formalization. In this working branch, lakefile.toml references TensorRankCore via
+    local path ../../tensor-rank-core (corresponding to wip/krawczyk-rdz-core @ 9cef460) and will
+    be pinned to a public Git commit on kejace/tensor-rank-core main prior to registry submission.
+review:
+  status: self-assessed
+  reviewers:
+  - Kristoffer Josefsson
+  notes: >-
+    Full aimax math build exited zero with zero errors and zero warnings. Whole-repo
+    check-lean-sources.py exited zero across all 2,612 Lean modules. Independent trust-zero
+    Lean 4.37.1 elaboration confirmed all thirty-two exported Solution declarations depend strictly
+    on propext, Classical.choice, and Quot.sound. Every heavy certificate family passed
+    con-ron --verified (including 155,790 declarations for (10,10,10) <= 49 and 81,122 declarations
+    in the joint five-family Solution export).
+alignment:
+  namespace: MaxrankRdzAsymptoticsChallenge
+  statements:
+  - source: Five Krawczyk-certified maximal-rank upper bounds over R, C, and every real closed field (Theorem 1.2; 15 declarations)
+    lean: MaxrankRdzAsymptoticsChallenge.maxRankLe_8_8_8_35_real
+    module: Challenge
+    status: proved
+    note: Covers (8,8,8)<=35, (8,8,9)<=37, (8,9,9)<=39, (9,9,9)<=42, and (10,10,10)<=49 across R, C, and IsRealClosed R (15 exported theorems).
+  - source: Certified Buczynski-Michalek s = 6 amplification MaxR(6k,6k,6k) <= 14(k^2+k) for k >= 1 and MaxR(18,18,18) <= 168 (Theorem 1.3; 6 declarations)
+    lean: MaxrankRdzAsymptoticsChallenge.maxRankLe_6k_bmSeed_real
+    module: Challenge
+    status: proved
+    note: Discharged from the explicit {-1,0,1} 14-term seed and packed ZMod 3 right inverse across R, C, and IsRealClosed R (6 exported theorems).
+  - source: Realified cyclic-character RDZ family for all n >= 2 with length <= (n^2+5n)/2 (Theorem 1.4; 4 declarations)
+    lean: MaxrankRdzAsymptoticsChallenge.maxRankLe_real_dihedralENTF
+    module: Challenge
+    status: proved
+    note: Covers R, C, IsRealClosed R rank bounds and the length bound 2(n * dihedralParam n) <= n^2 + 5n (4 exported theorems).
+  - source: Universal RDZ lower bound over every field, cubic specialization, degenerate length-ab existence, and no (5,5,5) RDZ of length <= 14 (Theorem 1.1, Proposition 3.2, Corollary 3.3; 4 declarations)
+    lean: MaxrankRdzAsymptoticsChallenge.rdz_lower_bound_universal
+    module: Challenge
+    status: proved
+    note: Discharged from TensorRankCore.Tensor3.RDZLowerBound (rdz_lower_bound_universal, rdz_lower_bound_cube, exists_rdz_ab, no_rdz_555_le_14).
+  - source: Block-structured RDZ obstruction n^3 <= (3n + 4 - 2 sqrt(6n+4)) sum r_i for n >= 8 (Theorem 1.5)
+    lean: MaxrankRdzAsymptoticsChallenge.block_rdz_obstruction
+    module: Challenge
+    status: proved
+    note: Discharged over any field from MaxrankRdzAsymptotics.BlockObstruction.
+  - source: Kronecker-product non-surjectivity for efficient factors 2r < n^2 and q < m^2 (Corollary 7.5)
+    lean: MaxrankRdzAsymptoticsChallenge.kronFactors_not_surjective_of_efficient
+    module: Challenge
+    status: proved
+    note: Discharged over any field from MaxrankRdzAsymptotics.KroneckerAndSplittingObstruction (which also proves full rectangular Theorem 7.4).
+  - source: Diagonal-splitting lower bound n^2 <= 2r for n >= 2 (Theorem 7.6)
+    lean: MaxrankRdzAsymptoticsChallenge.diagonal_splitting_lower_bound
+    module: Challenge
+    status: proved
+    note: Discharged over any field from MaxrankRdzAsymptotics.KroneckerAndSplittingObstruction.
+acknowledgements: Built with Lean 4 (v4.37.1), Mathlib, and Palomar Registry tooling.

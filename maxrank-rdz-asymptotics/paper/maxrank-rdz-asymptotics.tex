@@ -1,0 +1,1771 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,upref,booktabs,array}
+\usepackage{mathtools,microtype,xcolor,tikz-cd}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{linknavy}{RGB}{30,58,95}
+\usepackage[colorlinks=true,linkcolor=linknavy,citecolor=linknavy,urlcolor=linknavy]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={Regular decompositions of zero: exact upper bounds on maximal tensor rank and structural obstructions},
+  pdfauthor={Kristoffer Josefsson},
+  pdfsubject={Maximal rank of three-way tensors and regular decompositions of zero},
+  pdfkeywords={tensor rank, maximal rank, Segre varieties, regular decompositions of zero, verified numerics, real closed fields}}
+\IfFileExists{gitrev.tex}{\input{gitrev.tex}}{\def\gitrev{unknown}}
+\raggedbottom
+\definecolor{copper}{RGB}{176,104,56}
+\definecolor{slate}{RGB}{74,88,108}
+\definecolor{sage}{RGB}{112,138,106}
+\definecolor{crimson}{RGB}{153,27,49}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}{Problem}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\MaxR}{MaxR}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\codim}{codim}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Rk}{\mathrm R}
+\newcommand{\ot}{\otimes}
+\newcommand{\kr}{\boxtimes}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\spn}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\lb}{\ell}
+\title{Regular decompositions of zero\\[4pt]
+\Large Exact upper bounds on maximal tensor rank and structural obstructions}
+\author{Kristoffer Josefsson}
+\date{29 December 2026\\{\small commit \gitrev}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A regular decomposition of zero is a configuration of $r$ triples of
+factor vectors whose decomposable tensors sum to zero and at which the
+differential of the addition map is surjective; when no term is zero, the
+second condition says that the tangent spaces to the Segre cone at the $r$
+terms span the ambient space. By a criterion of Buczy\'nski and
+Micha{\l}ek, one such configuration over $\RR$ bounds the rank of every
+tensor of the same format by $r$. We prove that over an arbitrary field
+every regular decomposition of zero in format $n\times n\times n$, $n\ge2$,
+has at least $n+\lceil n^3/(3n-2)\rceil$ terms, with an analogous bound in
+every format $a\times b\times c$ with $2\le a\le b\le c$, which can be
+arranged by a permutation of the factors. In the other direction we certify regular decompositions of zero with exactly
+three more terms than this bound, and obtain
+$\MaxR(8,8,8)\le35$, $\MaxR(8,8,9)\le37$, $\MaxR(8,9,9)\le39$,
+$\MaxR(9,9,9)\le42$ and $\MaxR(10,10,10)\le49$ over $\RR$, over $\CC$ and
+over every real closed field, where the classical estimates are
+$36$, $39$, $40$, $45$ and $55$. Exact rational certificates give
+$57$, $66$, $76$ and $86$ for $n=11,\dots,14$. An explicit integer seed
+yields $\MaxR(6k,6k,6k)\le14(k^2+k)$ for all $k\ge1$, and an explicit
+family with dihedral symmetry gives regular decompositions of zero of
+length $n^2/2+O(n)$ for every $n\ge2$. Three obstructions delimit the known
+constructions: a cover of the tensor space by pair-spanning blocks needs
+$n^2/3+\tfrac{2\sqrt6}{9}n^{3/2}+O(n)$ terms, a Kronecker product of two
+short families is never regular, and refinements of the diagonal
+decomposition need $n^2/2$ terms. The five certificates in
+Theorem~\ref{thm:records} and the modular seed in
+Proposition~\ref{prop:seed} are kernel-checked in Lean~4.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $K$ be a field. The \emph{rank} $\Rk_K(T)$ of a tensor
+$T\in K^a\ot K^b\ot K^c$ is the least number $r$ of terms in an expression
+$T=\sum_{t=1}^r u_t\ot v_t\ot w_t$, and
+\[
+  \MaxR_K(a,b,c)=\max\{\Rk_K(T):T\in K^a\ot K^b\ot K^c\}
+\]
+is the \emph{maximal rank} of the format $(a,b,c)$. For $K=\RR$ or $\CC$ a
+count of parameters gives $\MaxR_K(a,b,c)\ge\lceil abc/(a+b+c-2)\rceil$,
+and by the theorems of Strassen and Lickteig this is the rank of a general
+complex tensor in most formats, in particular in the cubic formats
+$n\ne3$~\cite{Strassen1983,Lick,Landsberg}. How far the rank of an
+exceptional tensor can exceed this value is known in very few cases; for
+instance $\MaxR_{\CC}(4,4,4)=8$, one more than the generic complex
+rank~\cite{JosC}. General results bound the maximal rank by twice the
+generic rank~\cite{BT}, with a small improvement for homogeneous varieties
+over $\CC$, and more generally over algebraically closed fields of
+characteristic zero~\cite{BHMT}. For three-way tensors the classical estimates of
+Atkinson--Stephens and Atkinson--Lloyd, and their real counterparts due to
+Sumi--Miyazaki--Sakata, are stronger:
+\begin{equation}\label{eq:classical}
+  \MaxR_K(n,n,n)\le\frac{n(n+1)}2\qquad(K=\RR\text{ or }\CC);
+\end{equation}
+see \cite{AS,AL} and \cite[Theorems~3.4 and~3.7]{SMS}.
+
+Buczy\'nski and Micha{\l}ek~\cite{BM} determined the leading term:
+$\MaxR_K(n,n,n)=n^2/3+O(n^{3/2})$ for $K=\RR$ and for every algebraically
+closed field. Their proof rests on a local criterion. Write
+\[
+  \Phi(x)=\sum_{t=1}^r u_t\ot v_t\ot w_t,\qquad
+  x=(u_t,v_t,w_t)_{t=1}^r\in(K^a\times K^b\times K^c)^r,
+\]
+for the map that adds $r$ decomposable tensors. A point $x$ with $\Phi(x)=0$
+at which the differential of $\Phi$ is surjective is a \emph{regular
+decomposition of zero} of length $r$. If one exists over $\RR$, then $\Phi$
+maps a neighbourhood of $x$ onto a neighbourhood of $0$, every tensor has a
+nonzero multiple in that neighbourhood, and therefore
+$\MaxR_{\RR}(a,b,c)\le r$ \cite[Corollary~2.2]{BM}. Regular decompositions
+of zero of length $n^2/3+O(n^{3/2})$ are then built from blocks: a
+tangent-spanning family in a small format is tensored with a cancellation
+in a split algebra.
+
+This paper studies regular decompositions of zero as objects in their own
+right. We ask how short they can be, and we certify short ones in formats
+where they improve the classical bounds of Atkinson--Stephens,
+Atkinson--Lloyd and Sumi--Miyazaki--Sakata~\cite{AS,AL,SMS} and the finite
+bound of Buczy\'nski--Micha{\l}ek~\cite[Lemma~5.1]{BM}. We also prove
+obstructions for three types of construction: unions of blocks, Kronecker
+products of short families, and refinements of the diagonal decomposition.
+
+\paragraph{A universal lower bound.}
+The first result limits the method, over every field.
+
+\begin{theorem}[Lower bound for regular decompositions of zero]\label{thm:lower}
+Let $K$ be a field and let $2\le a\le b\le c$. Every regular decomposition of
+zero of length $r$ in $K^a\ot K^b\ot K^c$ satisfies
+\begin{equation}\label{eq:lower}
+  r\ge ab\qquad\text{or}\qquad
+  (a+b+c-2)\,r\;\ge\;abc+a^2+b^2+c^2-2a .
+\end{equation}
+In particular every regular decomposition of zero in $K^n\ot K^n\ot K^n$,
+$n\ge2$, has length
+\begin{equation}\label{eq:floor}
+  r\;\ge\;\lb(n):=n+\Bigl\lceil\frac{n^3}{3n-2}\Bigr\rceil .
+\end{equation}
+\end{theorem}
+
+The alternative $r\ge ab$ in \eqref{eq:lower} cannot be omitted: every
+format has a degenerate regular decomposition of zero of length $ab$
+(Proposition~\ref{prop:trivial}). Since
+$n^3/(3n-2)=n^2/3+2n/9+O(1)$, the bound \eqref{eq:floor} reads
+$\lb(n)=n^2/3+\tfrac{11}{9}n+O(1)$. This is $n$ above the parameter-count
+bound, and hence $n$ above the generic complex rank in every nondefective
+cubic format $n\ne3$.
+For $n=5$ the theorem gives $\lb(5)=15=5\cdot6/2$, so the method cannot
+improve \eqref{eq:classical} for $n\le5$.
+
+\paragraph{Certified upper bounds.}
+The second result shows that the lower bound is nearly attained in the
+first formats where it leaves room.
+
+\begin{theorem}[Five upper bounds]\label{thm:records}
+Let $K$ be $\RR$, $\CC$, or any real closed field. Then
+\begin{gather*}
+  \MaxR_K(8,8,8)\le35,\qquad
+  \MaxR_K(8,8,9)\le37,\qquad
+  \MaxR_K(8,9,9)\le39,\\
+  \MaxR_K(9,9,9)\le42,\qquad
+  \MaxR_K(10,10,10)\le49 .
+\end{gather*}
+\end{theorem}
+
+Each bound comes from a real regular decomposition of zero whose existence
+near an explicit rational point is proved by a Krawczyk test
+(Section~\ref{sec:records}). The classical estimates for the five formats
+are $36$, $39$, $40$, $45$ and $55$. The cubic ones are
+\eqref{eq:classical}. The two others follow from
+\cite[Theorem~3.7]{SMS}, which bounds the maximal rank in a format
+$(n,m,p)$ with $n\le m$ and an even number $p$ of slices by $n+m(p-1)/2$. The maximal
+rank does not depend on the order of the three dimensions, and it is an
+integer. Viewing $(8,8,9)$ as $(n,m,p)=(8,9,8)$ gives
+$8+\lfloor9\cdot7/2\rfloor=39$, and viewing $(8,9,9)$ as $(9,9,8)$ gives
+$9+\lfloor9\cdot7/2\rfloor=40$. Theorem~\ref{thm:lower} gives the lower
+bounds $32$, $34$, $36$, $39$ and $46$ for the length of a regular
+decomposition of zero in these formats. In all five cases the certified
+length exceeds the lower bound by exactly three. The same holds for the
+exact rational certificates in dimensions $11$ to $14$
+(Proposition~\ref{prop:qrecords}); see Table~\ref{tab:overview} and
+Figure~\ref{fig:gap}.
+
+\begin{table}[t]
+\centering
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+format & $\bigl\lceil\frac{abc}{a+b+c-2}\bigr\rceil$ & lower bound
+  & length & certificate & classical & $B(n)$\\
+\midrule
+$(5,5,5)$ & $10$ & $15$ & $(18)$ & numerical & $15$ & $20$\\
+$(6,6,6)$ & $14$ & $20$ & $(23)$ & numerical & $21$ & $24$\\
+$(7,7,7)$ & $19$ & $26$ & $29$ & exact rational & $28$ & $38$\\
+$(8,8,8)$ & $24$ & $32$ & $35$ & formal & $36$ & $40$\\
+$(9,9,9)$ & $30$ & $39$ & $42$ & formal & $45$ & $60$\\
+$(10,10,10)$ & $36$ & $46$ & $49$ & formal & $55$ & $60$\\
+$(11,11,11)$ & $43$ & $54$ & $57$ & exact rational & $66$ & $84$\\
+$(12,12,12)$ & $51$ & $63$ & $66$ & exact rational & $78$ & $84$\\
+$(13,13,13)$ & $60$ & $73$ & $76$ & exact rational & $91$ & $112$\\
+$(14,14,14)$ & $69$ & $83$ & $86$ & exact rational & $105$ & $112$\\
+\midrule
+$(8,8,9)$ & $26$ & $34$ & $37$ & formal & $39$ & \\
+$(8,9,9)$ & $27$ & $36$ & $39$ & formal & $40$ & \\
+\bottomrule
+\end{tabular}
+\caption{Lengths of regular decompositions of zero. The second column is
+the parameter-count lower bound for $\MaxR$, the third is the lower bound of
+Theorem~\ref{thm:lower} for the length of a regular decomposition of zero,
+and the fourth is the shortest length at which our search found one; it
+is not claimed to be the least possible. The certificate is formally
+verified (Theorem~\ref{thm:records}), an exact rational computation
+(Propositions~\ref{prop:qrecords} and~\ref{prop:cyclic}), or absent: the
+two entries in parentheses are numerical and enter no statement. A
+certified length is an upper bound for $\MaxR$ over $\RR$, over $\CC$ and
+over real closed fields. The last two columns quote the classical
+estimates of~\cite{AS,AL,SMS} and the finite bound $B(n)$
+of~\cite[Lemma~5.1]{BM}; these comparisons are not formalized.}
+\label{tab:overview}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm, y=0.165cm,
+  ser/.style={line width=0.9pt, line join=round, line cap=round},
+  sq/.style={rectangle, fill=slate, inner sep=0pt, minimum size=4.2pt},
+  dotc/.style={circle, fill=sage, inner sep=0pt, minimum size=4.2pt},
+  full/.style={circle, fill=copper, draw=copper, line width=0.7pt, inner sep=0pt, minimum size=5pt},
+  ring/.style={circle, fill=white, draw=copper, line width=0.9pt, inner sep=0pt, minimum size=5pt},
+  num/.style={rectangle, rotate=45, fill=white, draw=copper!70, line width=0.7pt, inner sep=0pt, minimum size=4pt},
+  gen/.style={circle, fill=slate!45, inner sep=0pt, minimum size=3pt}]
+  \foreach \v in {0,10,20,30,40} {
+    \draw[slate!18, line width=0.4pt] (-0.5,\v) -- (9.5,\v);
+    \node[font=\footnotesize, anchor=east, text=slate] at (-0.6,\v) {$\v$};
+  }
+  \foreach \n in {5,...,14} {
+    \node[font=\footnotesize, anchor=north, text=slate] at (\n-5,-1.6) {$\n$};
+    \draw[slate, line width=0.4pt] (\n-5,0) -- (\n-5,-0.7);
+  }
+  \draw[slate, line width=0.5pt] (-0.5,0) -- (9.5,0);
+  \draw[slate, line width=0.5pt] (-0.5,0) -- (-0.5,41.5);
+  \node[font=\footnotesize, text=slate] at (4.5,-5.6) {dimension $n$};
+  \node[font=\footnotesize, text=slate, rotate=90] at (-1.45,20.5)
+    {number of terms minus $n^2/3$};
+  \fill[copper!12]
+    (2,9.667) -- (3,10.667) -- (4,12) -- (5,12.667) -- (6,13.667) -- (7,15) -- (8,16.667) -- (9,17.667)
+    -- (9,20.667) -- (8,19.667) -- (7,18) -- (6,16.667) -- (5,15.667) -- (4,15) -- (3,13.667) -- (2,12.667) -- cycle;
+  \draw[ser, slate!45, dash pattern=on 2pt off 2pt]
+    (0,1.667) -- (1,2) -- (2,2.667) -- (3,2.667) -- (4,3) -- (5,2.667) -- (6,2.667) -- (7,3) -- (8,3.667) -- (9,3.667);
+  \draw[ser, slate]
+    (0,6.667) -- (1,9) -- (2,11.667) -- (3,14.667) -- (4,18) -- (5,21.667) -- (6,25.667) -- (7,30) -- (8,34.667) -- (9,39.667);
+  \draw[ser, sage]
+    (0,6.667) -- (1,8) -- (2,9.667) -- (3,10.667) -- (4,12) -- (5,12.667) -- (6,13.667) -- (7,15) -- (8,16.667) -- (9,17.667);
+  \draw[ser, copper]
+    (2,12.667) -- (3,13.667) -- (4,15) -- (5,15.667) -- (6,16.667) -- (7,18) -- (8,19.667) -- (9,20.667);
+  \draw[ser, copper!60, dash pattern=on 1.2pt off 1.8pt] (0,9.667) -- (1,11) -- (2,12.667);
+  \foreach \x/\y in {0/1.667, 1/2, 2/2.667, 3/2.667, 4/3, 5/2.667, 6/2.667, 7/3, 8/3.667, 9/3.667}
+    {\node[gen] at (\x,\y) {};}
+  \foreach \x/\y in {0/6.667, 1/9, 2/11.667, 3/14.667, 4/18, 5/21.667, 6/25.667, 7/30, 8/34.667, 9/39.667}
+    {\node[sq] at (\x,\y) {};}
+  \foreach \x/\y in {0/6.667, 1/8, 2/9.667, 3/10.667, 4/12, 5/12.667, 6/13.667, 7/15, 8/16.667, 9/17.667}
+    {\node[dotc] at (\x,\y) {};}
+  \foreach \x/\y in {0/9.667, 1/11} {\node[num] at (\x,\y) {};}
+  \foreach \x/\y in {2/12.667, 6/16.667, 7/18, 8/19.667, 9/20.667} {\node[ring] at (\x,\y) {};}
+  \foreach \x/\y in {3/13.667, 4/15, 5/15.667} {\node[full] at (\x,\y) {};}
+  \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, slate, line width=0.5pt] (7.5,16.1) -- (7.5,18.6);
+  \node[font=\footnotesize, text=slate, anchor=west] at (7.52,17.2) {$3$};
+  \begin{scope}[font=\footnotesize, anchor=west]
+    \node[text=slate] at (9.25,39.667) {classical $n(n+1)/2$};
+    \node[text=copper] at (9.25,21.6) {shortest found, $\lb(n)+3$};
+    \node[text=sage!70!black] at (9.25,16.8) {lower bound $\lb(n)$};
+    \node[text=slate!70] at (9.25,3.667) {$\lceil n^3/(3n-2)\rceil\le\MaxR$};
+  \end{scope}
+  \begin{scope}[font=\footnotesize, shift={(-0.1,0)}]
+    \node[full] at (0.2,38) {}; \node[anchor=west] at (0.4,38) {formally verified};
+    \node[ring] at (0.2,34.6) {}; \node[anchor=west] at (0.4,34.6) {exact rational computation};
+    \node[num] at (0.2,31.2) {}; \node[anchor=west] at (0.4,31.2) {numerical only};
+  \end{scope}
+\end{tikzpicture}
+\caption{The cubic formats $n=5,\dots,14$, with $n^2/3$ subtracted from
+every quantity. The squares are the classical bound \eqref{eq:classical},
+which leaves a quadratic error term. The filled discs on the lower curve are
+the lower bound $\lb(n)$ of Theorem~\ref{thm:lower} for the length of a
+regular decomposition of zero. The upper curve shows the shortest regular
+decompositions of zero that our search found, which are not claimed to be
+the shortest possible; for $n\ge7$ they are certified, and their length is
+$\lb(n)+3$ throughout. The dashed line at the bottom is the
+parameter-count lower bound for the maximal rank. The plot is a derived
+comparison and is not formalized.}
+\label{fig:gap}
+\end{figure}
+
+\paragraph{Amplification from an integer seed.}
+The amplification step of~\cite{BM} turns any family of $r$ decomposable
+tensors with spanning tangent spaces in format $(a,b,c)$ into a regular
+decomposition of zero of length $r(k^2+k)$ in format $(ka,kb,kc)$. We
+formalize it and apply it to an explicit seed.
+
+\begin{theorem}[Amplified bound]\label{thm:six}
+Let $K$ be $\RR$, $\CC$, or any real closed field. For every $k\ge1$,
+\[
+  \MaxR_K(6k,6k,6k)\le14\,(k^2+k).
+\]
+In particular $\MaxR_K(18,18,18)\le168$.
+\end{theorem}
+
+For $K=\RR$ and $K=\CC$ this is the case $s=6$ of the finite bound
+$B(n)=\min_s g(s)\lceil n/s\rceil(\lceil n/s\rceil+1)$
+of~\cite[Lemma~5.1]{BM}, which relies on Lickteig's count
+$g(6)=14$ of tangent-spanning tensors. Our proof replaces that input by a
+seed with entries in $\{-1,0,1\}$ and an exact certificate modulo $3$
+(Section~\ref{sec:amplify}), and the transfer principle extends the bound
+to real closed fields. The value $168$ is smaller than
+$18\cdot19/2=171$; it is the first cubic format in which $B(n)$ improves
+\eqref{eq:classical}, whereas Theorem~\ref{thm:records} and
+Proposition~\ref{prop:qrecords} improve it for every $n$ from $8$ to $14$.
+
+\paragraph{An explicit family.}
+The regular decompositions of zero behind Theorem~\ref{thm:records} are
+certified to exist near explicit rational points and are not given in
+closed form. The next family is given in closed form for every $n\ge2$.
+
+\begin{theorem}[Cyclic family with dihedral symmetry]\label{thm:dihedral}
+For $n\ge2$ let $m(n)=n/2+1$ if $n$ is even and
+$m(n)=2\lfloor(n+5)/4\rfloor$ if $n$ is odd. There is an explicit real
+regular decomposition of zero of length $n\,m(n)$ in $\RR^n\ot\RR^n\ot\RR^n$,
+whose factors are obtained by realifying character evaluations on a
+cyclic group of order $n\,m(n)$. Consequently, for $K=\RR$, $\CC$, or any real closed field,
+\[
+  \MaxR_K(n,n,n)\le n\,m(n)\le\frac{n^2+5n}{2}.
+\]
+\end{theorem}
+
+The length $n\,m(n)$ is $n(n+2)/2$, $n(n+3)/2$ or $n(n+5)/2$ according as
+$n$ is even, $n\equiv1$ or $n\equiv3$ modulo $4$. It is larger than
+\eqref{eq:classical}, so the interest of the theorem lies in the
+construction and not in the bound: it gives regular decompositions of zero
+in every dimension without any search, it attains the lower bound
+$\lb(2)=4$ of Theorem~\ref{thm:lower}, and we show that its template
+cannot go below $n^2/2+n$ (Proposition~\ref{prop:ceiling}).
+
+\paragraph{Obstructions.}
+The regular decompositions of zero of~\cite{BM} are unions of blocks. A
+\emph{block} is a family whose factors lie in subspaces $U,V,W\subseteq K^n$,
+which sums to zero, and whose three families of pairwise products span
+$V\ot W$, $U\ot W$ and $U\ot V$.
+
+\begin{theorem}[Block obstruction]\label{thm:block}
+Let $K$ be a field and $n\ge8$. Let $x_1,\dots,x_N$ be families of
+decomposable tensors in $K^n\ot K^n\ot K^n$, of lengths $r_1,\dots,r_N$,
+and let $U_i,V_i,W_i\subseteq K^n$ be nonzero subspaces containing the
+first, second and third factors of $x_i$. Suppose that each $x_i$ sums to
+zero, that its pairwise products span $V_i\ot W_i$, $U_i\ot W_i$ and
+$U_i\ot V_i$, and that the images of the differentials at $x_1,\dots,x_N$
+together span $K^n\ot K^n\ot K^n$. Then
+\begin{equation}\label{eq:block}
+  \sum_{i=1}^N r_i\;\ge\;\frac{n^3}{3n+4-2\sqrt{6n+4}} .
+\end{equation}
+\end{theorem}
+
+Expanding in $n$ gives the order of this bound; the expansion is a paper
+proof and is not part of the formalized statement. Since
+$3n+4-2\sqrt{6n+4}=\tfrac12\bigl(\sqrt{6n+4}-2\bigr)^2$ and
+$\sqrt{6n+4}=\sqrt{6n}+O(n^{-1/2})$,
+\begin{equation}\label{eq:blockexp}
+  \frac{n^3}{3n+4-2\sqrt{6n+4}}
+  \;=\;\frac{2n^3}{\bigl(\sqrt{6n+4}-2\bigr)^2}
+  \;=\;\frac{n^2}{3}+\frac{2\sqrt6}{9}\,n^{3/2}+O(n).
+\end{equation}
+The coefficient $2\sqrt6/9$ is the one in the bound of~\cite[Lemma~5.1]{BM},
+so the term of order $n^{3/2}$ in that bound is optimal for block
+constructions. For $8\le n\le14$ the right-hand side of \eqref{eq:block}
+is larger than the certified lengths of Table~\ref{tab:overview}: those
+regular decompositions of zero are not unions of blocks.
+Section~\ref{sec:obstructions} contains two further obstructions. A
+Kronecker product of two families of lengths $r<n^2/2$ and $q<m^2$ in cubic
+formats $n$ and $m$ never has a surjective differential
+(Corollary~\ref{cor:kron}), and a regular family obtained from the diagonal
+decomposition of the unit tensor by splitting terms has at least $n^2/2$
+terms (Theorem~\ref{thm:split}).
+
+\paragraph{Formal verification.}
+The main theorems are formally verified in Lean~4 (v4.37.1) with
+Mathlib~\cite{Lean4,Mathlib}, using only the standard foundational
+axioms.\footnote{Companion Lean~4 formalization at GitHub
+(\href{https://github.com/kejace/tensor-rank}{kejace/tensor-rank},
+revision \gitrev), built on the shared core library
+(\href{https://github.com/kejace/tensor-rank-core}{kejace/tensor-rank-core},
+revision 9cef460d88). The certificates directory of the companion
+repository archives the rational centres of
+Proposition~\ref{prop:qrecords}, the rational centres and pivot lists of
+Proposition~\ref{prop:cyclic}, and a standalone script that verifies both
+propositions and the Kronecker square of Section~\ref{sec:obstructions} in
+exact rational arithmetic.}
+The formalization restates the main results in a challenge file whose
+definitions depend on Mathlib alone, with a matching solution file that
+derives them from the library. Its scope is as follows.
+
+\emph{Formalized in full.} Theorems~\ref{thm:lower}, \ref{thm:records},
+\ref{thm:six} and~\ref{thm:dihedral}, and the inequality \eqref{eq:block}
+of Theorem~\ref{thm:block}; Definition~\ref{def:rdz},
+Lemma~\ref{lem:counts}, Theorem~\ref{thm:submersion},
+Proposition~\ref{prop:transfer} and Corollary~\ref{cor:fields};
+Propositions~\ref{prop:interior} and~\ref{prop:trivial} and
+Corollary~\ref{cor:five}; Theorem~\ref{thm:krawczyk}, with its hypothesis
+in the equivalent form that $F$ is strictly differentiable at every
+point, and Lemma~\ref{lem:lipschitz}; Lemma~\ref{lem:cancellation} and
+Propositions~\ref{prop:amplification} and~\ref{prop:seed};
+Lemmas~\ref{lem:block} and~\ref{lem:efficiency}, Theorem~\ref{thm:kron},
+Corollary~\ref{cor:kron} and Theorem~\ref{thm:split}. The five
+certificates of Theorem~\ref{thm:records} and the modular seed of
+Proposition~\ref{prop:seed} are evaluated over exact integers and rational
+numbers by kernel reduction, without compiled evaluation and without
+external oracles.
+
+\emph{Formalized in a specialized form.} Table~\ref{tab:formal} lists three
+statements that the formalization contains in a narrower form than the
+text, together with that form.
+
+\emph{Not formalized.} Statements marked \emph{paper proof} are proved in
+full in the text. Statements marked \emph{exact rational computation} rest
+on exact rational arithmetic carried out outside the proof assistant; the
+compact rational centres and a standalone exact rational verification
+script are archived in the companion repository. Neither kind is formally
+verified. The same applies to the remarks, to the asymptotic expansions
+derived from the finite inequalities, to the comparisons with bounds from
+the literature, and to the discussion and the open problems between the
+numbered statements. The numerical observations, namely the points found
+by search for $n=5$ and $n=6$ and the statements that a length is the
+shortest one found, are reported as observations and carry no proof.
+
+\begin{table}[htb]
+\centering
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.755\textwidth}@{}}
+\toprule
+statement & form contained in the formalization\\
+\midrule
+Proposition~\ref{prop:cert}
+  & for rational values of the scalar parameters
+    $\eps,\alpha,\nu,C_1,\rho$; the statement for real parameters follows
+    directly from Theorem~\ref{thm:krawczyk}, Lemma~\ref{lem:lipschitz}
+    and Corollary~\ref{cor:fields}\\
+Lemma~\ref{lem:modp}
+  & the surjectivity of the real linear map, derived from the right
+    inverse modulo $p$; the same determinant argument gives the rank
+    over~$\QQ$\\
+Proposition~\ref{prop:ceiling}
+  & only the last arithmetic step, from $kn\le k+2n-2$ and $n\ge2$ to
+    $k\le2$; the bound for the template is a paper proof\\
+\bottomrule
+\end{tabular}
+\caption{Statements that the formalization contains in a specialized
+form.}
+\label{tab:formal}
+\end{table}
+
+\paragraph{Organization.}
+Section~\ref{sec:prelim} fixes notation and proves the criterion that
+turns a regular decomposition of zero into a bound for the maximal rank
+over $\RR$, $\CC$ and real closed fields. Section~\ref{sec:lower} proves
+Theorem~\ref{thm:lower}. Section~\ref{sec:records} contains the Krawczyk
+test and the certificates for Theorem~\ref{thm:records} and for
+dimensions $11$ to $14$. Section~\ref{sec:amplify} treats amplification and
+Theorem~\ref{thm:six}, and Section~\ref{sec:dihedral} the cyclic family of
+Theorem~\ref{thm:dihedral}. The obstructions are proved in
+Section~\ref{sec:obstructions}, and open problems are collected in
+Section~\ref{sec:open}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Families of decomposable tensors}
+
+Throughout, $K$ is a field, $(a,b,c)$ is a format, and
+$V=K^a\ot K^b\ot K^c$. Coordinates are written $T_{ijk}$ with
+$1\le i\le a$, $1\le j\le b$, $1\le k\le c$. A \emph{family} of length $r$
+is a point
+\[
+  x=(u_t,v_t,w_t)_{t=1}^r\in X_r:=(K^a\times K^b\times K^c)^r ,
+\]
+and its terms are the tensors $u_t\ot v_t\ot w_t$. Factors may be zero. The
+\emph{addition map} $\Phi\colon X_r\to V$ and its differential at $x$ are
+\begin{equation}\label{eq:differential}
+  \Phi(x)=\sum_{t=1}^r u_t\ot v_t\ot w_t,\qquad
+  d\Phi_x(\dot x)=\sum_{t=1}^r\bigl(\dot u_t\ot v_t\ot w_t
+    +u_t\ot\dot v_t\ot w_t+u_t\ot v_t\ot\dot w_t\bigr).
+\end{equation}
+The differential is defined by this formula over every field. Its image
+is the \emph{tangent space} of the family,
+\begin{equation}\label{eq:tangent}
+  \cT(x)=\cT_1(x)+\cT_2(x)+\cT_3(x),\qquad
+  \cT_1(x)=\sum_{t=1}^r K^a\ot v_t\ot w_t ,
+\end{equation}
+with $\cT_2(x)$ and $\cT_3(x)$ defined in the same way for the second and
+third factor. For nonzero factors, $K^a\ot v_t\ot w_t+u_t\ot K^b\ot w_t
++u_t\ot v_t\ot K^c$ is the tangent space to the cone of decomposable
+tensors at the $t$-th term.
+
+\begin{definition}\label{def:rdz}
+A family $x\in X_r$ is a \emph{decomposition of zero} if $\Phi(x)=0$. It is
+\emph{regular} if $\cT(x)=V$, that is, if $d\Phi_x$ is surjective. A
+\emph{regular decomposition of zero} of length $r$ is a family with both
+properties.
+\end{definition}
+
+The terminology is that of~\cite{BM}, where families are called tuples and
+decompositions of zero cancellations. The following subspaces carry all
+dimension counts of this paper. The \emph{pair spans} of $x$ are
+\[
+  \cS_1(x)=\spn{v_t\ot w_t}\subseteq K^b\ot K^c,\qquad
+  \cS_2(x)=\spn{u_t\ot w_t}\subseteq K^a\ot K^c,\qquad
+  \cS_3(x)=\spn{u_t\ot v_t}\subseteq K^a\ot K^b,
+\]
+where $t$ runs from $1$ to $r$, and $s_i(x)=\dim\cS_i(x)$. The \emph{term
+span} is $\cZ(x)=\spn{u_t\ot v_t\ot w_t}\subseteq V$. By \eqref{eq:tangent},
+$\cT_1(x)=K^a\ot\cS_1(x)$ up to the order of the factors, so
+\begin{equation}\label{eq:modedim}
+  \dim\cT_1(x)=a\,s_1(x),\qquad\dim\cT_2(x)=b\,s_2(x),\qquad
+  \dim\cT_3(x)=c\,s_3(x).
+\end{equation}
+
+\begin{lemma}[Three counts]\label{lem:counts}
+Let $x=(u_t,v_t,w_t)_{t=1}^r$ be a family in format $(a,b,c)$.
+\begin{enumerate}
+\item[\textup{(i)}] If $x$ is regular, then
+  $abc+2\dim\cZ(x)\le a\,s_1(x)+b\,s_2(x)+c\,s_3(x)$.
+\item[\textup{(ii)}] If $\Phi(x)=0$, then
+  $s_1(x)+\dim\spn{u_1,\dots,u_r}\le r$, and likewise
+  $s_2(x)+\dim\spn{v_1,\dots,v_r}\le r$ and
+  $s_3(x)+\dim\spn{w_1,\dots,w_r}\le r$.
+\item[\textup{(iii)}] If no factor of $x$ is zero, then
+  $\dim\cZ(x)\ge\max\{s_1(x),s_2(x),s_3(x)\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Each term $u_t\ot v_t\ot w_t$ lies in all three spaces $\cT_i(x)$, so
+$\cZ(x)\subseteq\cT_1(x)\cap\cT_2(x)\cap\cT_3(x)$. Two applications of the
+dimension formula for a sum of two subspaces give
+\[
+  \dim\cT(x)\le\dim\cT_1(x)+\dim\cT_2(x)+\dim\cT_3(x)
+  -\dim\bigl(\cT_1(x)\cap\cT_2(x)\bigr)
+  -\dim\bigl((\cT_1(x)+\cT_2(x))\cap\cT_3(x)\bigr),
+\]
+and both intersections contain $\cZ(x)$. The claim follows from
+\eqref{eq:modedim} and $\dim\cT(x)=abc$.
+
+(ii) Let $M$ be the $r\times a$ matrix with rows $u_t$ and let $N$ be the
+$r\times bc$ matrix with rows $v_t\ot w_t$. The identity $\Phi(x)=0$ says
+$M^{\mathsf T}N=0$. Hence the column space of $N$ lies in the kernel of
+$M^{\mathsf T}$, which has dimension $r-\rk M$, and
+$s_1(x)=\rk N\le r-\rk M$. The other two inequalities follow by symmetry.
+
+(iii) Choose indices $t_1,\dots,t_s$, $s=s_1(x)$, for which the tensors
+$v_{t_j}\ot w_{t_j}$ are linearly independent. If
+$\sum_j\gamma_j\,u_{t_j}\ot v_{t_j}\ot w_{t_j}=0$, then
+$\gamma_ju_{t_j}=0$ for every $j$ by this independence, and
+$\gamma_j=0$ because $u_{t_j}\ne0$. Thus $\dim\cZ(x)\ge s_1(x)$, and the
+same argument applies to $s_2$ and $s_3$.
+\end{proof}
+
+\subsection{From a regular decomposition of zero to the maximal rank}
+
+\begin{theorem}[Submersion criterion {\cite[Corollary~2.2]{BM}}]\label{thm:submersion}
+Let $K=\RR$ or $K=\CC$. If $K^a\ot K^b\ot K^c$ has a regular decomposition
+of zero of length $r$, then $\MaxR_K(a,b,c)\le r$.
+\end{theorem}
+
+\begin{proof}
+The map $\Phi$ is polynomial, hence continuously differentiable, and its
+derivative at $x$ is the map $d\Phi_x$ of \eqref{eq:differential}. Let $x$
+be a regular decomposition of zero. Since $d\Phi_x$ is surjective, the
+submersion form of the inverse function theorem shows that $\Phi(X_r)$
+contains a ball $\{T:\norm T<\delta\}$ around $\Phi(x)=0$. Let $T\in V$ be
+arbitrary and choose $\gamma\in K$, $\gamma\ne0$, with
+$\abs\gamma\,\norm T<\delta$. Then $\gamma T=\Phi(x')$ for some
+$x'=(u'_t,v'_t,w'_t)_t$, and
+$T=\sum_t(\gamma^{-1}u'_t)\ot v'_t\ot w'_t$ has rank at most $r$.
+\end{proof}
+
+The proof uses only that $K$ is a complete nontrivially normed field, and
+the formalized statement has this generality. The criterion does not
+require nonzero factors. Allowing zero factors yields a degenerate regular
+decomposition of zero of length $\min\{ab,ac,bc\}$, which reproduces the
+trivial bound for the maximal rank (Proposition~\ref{prop:trivial}).
+
+A general real closed field carries no inverse function theorem. Bounds
+for the maximal rank nevertheless pass between real closed fields.
+
+\begin{proposition}[Transfer]\label{prop:transfer}
+Let $R_1$ and $R_2$ be real closed fields and let $a,b,c,r$ be natural
+numbers. Then $\MaxR_{R_1}(a,b,c)\le r$ if and only if
+$\MaxR_{R_2}(a,b,c)\le r$.
+\end{proposition}
+
+\begin{proof}
+For fixed $a,b,c,r$ the assertion $\MaxR_R(a,b,c)\le r$ is the sentence
+\[
+  \forall\,(T_{ijk})\ \ \exists\,(u_{ti}),(v_{tj}),(w_{tk})\ \
+  \bigwedge_{i,j,k}\ T_{ijk}=\sum_{t=1}^r u_{ti}\,v_{tj}\,w_{tk}
+\]
+in the first-order language of rings, without parameters. By Tarski's
+theorem any two real closed fields satisfy the same sentences of this
+language~\cite{Tarski,BCR}.
+\end{proof}
+
+\begin{corollary}\label{cor:fields}
+If $\RR^a\ot\RR^b\ot\RR^c$ has a regular decomposition of zero of length
+$r$, then $\MaxR_K(a,b,c)\le r$ for $K=\RR$, for $K=\CC$, and for every real
+closed field $K$.
+\end{corollary}
+
+\begin{proof}
+For $K=\RR$ this is Theorem~\ref{thm:submersion}. A real family $x$ is
+also a complex family. Its complex tangent space is the complexification
+of the real one by \eqref{eq:tangent}, so $x$ is a regular decomposition of
+zero over $\CC$, and Theorem~\ref{thm:submersion} applies again. For a real
+closed field use Proposition~\ref{prop:transfer} with $R_1=\RR$.
+\end{proof}
+
+Figure~\ref{fig:pipeline} shows how the upper bounds of this paper are
+obtained from Corollary~\ref{cor:fields}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzcd}[column sep=4.4em, row sep=3.0em]
+  I,\ J,\ J'\subset\ZZ/nm
+    \arrow[dr, "{\text{Theorem~\ref{thm:dihedral}}}"]
+  & &[1.6em] \MaxR_R\le r\\
+  (x_0,R)\ \text{rational}
+    \arrow[r, "{\text{Theorem~\ref{thm:krawczyk}}}"]
+  & \Phi(x)=0,\ \cT(x)=V_{\RR}
+    \arrow[r, "{\text{Theorem~\ref{thm:submersion}}}"]
+    \arrow[d, "{\ot_{\RR}\CC}"']
+  & \MaxR_{\RR}\le r
+    \arrow[u, "{\text{Proposition~\ref{prop:transfer}}}"]\\
+  \text{integer seed},\ JR\equiv I\ (\mathrm{mod}\ 3)
+    \arrow[ur, "{\text{Proposition~\ref{prop:amplification}}}"']
+  & \Phi(x)=0,\ \cT(x)=V_{\CC}
+    \arrow[r, "{\text{Theorem~\ref{thm:submersion}}}"]
+  & \MaxR_{\CC}\le r
+\end{tikzcd}
+\caption{The three sources of regular decompositions of zero in this paper
+and the passage to bounds for the maximal rank. The cyclic family is given
+in closed form by sets of frequencies, the certified families exist near a
+rational point $x_0$ by a Krawczyk test with right inverse $R$, and the
+amplified families are Kronecker products of an integer seed with a
+cancellation in a split algebra. The Krawczyk test in the middle row
+certifies the existence of the zero analytically, and each passage from a
+regular decomposition of zero to a bound over $\RR$ or $\CC$ invokes the
+analytic submersion criterion (Theorem~\ref{thm:submersion}). The
+remaining steps are algebraic: extension of scalars for the complex case,
+and the first-order transfer principle for a real closed field $R$ in the
+upper right corner. Here
+$V_{\RR}$ and $V_{\CC}$ are the real and the complex tensor space of the
+format $(a,b,c)$, to which all bounds refer.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{The universal lower bound}\label{sec:lower}
+
+We first treat families without zero factors in which every mode spans.
+
+\begin{proposition}[Interior case]\label{prop:interior}
+Let $a,b,c\ge2$ and let $x=(u_t,v_t,w_t)_{t=1}^r$ be a regular
+decomposition of zero in $K^a\ot K^b\ot K^c$ without zero factors, such
+that the $u_t$ span $K^a$, the $v_t$ span $K^b$ and the $w_t$ span $K^c$.
+Then
+\[
+  (a+b+c-2)\,r\;\ge\;abc+a^2+b^2+c^2-2\min\{a,b,c\}.
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:counts}\,(ii) and the spanning hypothesis,
+$s_1\le r-a$, $s_2\le r-b$ and $s_3\le r-c$, where $s_i=s_i(x)$. The bound
+is symmetric in the three modes, so assume $a=\min\{a,b,c\}$. Parts (i)
+and (iii) of the lemma give $abc+2s_1\le as_1+bs_2+cs_3$. As $a\ge2$,
+\[
+  abc\le(a-2)s_1+bs_2+cs_3\le(a-2)(r-a)+b(r-b)+c(r-c),
+\]
+which is the assertion.
+\end{proof}
+
+A regular decomposition of zero may have zero factors, and the interior
+terms need not span. Both defects have a price, which the proof of
+Theorem~\ref{thm:lower} computes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Let $x=(u_t,v_t,w_t)_{t=1}^r$ be a regular decomposition of zero with
+$r<ab$. We prove the second inequality in \eqref{eq:lower}. Divide the
+index set into
+\begin{align*}
+  I&=\{t:u_t\ne0,\ v_t\ne0,\ w_t\ne0\}, & J_1&=\{t:u_t=0\},\\
+  J_2&=\{t:u_t\ne0,\ v_t=0\}, & J_3&=\{t:u_t\ne0,\ v_t\ne0,\ w_t=0\},
+\end{align*}
+of sizes $q,r_1,r_2,r_3$ with $q+r_1+r_2+r_3=r$. Let $y$ be the family of
+the terms with index in $I$. The other terms are zero tensors, so
+$\Phi(y)=\Phi(x)=0$ and $\cZ(y)=\cZ(x)$. Let $A$, $B$, $C$ be the
+dimensions of the spans of the first, second and third factors of $y$, and
+put $s_i=s_i(y)$ and $z=\dim\cZ(y)$.
+
+\emph{Step 1: counts for $y$.} By Lemma~\ref{lem:counts}\,(ii) and (iii),
+\begin{equation}\label{eq:step1}
+  s_1+A\le q,\qquad s_2+B\le q,\qquad s_3+C\le q,\qquad s_1\le z .
+\end{equation}
+
+\emph{Step 2: a count for $x$.} A product $v_t\ot w_t$ with $t\notin I$ is
+nonzero only if $t\in J_1$, a product $u_t\ot w_t$ with $t\notin I$ only if
+$t\in J_2$, and a product $u_t\ot v_t$ with $t\notin I$ only if $t\in J_3$.
+Hence $s_i(x)\le s_i+r_i$, and Lemma~\ref{lem:counts}\,(i) gives
+\begin{equation}\label{eq:step2}
+  abc+2z\le a(s_1+r_1)+b(s_2+r_2)+c(s_3+r_3).
+\end{equation}
+If $I$ were empty, then $s_i=0$ and \eqref{eq:step2} would give
+$abc\le ar_1+br_2+cr_3\le cr<abc$. So $q\ge1$ and $A,B,C\ge1$.
+
+\emph{Step 3: the price of a deficient mode.} We claim that
+\begin{equation}\label{eq:step3}
+  a(a-A)\le(a-1)(r_2+r_3),\qquad
+  b(b-B)\le(b-1)(r_1+r_3),\qquad
+  c(c-C)\le(c-1)(r_1+r_2).
+\end{equation}
+For the first inequality let $d=a-A$ and assume $d\ge1$; then $d\le a-1$.
+Choose a surjective linear map $\pi\colon K^a\to K^d$ whose kernel is the
+span of the first factors of $y$, and let $x'=(\pi u_t,v_t,w_t)_t$, a
+family in format $(d,b,c)$. Its tangent space is the image of $\cT(x)$
+under $\pi\ot1\ot1$, so $x'$ is regular. Since $\pi u_t=0$ for
+$t\in I\cup J_1$, a product $\pi u_t\ot w_t$ is nonzero only for $t\in J_2$
+and a product $\pi u_t\ot v_t$ only for $t\in J_3$, while
+$\cS_1(x')=\cS_1(x)$. Lemma~\ref{lem:counts}\,(i) for $x'$, without the
+term span, gives
+\[
+  dbc\le d(s_1+r_1)+br_2+cr_3 .
+\]
+By \eqref{eq:step1}, $s_1+r_1\le q-A+r_1=r-a+d-P$ with $P=r_2+r_3$, and
+$b\le c$. Therefore
+\[
+  d\,g\le(c-d)\,P,\qquad g:=bc-r+a-d .
+\]
+From $r\le ab-1$ we get $g\ge b(c-a)+a-d+1>0$ and
+\[
+  (a-1)g-a(c-d)\;\ge\;(ab-a-b)(c-a)+d-1\;\ge\;0,
+\]
+because $ab-a-b=(a-1)(b-1)-1\ge0$. Multiplying $dg\le(c-d)P$ by $a$ gives
+$adg\le(a-1)gP$, and division by $g$ gives the first inequality of
+\eqref{eq:step3}. The second is proved in the same way with the first two
+modes exchanged: for $d=b-B\ge1$ one obtains $dg\le(c-d)P$ with
+$P=r_1+r_3$ and $g=ac-r+b-d\ge a(c-b)+b-d+1$, and
+$(b-1)g-b(c-d)\ge(ab-a-b)(c-b)+d-1\ge0$. For the third, $d=c-C\ge1$ leads
+to $dg\le(b-d)P$ with $P=r_1+r_2$ and $g=ab-r+c-d\ge c-d+1$, and
+$(c-1)g-c(b-d)\ge c(c-b)+d-1\ge0$.
+
+\emph{Step 4: conclusion.} The sum of the three inequalities
+\eqref{eq:step3} is
+\begin{equation}\label{eq:step4}
+  a(a-A)+b(b-B)+c(c-C)+ar_1+br_2+cr_3\le(a+b+c-2)(r-q).
+\end{equation}
+By \eqref{eq:step2} and $z\ge s_1$, then by \eqref{eq:step1},
+\begin{align*}
+  abc&\le(a-2)s_1+bs_2+cs_3+ar_1+br_2+cr_3\\
+     &\le(a-2)(q-A)+b(q-B)+c(q-C)+ar_1+br_2+cr_3\\
+     &\le(a+b+c-2)\,q-a^2-b^2-c^2+2a
+        +a(a-A)+b(b-B)+c(c-C)+ar_1+br_2+cr_3 ,
+\end{align*}
+where the last step uses $(a-2)(q-A)=(a-2)q-a^2+2a+(a-2)(a-A)$ and
+$(a-2)(a-A)\le a(a-A)$. Together with \eqref{eq:step4} this is
+$abc\le(a+b+c-2)\,r-a^2-b^2-c^2+2a$.
+
+\emph{The cubic case.} Let $a=b=c=n$. The second alternative of
+\eqref{eq:lower} reads $(3n-2)r\ge n^3+n(3n-2)$, that is
+$r\ge n+n^3/(3n-2)$. The first alternative $r\ge n^2$ implies the same
+bound, because
+$(n^2-n)(3n-2)-n^3=n(2n-1)(n-2)\ge0$. As $r$ is an integer,
+\eqref{eq:floor} follows.
+\end{proof}
+
+\begin{proposition}[Degenerate decompositions]\label{prop:trivial}
+For every field $K$ and every format $(a,b,c)$ there is a regular
+decomposition of zero of length $ab$ in $K^a\ot K^b\ot K^c$.
+\end{proposition}
+
+\begin{proof}
+Take the $ab$ terms $(e_i,e_j,0)$, $1\le i\le a$, $1\le j\le b$. Each term
+is zero, and $\cT_3(x)=\sum_{i,j}e_i\ot e_j\ot K^c=V$.
+\end{proof}
+
+By symmetry the lengths $ac$ and $bc$ occur as well. This is why
+\eqref{eq:lower} has two alternatives: in format $(2,2,3)$ the second
+inequality would require $r\ge5$, while Proposition~\ref{prop:trivial}
+gives length $4$.
+
+\begin{corollary}\label{cor:five}
+Over every field, a decomposition of zero of length at most $14$ in
+$K^5\ot K^5\ot K^5$ is not regular.
+\end{corollary}
+
+\begin{proof}
+$\lb(5)=5+\lceil125/13\rceil=15$.
+\end{proof}
+
+\begin{remark}[paper proof]\label{rem:small}
+The values $\lb(2),\dots,\lb(6)$ are $4,7,11,15,20$, and the classical
+bound \eqref{eq:classical} gives $3,6,10,15,21$. Regular decompositions of
+zero can therefore improve \eqref{eq:classical} only for $n\ge6$. For
+$n=2$ the lower bound is attained: Theorem~\ref{thm:dihedral} gives a
+regular decomposition of zero of length $2\,m(2)=4=\lb(2)$. For $n=4$ and
+$n=5$ Theorems~\ref{thm:lower} and~\ref{thm:dihedral} leave the ranges
+$11$ to $12$ and $15$ to $20$ for the shortest length.
+\end{remark}
+
+\section{Certified regular decompositions of zero}\label{sec:records}
+
+\subsection{A quantitative existence theorem}
+
+The upper bounds of Theorem~\ref{thm:records} assert that the polynomial
+system $\Phi(x)=0$ has a real zero with surjective Jacobian near an
+explicit rational point. They rest on a quantitative form of the
+Newton--Kantorovich--Krawczyk principle~\cite{Krawczyk,Rump} for
+underdetermined systems. Vectors carry the supremum norm
+$\norm x=\max_i\abs{x_i}$ and matrices the induced norm
+$\norm A=\max_i\sum_j\abs{A_{ij}}$.
+
+\begin{theorem}[Krawczyk test with a right inverse]\label{thm:krawczyk}
+Let $F\colon\RR^M\to\RR^N$ be continuously differentiable with Jacobian
+matrix $J(x)$. Let $x_0\in\RR^M$, let $R$ be an $M\times N$ matrix, and let
+$\eps,\alpha,\nu,C_1,C_2\ge0$ and $\rho>0$ be such that
+\begin{enumerate}
+\item[\textup{(i)}] $\norm{F(x_0)}\le\eps$, \quad
+  $\norm{I-J(x_0)R}\le\alpha$, \quad $\norm R\le\nu$;
+\item[\textup{(ii)}] $\norm{J(x_0+\Delta)-J(x_0)}\le C_1\norm\Delta+C_2\norm\Delta^2$
+  whenever $\norm\Delta\le\nu\rho$;
+\item[\textup{(iii)}] $\theta:=\alpha+C_1\nu^2\rho+C_2\nu^3\rho^2<1$ and
+  $\eps\le(1-\theta)\rho$.
+\end{enumerate}
+Then there is $y\in\RR^N$ with $\norm y\le\rho$ and $F(x_0+Ry)=0$. Moreover
+the Jacobian $J(x_0+Ry)$ is surjective.
+\end{theorem}
+
+\begin{proof}
+Let $\mathsf B=\{y\in\RR^N:\norm y\le\rho\}$ and define
+$g\colon\mathsf B\to\RR^N$ by $g(y)=y-F(x_0+Ry)$. Fixed points of $g$ are
+the zeros sought. For $y\in\mathsf B$ put $\Delta=Ry$, so that
+$\norm\Delta\le\nu\rho$. The derivative of $g$ at $y$ is
+\[
+  Dg(y)=I-J(x_0+\Delta)R=\bigl(I-J(x_0)R\bigr)-\bigl(J(x_0+\Delta)-J(x_0)\bigr)R ,
+\]
+and by \textup{(i)} and \textup{(ii)}
+\[
+  \norm{Dg(y)}\;\le\;\alpha+\bigl(C_1\nu\rho+C_2\nu^2\rho^2\bigr)\nu\;=\;\theta .
+\]
+The ball $\mathsf B$ is convex, so the mean value inequality shows that $g$
+is $\theta$-Lipschitz on $\mathsf B$. Since $g(0)=-F(x_0)$,
+\[
+  \norm{g(y)}\;\le\;\norm{g(0)}+\theta\norm y\;\le\;(1-\theta)\rho+\theta\rho\;=\;\rho
+  \qquad(y\in\mathsf B),
+\]
+by \textup{(iii)}. Thus $g$ maps the complete metric space $\mathsf B$ into
+itself and is a contraction, and the Banach fixed point theorem gives
+$y\in\mathsf B$ with $g(y)=y$, that is, $F(x_0+Ry)=0$. At this point
+$\norm{I-J(x_0+Ry)R}\le\theta<1$, so $J(x_0+Ry)R$ is invertible by the
+Neumann series, and $J(x_0+Ry)$ is surjective.
+\end{proof}
+
+For the addition map the Lipschitz condition \textup{(ii)} holds with
+explicit constants. Identify $X_r$ with $\RR^M$, $M=r(a+b+c)$, and $V$ with
+$\RR^N$, $N=abc$, and let $J(x)$ be the Jacobian matrix of $\Phi$.
+
+\begin{lemma}[Lipschitz bound]\label{lem:lipschitz}
+For $x=(u_t,v_t,w_t)_{t=1}^r\in X_r$ put
+\[
+  C_1(x)=2\Bigl(\max_i\sum_t\abs{u_{ti}}+\max_j\sum_t\abs{v_{tj}}
+  +\max_k\sum_t\abs{w_{tk}}\Bigr).
+\]
+Then $\norm{J(x+\Delta)-J(x)}\le C_1(x)\norm\Delta+3r\norm\Delta^2$ for all
+$\Delta\in X_r$.
+\end{lemma}
+
+\begin{proof}
+The row of $J(x)$ belonging to the coordinate $(i,j,k)$ has the entries
+$v_{tj}w_{tk}$, $u_{ti}w_{tk}$ and $u_{ti}v_{tj}$, $1\le t\le r$, in the
+columns of $u_{ti}$, $v_{tj}$ and $w_{tk}$, and zeros elsewhere. Write
+$\Delta=(\dot u_t,\dot v_t,\dot w_t)_t$ and $\delta=\norm\Delta$. Then
+\[
+  \abs{(v_{tj}+\dot v_{tj})(w_{tk}+\dot w_{tk})-v_{tj}w_{tk}}
+  \le\delta\bigl(\abs{v_{tj}}+\abs{w_{tk}}\bigr)+\delta^2 ,
+\]
+and similarly for the other two kinds of entries. Summing over $t$ and
+over the three kinds bounds the sum of the moduli of the entries in the
+row by
+$2\delta\bigl(\sum_t\abs{u_{ti}}+\sum_t\abs{v_{tj}}+\sum_t\abs{w_{tk}}\bigr)
++3r\delta^2$.
+\end{proof}
+
+\begin{proposition}[Certificates]\label{prop:cert}
+Let $x_0\in X_r$ be a real family in format $(a,b,c)$, let $R$ be a real
+$M\times N$ matrix, and let $\eps,\alpha,\nu\ge0$, $C_1\ge C_1(x_0)$ and
+$\rho>0$ satisfy
+\[
+  \norm{\Phi(x_0)}\le\eps,\qquad\norm{I-J(x_0)R}\le\alpha,\qquad
+  \norm R\le\nu,
+\]
+\[
+  \theta:=\alpha+C_1\nu^2\rho+3r\nu^3\rho^2<1,\qquad\eps\le(1-\theta)\rho .
+\]
+Then $\RR^a\ot\RR^b\ot\RR^c$ has a regular decomposition of zero of length
+$r$, and $\MaxR_K(a,b,c)\le r$ for $K=\RR$, $K=\CC$ and every real closed
+field $K$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:lipschitz}, Theorem~\ref{thm:krawczyk} applies to
+$F=\Phi$ with $C_2=3r$. It gives a real family $x=x_0+Ry$ with $\Phi(x)=0$
+and surjective differential. Corollary~\ref{cor:fields} gives the bounds.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:records}}
+
+For each of the five formats we give a certificate in the sense of
+Proposition~\ref{prop:cert}. The centre $x_0$ has coordinates in
+$10^{-12}\ZZ$ of modulus at most $1$, so that $C_1(x_0)\le6r$ and one may
+take $C_1=6r$. The matrix $R$ has entries in $D^{-1}\ZZ$ with $D=1000$ for
+the format $(8,8,8)$ and $D=2000$ otherwise, and $\rho=10^{-11}$ in all
+cases. Table~\ref{tab:certs} lists the remaining parameters. After
+multiplication by a common denominator the three inequalities for
+$\norm{\Phi(x_0)}$, $\norm{I-J(x_0)R}$ and $\norm R$ compare integers: the
+first bounds $N$ cubic forms in the integer coordinates of $10^{12}x_0$,
+and the second bounds the $N$ row sums of an $N\times N$ integer matrix.
+They are verified by exact integer arithmetic. The inequalities
+$\theta<1$ and $\eps\le(1-\theta)\rho$ involve only the numbers in the
+table. \qed
+
+\begin{table}[htb]
+\centering
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+format & $r$ & $N\times M$ & $\eps$ & $\alpha$ & $\nu$ & $C_1$ & $\theta$\\
+\midrule
+$(8,8,8)$ & $35$ & $512\times840$ & $1.4\cdot10^{-12}$ & $0.23$ & $986$ & $210$ & $0.2321$\\
+$(8,8,9)$ & $37$ & $576\times925$ & $1.3\cdot10^{-12}$ & $0.13$ & $1144$ & $222$ & $0.1330$\\
+$(8,9,9)$ & $39$ & $648\times1014$ & $1.1\cdot10^{-12}$ & $0.13$ & $1612$ & $234$ & $0.1361$\\
+$(9,9,9)$ & $42$ & $729\times1134$ & $1.5\cdot10^{-12}$ & $0.17$ & $2653$ & $252$ & $0.1878$\\
+$(10,10,10)$ & $49$ & $1000\times1470$ & $1.2\cdot10^{-12}$ & $0.19$ & $703$ & $294$ & $0.1915$\\
+\bottomrule
+\end{tabular}
+\caption{The certificates for Theorem~\ref{thm:records}: the number of
+terms $r$, the numbers of equations $N=abc$ and of unknowns $M=r(a+b+c)$,
+and the verified rational bounds of Proposition~\ref{prop:cert}. In all
+rows $\rho=10^{-11}$ and $C_2=3r$. The value of $\theta$ is rounded
+upwards.}
+\label{tab:certs}
+\end{table}
+
+The centres were located by numerical minimization of $\norm{\Phi(x)}^2$
+over families whose three factor matrices are equal-norm tight frames. In
+our experiments this restriction keeps the iteration away from points at
+which a factor vanishes or a mode fails to span. The two conditions differ
+in status. A family of length $r<\min\{ab,ac,bc\}$ in which the factors of
+some mode fail to span is not regular (paper proof): if the first factors
+lie in a proper subspace of $K^a$, compose them with a surjective linear
+map $\pi\colon K^a\to K^d$, $d\ge1$, that vanishes on this subspace, as in
+Step~3 of the proof of Theorem~\ref{thm:lower}. A regular family would
+give a regular family $(0,v_t,w_t)_t$ in format $(d,b,c)$, whose tangent
+space $K^d\ot\cS_1(x)$ has dimension at most $dr<dbc$; the other modes are
+symmetric. The five lengths of Theorem~\ref{thm:records} are below this
+threshold. A
+vanishing factor is a different condition, which this argument does not
+exclude. That the points with a zero factor encountered in our experiments
+were not regular is a numerical observation about the tested points only.
+The matrix $R$ is a rounded pseudo-inverse of $J(x_0)$. Neither step
+enters the proof: the certificate is checked from the data $(x_0,R)$
+alone.
+
+\subsection{Dimensions eleven to fourteen}
+
+The same test succeeds in the next four cubic formats, at lengths again
+equal to $\lb(n)+3$. These certificates are not part of the formal
+development.
+
+\begin{proposition}[exact rational computation]\label{prop:qrecords}
+Let $K$ be $\RR$, $\CC$, or any real closed field. Then
+\begin{gather*}
+  \MaxR_K(11,11,11)\le57,\qquad
+  \MaxR_K(12,12,12)\le66,\\
+  \MaxR_K(13,13,13)\le76,\qquad
+  \MaxR_K(14,14,14)\le86 .
+\end{gather*}
+\end{proposition}
+
+\begin{proof}
+Proposition~\ref{prop:cert} is applied with centres in $10^{-12}\ZZ$,
+right inverses with entries in $10^{-6}\ZZ$, $\rho=10^{-11}$, and the
+constant $C_1=C_1(x_0)$ evaluated exactly. Table~\ref{tab:qcerts} lists
+the bounds, all of which were evaluated in exact rational arithmetic. The
+four rational centres are archived in the companion repository, with a
+standalone script that recomputes a right inverse for each centre and
+verifies every inequality of Proposition~\ref{prop:cert} in exact rational
+arithmetic.
+\end{proof}
+
+\begin{table}[htb]
+\centering
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+format & $r$ & $N\times M$ & $\eps$ & $\alpha$ & $\nu$ & $C_1$ & $\theta$\\
+\midrule
+$(11,11,11)$ & $57$ & $1331\times1881$ & $1.15\cdot10^{-12}$ & $4.82\cdot10^{-4}$ & $525.96$ & $88.66$ & $7.27\cdot10^{-4}$\\
+$(12,12,12)$ & $66$ & $1728\times2376$ & $1.16\cdot10^{-12}$ & $6.09\cdot10^{-4}$ & $500.70$ & $98.50$ & $8.56\cdot10^{-4}$\\
+$(13,13,13)$ & $76$ & $2197\times2964$ & $1.26\cdot10^{-12}$ & $7.94\cdot10^{-4}$ & $1092.91$ & $106.03$ & $2.06\cdot10^{-3}$\\
+$(14,14,14)$ & $86$ & $2744\times3612$ & $1.43\cdot10^{-12}$ & $9.54\cdot10^{-4}$ & $872.51$ & $118.86$ & $1.86\cdot10^{-3}$\\
+\bottomrule
+\end{tabular}
+\caption{The certificates for Proposition~\ref{prop:qrecords}, in the
+notation of Table~\ref{tab:certs}, with $\rho=10^{-11}$ and $C_2=3r$. All
+values are exact rational numbers, rounded upwards for display. These
+certificates are exact rational computations and are not formalized.}
+\label{tab:qcerts}
+\end{table}
+
+Regular decompositions of zero can also be required to be symmetric. A
+family is \emph{cyclically symmetric} if with each term $(u,v,w)$ it
+contains the terms $(v,w,u)$ and $(w,u,v)$; this presupposes $a=b=c$.
+
+\begin{proposition}[exact rational computation]\label{prop:cyclic}
+There are cyclically symmetric real regular decompositions of zero in
+format $(n,n,n)$ of length $r$ for
+\[
+  (n,r)=(4,16),\ (5,21),\ (6,26),\ (7,29),\ (8,35),\ (9,42),\ (10,50).
+\]
+\end{proposition}
+
+\begin{proof}
+We use cyclic families formed from $q$ free triples and $f$ fixed
+triples, where $r=3q+f$ and $0\le f\le2$: a free triple $(u,v,w)$
+contributes its three cyclic rotations, and a fixed triple is a term of
+the form $(u,u,u)$. The sum of such a family is invariant under the cyclic
+permutation of the three factors, so $\Phi$ restricts to a map into the invariant tensors, a
+space of dimension $(n^3+2n)/3$. The contraction argument of
+Theorem~\ref{thm:krawczyk} is applied to a square subsystem of this
+restricted map, with centres in $2^{-40}\ZZ$ and radius $10^{-7}$; the
+resulting contraction constants are at most $0.31$. Regularity in the
+unrestricted sense is certified separately: an $n^3\times n^3$ minor of
+the full Jacobian has an approximate inverse $G$ with
+$\norm{I-J_0G}+\Delta\norm G<1$, where $J_0$ is the minor at the centre and
+$\Delta$ bounds its variation on the certified cube, so the minor is
+invertible at the zero. The seven rational centres and the pivot lists of
+the two square systems are archived in the companion repository, and the
+same script verifies both steps in exact rational arithmetic.
+\end{proof}
+
+For $n=7,8,9$ the cyclically symmetric lengths coincide with $\lb(n)+3$.
+
+\begin{remark}[The constant gap; exact computation and numerical
+observations]\label{rem:gap}
+In each of the ten formats of Theorem~\ref{thm:records},
+Proposition~\ref{prop:qrecords} and Proposition~\ref{prop:cyclic} with
+$n=7$, the certified length is the lower bound of
+Theorem~\ref{thm:lower} plus three; this is exact arithmetic. That the
+search of this section produced no certified regular decomposition of zero
+at a shorter length is an empirical observation and not a statement of
+minimality. Numerical families with full numerical Jacobian rank at
+lengths $18=\lb(5)+3$ and $23=\lb(6)+3$ fit the same pattern but are not
+certified. We do not know whether shorter regular
+decompositions of zero exist in these formats; see
+Problem~\ref{prob:gap}.
+\end{remark}
+
+\section{Amplification}\label{sec:amplify}
+
+\subsection{Kronecker products of families}
+
+Let $x=(u_t,v_t,w_t)_{t=1}^r$ be a family in format $(a,b,c)$ and
+$y=(u'_s,v'_s,w'_s)_{s=1}^q$ a family in format $(a',b',c')$. Their
+\emph{Kronecker product} $x\kr y$ is the family of length $rq$ in format
+$(aa',bb',cc')$ with the terms
+\[
+  (u_t\ot u'_s,\ v_t\ot v'_s,\ w_t\ot w'_s),\qquad 1\le t\le r,\ 1\le s\le q .
+\]
+Let $V=K^a\ot K^b\ot K^c$ and $V'=K^{a'}\ot K^{b'}\ot K^{c'}$, and identify
+the ambient space of $x\kr y$ with $V\ot V'$ by regrouping the factors.
+From \eqref{eq:tangent},
+\begin{equation}\label{eq:kron}
+  \Phi(x\kr y)=\Phi(x)\ot\Phi(y),\qquad
+  \cT_i(x\kr y)=\cT_i(x)\ot\cT_i(y)\quad(i=1,2,3).
+\end{equation}
+In particular, if all three pair spans of $y$ are full, then
+$\cT_i(y)=V'$ for every $i$ and $\cT(x\kr y)=\cT(x)\ot V'$.
+
+\begin{lemma}[Spanning cancellation {\cite[Lemma~3.1]{BM}}]\label{lem:cancellation}
+Let $K$ be a field of characteristic zero and $k\ge1$. There is a
+decomposition of zero $y_k$ of length $k^2+k$ in $K^k\ot K^k\ot K^k$ whose
+three pair spans are $K^k\ot K^k$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal A=K^k$ with coordinatewise multiplication, with coordinate
+basis $e_1,\dots,e_k$ and dual basis $\epsilon_1,\dots,\epsilon_k$. The
+vectors $g_i=(1^i,2^i,\dots,k^i)$, $0\le i<k$, form a basis of $\mathcal A$
+by Vandermonde's determinant, and all their coordinates are nonzero. Let
+$g_0^*,\dots,g_{k-1}^*$ be the dual basis. The multiplication tensor of
+$\mathcal A$ has the two expressions
+\[
+  \sum_{i,j=0}^{k-1}g_i^*\ot g_j^*\ot g_ig_j
+  =\sum_{l=1}^k\epsilon_l\ot\epsilon_l\ot e_l ,
+\]
+and their difference is a decomposition of zero of length $k^2+k$ in
+$\mathcal A^*\ot\mathcal A^*\ot\mathcal A$. The tensors $g_i^*\ot g_j^*$
+are a basis of $\mathcal A^*\ot\mathcal A^*$. For fixed $i$, multiplication
+by $g_i$ is invertible, so the products $g_ig_j$, $0\le j<k$, are a basis
+of $\mathcal A$ and the tensors $g_i^*\ot g_ig_j$ are a basis of
+$\spn{g_i^*}\ot\mathcal A$; as $i$ varies these summands give a basis of
+$\mathcal A^*\ot\mathcal A$. The third pair is treated in the same way.
+\end{proof}
+
+\begin{proposition}[Amplification {\cite[Proposition~3.2]{BM}}]\label{prop:amplification}
+Let $x$ be a regular family of length $r$ in $\RR^a\ot\RR^b\ot\RR^c$, not
+necessarily a decomposition of zero, and let $k\ge1$. Then $x\kr y_k$ is a
+regular decomposition of zero of length $r(k^2+k)$ in format $(ka,kb,kc)$,
+and
+\[
+  \MaxR_K(ka,kb,kc)\le r\,(k^2+k)
+\]
+for $K=\RR$, $K=\CC$ and every real closed field $K$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:kron}, $\Phi(x\kr y_k)=\Phi(x)\ot\Phi(y_k)=0$ and
+$\cT(x\kr y_k)=\cT(x)\ot V'=V\ot V'$, where Lemma~\ref{lem:cancellation}
+supplies the full pair spans. Corollary~\ref{cor:fields} gives the bounds.
+\end{proof}
+
+\subsection{An integer seed in format \texorpdfstring{$(6,6,6)$}{(6,6,6)}}
+
+To apply Proposition~\ref{prop:amplification} one needs a regular family
+with few terms. Since $\dim(K^a\ot v\ot w+u\ot K^b\ot w+u\ot v\ot K^c)
+\le a+b+c-2$, a regular family in format $(6,6,6)$ has at least
+$\lceil216/16\rceil=14$ terms. Regularity of an integer family can be
+certified modulo a prime.
+
+\begin{lemma}[Right inverse modulo a prime]\label{lem:modp}
+Let $J$ be an $N\times M$ and $R$ an $M\times N$ integer matrix, and let $p$
+be a prime such that $JR\equiv I\pmod p$. Then $J$ has rank $N$ over
+$\QQ$, and the linear map $\RR^M\to\RR^N$ defined by $J$ is surjective.
+\end{lemma}
+
+\begin{proof}
+The integer $\det(JR)$ is congruent to $1$ modulo $p$, hence nonzero. So
+$JR$ is invertible over $\QQ$ and $J$ has a right inverse.
+\end{proof}
+
+\begin{proposition}[Seed]\label{prop:seed}
+There is a family of $14$ terms in $\ZZ^6\ot\ZZ^6\ot\ZZ^6$ with all
+coordinates in $\{-1,0,1\}$ that is regular over $\RR$.
+\end{proposition}
+
+\begin{proof}
+For an explicit family $x$ of this kind, the Jacobian $J$ of $\Phi$ at $x$
+is a $216\times252$ integer matrix. An explicit $252\times216$ integer
+matrix $R$ satisfies $JR\equiv I\pmod3$; the $216^2$ congruences are
+checked by exact integer arithmetic.
+Lemma~\ref{lem:modp} applies with $p=3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:six}]
+Apply Proposition~\ref{prop:amplification} to the seed of
+Proposition~\ref{prop:seed}, with $a=b=c=6$ and $r=14$.
+\end{proof}
+
+\begin{remark}[paper proof]\label{rem:six}
+With $N=6k$ the bound of Theorem~\ref{thm:six} is
+$\tfrac7{18}N^2+\tfrac73N$. It is smaller than $N(N+1)/2$ exactly when
+$k\ge3$. The seed is not a decomposition of zero, and
+Theorem~\ref{thm:lower} does not constrain it: the lower bound
+$\lb(6)=20$ for regular decompositions of zero in format $(6,6,6)$ exceeds
+the $14$ terms of the seed. The amplified family is a union of $14$ blocks
+in the sense of Theorem~\ref{thm:block}, each of format $(k,k,k)$ and
+length $k^2+k$.
+\end{remark}
+
+\section{An explicit family with dihedral symmetry}\label{sec:dihedral}
+
+\subsection{Families of characters}
+
+Let $r\ge1$, let $\zeta=e^{2\pi i/r}$, and let $I,J,J'\subseteq\ZZ/r$ be
+sets of $n$ elements each, called \emph{frequencies}. The associated
+\emph{character family} has the $r$ terms
+\begin{equation}\label{eq:characters}
+  u_t=(\zeta^{\,\iota t})_{\iota\in I},\qquad
+  v_t=(\zeta^{\,jt})_{j\in J},\qquad
+  w_t=(\zeta^{\,j't})_{j'\in J'},\qquad t\in\ZZ/r ,
+\end{equation}
+in $\CC^n\ot\CC^n\ot\CC^n$, with coordinates indexed by the frequencies.
+By orthogonality of characters, the coordinate $(\iota,j,j')$ of its sum is
+$\sum_t\zeta^{(\iota+j+j')t}$, which is $r$ if $\iota+j+j'=0$ and $0$
+otherwise. Hence
+\begin{equation}\label{eq:avoid}
+  \text{the character family is a decomposition of zero}
+  \iff 0\notin I+J+J' .
+\end{equation}
+Regularity is a combinatorial condition as well. A tensor
+$T=(T_{\iota jj'})$, regarded as a linear form on $\CC^n\ot\CC^n\ot\CC^n$,
+vanishes on $\cT_1$ if and only if
+$\sum_{j,j'}T_{\iota jj'}\zeta^{(j+j')t}=0$ for all $\iota$ and $t$. After
+multiplication by $\zeta^{\iota t}$ and Fourier inversion on $\ZZ/r$ this
+says
+\begin{equation}\label{eq:vertex}
+  \sum_{\substack{(j,j')\in J\times J'\\ \iota+j+j'=s}}T_{\iota jj'}=0
+  \qquad\text{for all }\iota\in I\text{ and all }s\in\ZZ/r ,
+\end{equation}
+and vanishing on $\cT_2$ and $\cT_3$ gives the same condition with the
+roles of the three indices permuted. For fixed $s$ these are the vertex
+equations of a three-partite hypergraph: the vertices are the elements of
+$I$, $J$ and $J'$, the edges are the triples with sum $s$, and the sum of
+the coefficients $T_{\iota jj'}$ over the edges at each vertex must vanish.
+The character family is regular if and only if, for every $s$, these
+equations force all coefficients to vanish.
+
+\subsection{Proof of Theorem~\ref{thm:dihedral}}
+
+Let $n\ge2$, $m=m(n)$ and $r=nm$. Let $H=\{0,m,2m,\dots,(n-1)m\}$ be the
+subgroup of order $n$ in $\ZZ/r$ and take $J=J'=H$. The first set of
+frequencies is
+\[
+  I=\begin{cases}
+    \pm\{\sigma,\ \sigma+m:\ 1\le\sigma\le n/4\}, & n\equiv0\pmod4,\\[2pt]
+    \{\pm m/2\}\cup\pm\{\sigma,\ \sigma+m:\ 1\le\sigma\le(n-2)/4\},
+      & n\equiv2\pmod4,\\[2pt]
+    \{r/2\}\cup\pm L, & n\text{ odd},
+  \end{cases}
+\]
+where for odd $n$ the set $L$ consists of the first $(n-1)/2$ members of
+the list $1,2,\dots,h,\,1+m,2+m,\dots,h+m$ with $h=m/2-1$. A direct count
+shows that $I$ has $n$ elements in each case, that $I=-I$, and that
+\begin{enumerate}
+\item[\textup{(a)}] no element of $I$ lies in $H$, and
+\item[\textup{(b)}] every coset of $H$ contains at most two elements of
+  $I$, and two elements of $I$ in the same coset differ by $\pm m$.
+\end{enumerate}
+Indeed the elements $\sigma$ and $\sigma+m$ lie in the coset of $\sigma$,
+their negatives in the coset of $m-\sigma\ne\sigma$, and the elements
+$\pm m/2$ and $r/2$ lie in the coset of $m/2$, which contains no other
+element of $I$.
+
+\emph{Decomposition of zero.} Since $J+J'=H$ and $I\cap H=\emptyset$ by
+\textup{(a)}, we have $0\notin I+J+J'$, and \eqref{eq:avoid} applies.
+
+\emph{Regularity.} Let $T$ satisfy the vertex equations \eqref{eq:vertex}
+and their two analogues, and fix $s\in\ZZ/r$. An edge $(\iota,j,j')$ with
+sum $s$ has $\iota\in s+H$, and for each such $\iota$ and each $j\in H$
+there is exactly one $j'=s-\iota-j$. So the edges with sum $s$ form one
+perfect matching between $J$ and $J'$ for each element of $I\cap(s+H)$. If
+$I\cap(s+H)=\{\iota\}$, the equation at the vertex $j$ contains the single
+coefficient $T_{\iota,j,s-\iota-j}$, which therefore vanishes. If
+$I\cap(s+H)=\{\iota,\iota+m\}$, put
+\[
+  f(j)=T_{\iota,\,j,\,s-\iota-j},\qquad g(j)=T_{\iota+m,\,j,\,s-\iota-m-j}
+  \qquad(j\in H).
+\]
+The equation at the vertex $j\in J$ is $f(j)+g(j)=0$. The equation at the
+vertex $j'=s-\iota-m-j\in J'$ is $f(j+m)+g(j)=0$. Hence $f(j+m)=f(j)$ for
+all $j$, and $f$ is constant on $H$, say $f=\lambda$ and $g=-\lambda$
+(Figure~\ref{fig:matchings}). Finally the equation at the vertex $\iota$ is
+$\sum_{j\in H}f(j)=n\lambda=0$, so $\lambda=0$. Thus $T=0$, and the
+character family is regular.
+
+\emph{Real form.} The sets $I$ and $H$ are closed under negation. In each
+mode apply the invertible linear map of $\CC^n$ that replaces the two
+coordinates of a pair of frequencies $\pm\phi$ with $\phi\ne-\phi$ by half
+their sum and by their difference divided by $2i$, and fixes the
+coordinates with $\phi=-\phi$. This realification sends the character
+evaluations \eqref{eq:characters}, which are complex in general, to the
+real vectors with coordinates $\cos(2\pi\phi t/r)$ and
+$\sin(2\pi\phi t/r)$.
+Invertible linear maps in the three modes preserve decompositions of zero
+and regularity, and a real family that is regular over $\CC$ is regular
+over $\RR$. This gives a real regular decomposition of zero of length
+$r=n\,m(n)$, and Corollary~\ref{cor:fields} gives the bounds for the
+maximal rank. The inequality $2n\,m(n)\le n^2+5n$ is immediate from the
+definition of $m(n)$. \qed
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.25cm, y=1cm,
+  vtx/.style={circle, draw=slate, fill=white, line width=0.6pt, inner sep=0pt, minimum size=5.5pt},
+  ma/.style={copper, line width=1.1pt},
+  mb/.style={slate, line width=0.9pt, dash pattern=on 3pt off 2pt}]
+  \foreach \i in {0,...,5} {\draw[ma] (\i,1.8) -- (\i,0);}
+  \foreach \i in {0,...,4} {\draw[mb] (\i,1.8) -- (\i+1,0);}
+  \draw[mb] (5,1.8) -- (5.5,0.9);
+  \draw[mb] (-0.5,0.9) -- (0,0);
+  \foreach \i in {0,...,5} {\node[vtx] at (\i,1.8) {}; \node[vtx] at (\i,0) {};}
+  \node[font=\footnotesize, anchor=south] at (0,1.95) {$j$};
+  \node[font=\footnotesize, anchor=south] at (1,1.95) {$j+m$};
+  \node[font=\footnotesize, anchor=south] at (2,1.95) {$j+2m$};
+  \node[font=\footnotesize, anchor=south] at (3.5,1.95) {$\cdots$};
+  \node[font=\footnotesize, anchor=north] at (0,-0.15) {$s-\iota-j$};
+  \node[font=\footnotesize, anchor=north] at (2.5,-0.15) {$\cdots$};
+  \node[font=\footnotesize, anchor=east, text=slate] at (-0.75,1.8) {$J=H$};
+  \node[font=\footnotesize, anchor=east, text=slate] at (-0.75,0) {$J'=H$};
+  \begin{scope}[shift={(6.6,1.45)}, font=\footnotesize]
+    \draw[ma] (0,0) -- (0.6,0);
+    \node[anchor=west] at (0.7,0) {matching of $\iota$, coefficient $\lambda$};
+    \draw[mb] (0,-0.75) -- (0.6,-0.75);
+    \node[anchor=west] at (0.7,-0.75) {matching of $\iota+m$, coefficient $-\lambda$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The edges with a fixed sum $s$ when the coset $s+H$ contains two
+frequencies $\iota$ and $\iota+m$ of $I$, drawn for $n=6$. The two perfect
+matchings between $J$ and $J'$ form a single cycle of length $2n$; the
+dashed half-edges at the two sides are joined. The vertex equations force
+alternating coefficients $\pm\lambda$ along the cycle, and the equation at
+the vertex $\iota$ gives $n\lambda=0$.}
+\label{fig:matchings}
+\end{figure}
+
+\begin{remark}[paper proof]\label{rem:frames}
+The real family of Theorem~\ref{thm:dihedral} is invariant, as a set of
+terms, under the dihedral group of order $2r$: the translation
+$t\mapsto t+1$ acts in each mode by a rotation in every plane of a pair
+$\pm\phi$, and $t\mapsto-t$ changes the signs of the sine coordinates.
+After the normalization $\sqrt{2/n}$ of the cosine and sine coordinates
+and $1/\sqrt n$ of the others, the $r$ vectors of each mode have norm one
+and form a tight frame.
+\end{remark}
+
+\subsection{The limit of the template}
+
+The construction above takes $J=J'$ to be a subgroup. Within this
+template the length $n^2/2+n$, attained for even $n$, is optimal.
+
+\begin{proposition}[paper proof]\label{prop:ceiling}
+Let $n\ge2$ and $m\ge2$, let $H\subseteq\ZZ/nm$ be the subgroup of order
+$n$, and let $I\subseteq\ZZ/nm$ have $n$ elements. If the character family
+with frequencies $I$, $J=J'=H$ is a regular decomposition of zero, then
+every coset of $H$ contains at most two elements of $I$, and
+$nm\ge n^2/2+n$.
+\end{proposition}
+
+\begin{proof}
+Suppose a coset $s+H$ contains $k$ elements of $I$. The hypergraph of the
+edges with sum $s$ has $kn$ edges and $k+2n$ vertices. For every assignment
+of coefficients to the edges, the sums of the vertex sums over $I$, over
+$J$ and over $J'$ are all equal to the sum of all coefficients, so the
+linear map from coefficients to vertex sums has rank at most $k+2n-2$. By
+the criterion of Section~\ref{sec:dihedral} it is injective, hence
+$kn\le k+2n-2$, that is $(k-2)(n-1)\le0$, and $k\le2$. By
+\eqref{eq:avoid} the set $I$ avoids the coset $H$, so
+$n\le2(m-1)$ and $nm\ge n(n/2+1)$.
+\end{proof}
+
+The implication from $kn\le k+2n-2$ and $n\ge2$ to $k\le2$ is formally
+verified; the rest of the argument is not.
+
+\section{Obstructions}\label{sec:obstructions}
+
+\subsection{Blocks}
+
+We prove Theorem~\ref{thm:block}. Consider one block: a family $x$ of
+length $r$ in $K^n\ot K^n\ot K^n$ with $\Phi(x)=0$, whose factors lie in
+subspaces $U,V,W$ of dimensions $\xi,\eta,\omega\ge1$, and whose pair spans
+are $V\ot W$, $U\ot W$ and $U\ot V$.
+
+\begin{lemma}[Cost and yield of a block]\label{lem:block}
+In this situation
+\[
+  r\ge\max\{\eta\omega+\xi,\ \xi\omega+\eta,\ \xi\eta+\omega\}
+  \qquad\text{and}\qquad
+  \dim\cT(x)\le n(\xi\eta+\xi\omega+\eta\omega)-2\xi\eta\omega .
+\]
+\end{lemma}
+
+\begin{proof}
+Since the products $u_t\ot w_t$ span $U\ot W$ and $W\ne0$, the vectors
+$u_t$ span $U$. Lemma~\ref{lem:counts}\,(ii) gives
+$\eta\omega+\xi=s_1(x)+\dim\spn{u_t}\le r$, and the other two bounds follow
+by symmetry. For the second assertion, $\cT(x)$ is contained in
+$P_1+P_2+P_3$ with $P_1=K^n\ot V\ot W$, $P_2=U\ot K^n\ot W$ and
+$P_3=U\ot V\ot K^n$. Each $P_i$ contains $P_0=U\ot V\ot W$, of dimension
+$\xi\eta\omega$. Passing to the quotient by $P_0$ and using that the
+dimension of a sum of subspaces is at most the sum of their dimensions,
+\[
+  \dim(P_1+P_2+P_3)\le\dim P_0+\sum_{i=1}^3\dim(P_i/P_0)
+  =n(\xi\eta+\xi\omega+\eta\omega)-2\xi\eta\omega .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Efficiency]\label{lem:efficiency}
+Let $n\ge8$ and let $\xi,\eta,\omega$ be integers with
+$1\le\xi\le\eta\le\omega\le n$. Then
+\[
+  \frac{n(\xi\eta+\xi\omega+\eta\omega)-2\xi\eta\omega}{\eta\omega+\xi}
+  \;\le\;\max_{1\le s\le n}\frac{s(3n-2s)}{s+1}
+  \;\le\;3n+4-2\sqrt{6n+4}.
+\]
+\end{lemma}
+
+\begin{proof}
+Denote the left-hand side by $E(\xi,\eta,\omega)$, and note that
+$E(s,s,s)=s(3n-2s)/(s+1)$. If $\eta\ge2$, a direct computation shows
+\[
+  E(\xi,\eta,\eta)-E(\xi,\eta,\omega)
+  =\frac{(\omega-\eta)\,\xi\,\bigl(n(\eta^2-\xi-\eta)+2\xi\eta\bigr)}
+        {(\eta\omega+\xi)(\eta^2+\xi)}\;\ge\;0,
+\]
+so $\omega$ may be replaced by $\eta$. If moreover $\eta\le n-1$, then
+\[
+  E(\eta,\eta,\eta)-E(\xi,\eta,\eta)
+  =\frac{(\eta-\xi)\,\eta\,\bigl(2\eta(n-\eta)-n\bigr)}
+        {(\eta^2+\xi)(\eta+1)}\;\ge\;0,
+\]
+which gives the first inequality with $s=\eta$. In the two remaining cases
+one compares with $s=2$, where $E(2,2,2)=2n-8/3$. For $\eta=1$ we have
+$\xi=1$ and
+$E(1,1,\omega)=2n-2-(n-2)/(\omega+1)\le2n-2-(n-2)/(n+1)$, which is at most
+$2n-8/3$ exactly when $n\ge8$. For $\eta=n$ we have $\omega=n$ and
+$E(\xi,n,n)=n^3/(n^2+\xi)<n\le2n-8/3$.
+For the second inequality put $\tau=s+1$. Then
+\[
+  \frac{s(3n-2s)}{s+1}=3n+4-2\tau-\frac{3n+2}{\tau}
+  \le3n+4-2\sqrt{2(3n+2)}
+\]
+by the inequality between the arithmetic and the geometric mean.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:block}]
+Let $\xi_i,\eta_i,\omega_i$ be the dimensions of $U_i,V_i,W_i$. By
+Lemma~\ref{lem:block}, applied after a permutation of the three modes that
+orders these dimensions, and by Lemma~\ref{lem:efficiency},
+$\dim\cT(x_i)\le E_n\,r_i$ with $E_n=3n+4-2\sqrt{6n+4}$. The spaces
+$\cT(x_i)$ span a space of dimension $n^3$, so
+$n^3\le\sum_i\dim\cT(x_i)\le E_n\sum_ir_i$. Since
+$E_n=\tfrac12\bigl(\sqrt{6n+4}-2\bigr)^2>0$, this is \eqref{eq:block}.
+\end{proof}
+
+\begin{remark}[paper proof]\label{rem:blocknumbers}
+For $n=8,\dots,14$ the bound \eqref{eq:block}, rounded up, is $38$, $47$,
+$56$, $66$, $77$, $89$, $101$. The certified lengths of
+Table~\ref{tab:overview} are $35$, $42$, $49$, $57$, $66$, $76$, $86$. The
+amplified
+families of Proposition~\ref{prop:amplification} are unions of cubic
+blocks of side $k$ and length $k^2+k$, for which the first bound of
+Lemma~\ref{lem:block} is an equality. Theorem~\ref{thm:block} shows that
+no choice of block shapes, and no arrangement of the blocks, improves the
+second-order term of~\cite[Lemma~5.1]{BM}.
+\end{remark}
+
+\subsection{Kronecker products}
+
+In Proposition~\ref{prop:amplification} the second factor of the Kronecker
+product has $k^2+k$ terms. The next result shows that a second factor with
+fewer than $k^2$ terms cannot work when the first factor is short.
+
+\begin{theorem}[Corank of a Kronecker product]\label{thm:kron}
+Let $x$ be a family in format $(a,b,c)$ and $y$ a family in format
+$(a',b',c')$ over a field $K$. Then
+\[
+  \codim\cT(x\kr y)\;\ge\;
+  \bigl(abc-\dim\cT_1(x)-\dim\cT_2(x)\bigr)\,
+  \bigl(a'b'c'-\dim\cT_3(y)\bigr)
+\]
+whenever both factors on the right are nonnegative.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:kron},
+\[
+  \cT(x\kr y)=\sum_{i=1}^3\cT_i(x)\ot\cT_i(y)
+  \subseteq\bigl(\cT_1(x)+\cT_2(x)\bigr)\ot V'+V\ot\cT_3(y).
+\]
+The quotient of $V\ot V'$ by the right-hand side is
+$\bigl(V/(\cT_1(x)+\cT_2(x))\bigr)\ot\bigl(V'/\cT_3(y)\bigr)$, of
+dimension at least the stated product.
+\end{proof}
+
+\begin{corollary}\label{cor:kron}
+Let $x$ be a family of length $r$ in format $(n,n,n)$ and $y$ a family of
+length $q$ in format $(m,m,m)$. If $2r<n^2$ and $q<m^2$, then $x\kr y$ is
+not regular.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:modedim}, $\dim\cT_1(x)+\dim\cT_2(x)\le2nr<n^3$ and
+$\dim\cT_3(y)\le mq<m^3$, so both factors in Theorem~\ref{thm:kron} are
+positive.
+\end{proof}
+
+No hypothesis on the sums of $x$ and $y$ is needed. In particular the
+Kronecker product of two regular decompositions of zero of lengths
+$n^2/3+O(n)$ and $m^2/3+O(m)$ is singular for large $n$ and $m$. The
+product can be singular also when the hypotheses of
+Corollary~\ref{cor:kron} fail. The regular decomposition of zero of
+length $4$ in format $(2,2,2)$ with the terms $(e_i,e_i,e_i)$ and
+$(e_i,e_i,-e_i)$, $i=1,2$, has $2r=8>n^2$, and its Kronecker square, of
+length $16$ in format $(4,4,4)$, has a tangent space of dimension $40<64$
+(exact rational computation).
+
+\subsection{Splitting the diagonal}
+
+A regular family whose sum has small rank can be completed to a regular
+decomposition of zero by appending a decomposition of the negative of its
+sum. The simplest candidates are refinements of the diagonal family
+$\delta_n=(e_i,e_i,e_i)_{i=1}^n$, whose sum is the unit tensor of rank $n$.
+A \emph{split} of a family without zero factors replaces one term
+$(u,v,w)$ by two terms $(u',v,w)$ and $(u'',v,w)$ with $u'+u''=u$ and
+$u',u''\ne0$, or does the same in the second or in the third factor. A
+\emph{change of basis} applies three invertible linear maps to the three
+modes. We also permit independent nonzero rescalings of the factors.
+Splits preserve the sum; common invertible mode maps preserve its rank.
+All of these operations preserve the tangent dimension, except that a
+split may increase it.
+
+\begin{theorem}[Diagonal splitting]\label{thm:split}
+Let $K$ be a field and $n\ge2$. If a regular family of length $r$ in
+$K^n\ot K^n\ot K^n$ is obtained from $\delta_n$ by finitely many splits,
+changes of basis and rescalings, then $r\ge n^2/2$.
+\end{theorem}
+
+\begin{proof}
+The tangent space of $\delta_n$ is spanned by the basis tensors
+$e_i\ot e_j\ot e_k$ with at least two equal indices, so
+$\dim\cT(\delta_n)=3n^2-2n$. A change of basis or a rescaling does not
+change the dimension of the tangent space. Consider a split in the first factor. The
+new tangent space is contained in
+\[
+  \cT(x)+u'\ot K^n\ot w+u'\ot v\ot K^n ,
+\]
+because the corresponding spaces for $u''=u-u'$ lie in this sum, and
+$K^n\ot v\ot w$ is unchanged. The nonzero tensor $u'\ot v\ot w$ lies in
+$\cT(x)$ and in each of the two added spaces, so each of them raises the
+dimension by at most $n-1$. After $r-n$ splits,
+\[
+  n^3=\dim\cT\le3n^2-2n+(r-n)(2n-2),
+\]
+which is equivalent to $r\ge n^2/2$.
+\end{proof}
+
+\subsection{Three results outside the formal development}
+
+The following statements complement the obstructions above. They are not
+formalized.
+
+\begin{proposition}[paper proof]\label{prop:alternating}
+Let $n\ge3$, let $g_2,g_3$ be invertible $n\times n$ matrices over a field
+$K$, and let $x$ be a family in $K^n\ot K^n\ot K^n$ whose terms have the
+form $(u_t,\ \lambda_tg_2u_t,\ \mu_tg_3u_t)$ with scalars
+$\lambda_t,\mu_t$. Then $\codim\cT(x)\ge\binom n3$. In particular no
+regular decomposition of zero consists of terms $u_t\ot u_t\ot(\pm u_t)$.
+\end{proposition}
+
+\begin{proof}
+Applying $1\ot g_2^{-1}\ot g_3^{-1}$ we may assume $g_2=g_3=1$. Let
+$\varphi$ be an alternating trilinear form on $K^n$. Every tensor in
+$\cT(x)$ is a sum of tensors $\dot u\ot u_t\ot u_t$, $u_t\ot\dot v\ot u_t$
+and $u_t\ot u_t\ot\dot w$ with scalar coefficients, and $\varphi$ vanishes
+on each of them because two of its arguments coincide. The alternating
+forms are a space of dimension $\binom n3$ of linear forms on
+$K^n\ot K^n\ot K^n$.
+\end{proof}
+
+This explains why the families of Section~\ref{sec:records} are not
+symmetric under all permutations of the factors with equal factors in each
+term, and why the cyclic family of Section~\ref{sec:dihedral} uses
+different frequency sets in the first and in the other two modes.
+
+A natural closed-form candidate at the length $\lb(n)+3$ of
+Remark~\ref{rem:gap} is a family of evaluation vectors. Let $n\ge6$, put
+$k=\lceil n^3/(3n-2)\rceil+3$, $r=k+n$ and $\Lambda=k-n$, and let
+\[
+  E=\{0,1,\dots,n-1\},\qquad
+  E'=\bigl\{\lfloor i\Lambda/(n-1)\rfloor:0\le i<n\bigr\}.
+\]
+For $0\le t<r$ let $\tau_t=t+1$ and
+$\gamma_t=(-1)^{r-1-t}\binom{r-1}{t}$, and consider the integer family
+\begin{equation}\label{eq:vandermonde}
+  u_t=(\tau_t^{\,e})_{e\in E},\qquad v_t=(\tau_t^{\,e'})_{e'\in E'},\qquad
+  w_t=(\gamma_t\tau_t^{\,e})_{e\in E},\qquad 0\le t<r .
+\end{equation}
+
+\begin{proposition}[paper proof]\label{prop:vandermonde}
+For every $n\ge6$ the family \eqref{eq:vandermonde} is a decomposition of
+zero of length $\lb(n)+3$ in $\QQ^n\ot\QQ^n\ot\QQ^n$, and it is not
+regular.
+\end{proposition}
+
+\begin{proof}
+The inequalities $n-1\le\Lambda\le(n-1)^2/2$ hold for $n\ge6$: the first is
+$n^3-(2n-4)(3n-2)=n^2(n-6)+16n-8>0$, and the second follows from
+$k\le n^3/(3n-2)+4$ and $n^3-2n^2-21n+14\ge0$. The coordinate
+$(e_1,e',e_2)$ of the sum is $\sum_t\gamma_t\tau_t^{\,e_1+e'+e_2}$, an
+$(r-1)$-fold finite difference of a monomial of degree at most
+$2(n-1)+\Lambda=r-2$; it vanishes. For the second claim let
+$0=\beta_0<\beta_1<\beta_2$ be the three smallest elements of $E'$; then
+$\beta_2=\lfloor2\Lambda/(n-1)\rfloor\le n-1$. The polynomial
+\[
+  \Pi(X,Y,Z)=\det\begin{pmatrix}
+    1&1&1\\ X^{\beta_1}&Y^{\beta_1}&Z^{\beta_1}\\
+    X^{\beta_2}&Y^{\beta_2}&Z^{\beta_2}\end{pmatrix}
+\]
+has six distinct monomials, with exponents of $X$ and $Z$ in $E$ and
+exponents of $Y$ in $E'$, so its coefficients form a nonzero tensor
+$\Pi=(\Pi_{e_1e'e_2})$. As a linear form, $\Pi$ takes the value
+$\gamma_t$ times the coefficient of $X^{e_1}$ in $\Pi(X,\tau_t,\tau_t)$ on
+the tangent vector $e_{e_1}\ot v_t\ot w_t$, and similarly for the other
+two modes with $\Pi(\tau_t,Y,\tau_t)$ and $\Pi(\tau_t,\tau_t,Z)$. These
+three polynomials vanish identically, since the determinant has two equal
+columns. Hence $\Pi$ annihilates $\cT(x)$.
+\end{proof}
+
+Finally, consider regular families whose sums have small rank. For
+$\beta<2$, the following condition would reduce the order of the
+$n^{3/2}$ error.
+
+\begin{proposition}[paper proof]\label{prop:conditional}
+Let $K=\RR$ or $K=\CC$, let $\kappa_1,\kappa_2\ge0$ and $1\le\beta\le2$,
+and suppose that for every sufficiently large $m$ there is a regular family
+$x_m$ in $K^m\ot K^m\ot K^m$ of length at most $m^2/3+\kappa_1m$ whose sum
+has rank at most $\kappa_2m^\beta$. Then
+\[
+  \MaxR_K(n,n,n)\le\frac{n^2}{3}+O\bigl(n^{2-1/\beta}\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $s\ge1$ and let $y$ be the family of the first $s^2$ terms of the
+cancellation of Lemma~\ref{lem:cancellation} for $k=s$. Its pair spans
+are full and its sum is the multiplication tensor of $K^s$, of rank at
+most $s$. By \eqref{eq:kron} the family $x_m\kr y$ is regular, and its sum
+$\Phi(x_m)\ot\Phi(y)$ has rank at most $\kappa_2m^\beta s$. Appending the
+negatives of the terms of a decomposition of this sum gives a regular
+decomposition of zero, so by Theorem~\ref{thm:submersion}
+\[
+  \MaxR_K(ms,ms,ms)\le\Bigl(\frac{m^2}{3}+\kappa_1m\Bigr)s^2
+  +\kappa_2m^\beta s .
+\]
+For $\beta=1$ take $s=1$ and $m=n$. For $\beta>1$ take
+$s=\lfloor n^{1-1/\beta}\rfloor$ and $m=\lceil n/s\rceil$, so that
+$n\le ms<n+s$ and $m\le2n/s$. Then
+$(ms)^2/3\le n^2/3+O(ns)$, $\kappa_1ms^2=O(ns)$ and
+$m^\beta s=O(n^\beta s^{1-\beta})$, and all three error terms are
+$O(n^{2-1/\beta})$. The maximal rank does not decrease when the format
+grows, which gives the bound for $(n,n,n)$.
+\end{proof}
+
+By Theorem~\ref{thm:split}, refinements of the diagonal decomposition do
+not provide the families $x_m$ required here.
+
+\section{Open problems}\label{sec:open}
+
+The assertions made inside the following problems are consequences of the
+results above by short paper arguments. They are not formalized.
+
+\begin{problem}[The constant gap]\label{prob:gap}
+Is there a constant $\kappa$ such that $\RR^n\ot\RR^n\ot\RR^n$ has a
+regular decomposition of zero of length at most $\lb(n)+\kappa$ for every
+$n$? By Remark~\ref{rem:gap} the value $\kappa=3$ is consistent with all
+certified cases $7\le n\le14$. A positive answer would give
+$\MaxR_{\RR}(n,n,n)\le n^2/3+\tfrac{11}9n+O(1)$ and replace the error term
+$O(n^{3/2})$ of~\cite{BM} by $O(n)$. By Theorem~\ref{thm:block} such
+families cannot be unions of blocks.
+\end{problem}
+
+\begin{problem}[Sharpness of the lower bound]
+Determine the least length of a regular decomposition of zero in format
+$(n,n,n)$ for small $n$. It is $4=\lb(2)$ for $n=2$, and it lies between
+$11$ and $12$ for $n=4$ and between $15$ and $20$ for $n=5$
+(Remark~\ref{rem:small}). Is the bound $\lb(n)$ of
+Theorem~\ref{thm:lower} attained for some $n\ge3$? In the formats of
+Table~\ref{tab:overview}, do regular decompositions of zero of length
+$\lb(n)+1$ or $\lb(n)+2$ exist?
+\end{problem}
+
+\begin{problem}[Residuals of small rank]
+Find regular families of length $m^2/3+O(m)$ in format $(m,m,m)$ whose sum
+has rank $O(m)$. By Proposition~\ref{prop:conditional} this would give
+$\MaxR(n,n,n)\le n^2/3+O(n)$ over $\RR$ and $\CC$. Theorem~\ref{thm:split}
+excludes refinements of the diagonal decomposition, and
+Proposition~\ref{prop:alternating} excludes families of symmetric terms.
+\end{problem}
+
+\begin{problem}[Explicit families]
+Find a closed-form family of regular decompositions of zero of length
+$\vartheta n^2+O(n)$ with $\vartheta<1/2$. The template of
+Theorem~\ref{thm:dihedral} stops at $\vartheta=1/2$ by
+Proposition~\ref{prop:ceiling}, and the evaluation family
+\eqref{eq:vandermonde} is singular by Proposition~\ref{prop:vandermonde}.
+For character families of an arbitrary finite abelian group, regularity is
+the hypergraph condition of Section~\ref{sec:dihedral}.
+\end{problem}
+
+\begin{problem}[Exact values]
+Determine $\MaxR_K(n,n,n)$ for some $n\ge5$ and $K=\RR$ or $\CC$. The
+parameter count and Theorem~\ref{thm:records} give
+$24\le\MaxR_{\CC}(8,8,8)\le35$. Since no regular decomposition of zero in
+this format has fewer than $32$ terms, an upper bound below $32$ requires a
+different method.
+\end{problem}
+
+\begin{thebibliography}{99}
+\bibitem{AL} M. D. Atkinson and S. Lloyd,
+Bounds on the ranks of some 3-tensors,
+\emph{Linear Algebra Appl.} \textbf{31} (1980), 19--31.
+\bibitem{AS} M. D. Atkinson and N. M. Stephens,
+On the maximal multiplicative complexity of a family of bilinear forms,
+\emph{Linear Algebra Appl.} \textbf{27} (1979), 1--8.
+\bibitem{BT} G. Blekherman and Z. Teitler,
+On maximum, typical and generic ranks,
+\emph{Math. Ann.} \textbf{362} (2015), 1021--1031.
+\bibitem{BCR} J. Bochnak, M. Coste and M.-F. Roy,
+\emph{Real Algebraic Geometry},
+Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{36},
+Springer, Berlin, 1998.
+\bibitem{BHMT} J. Buczy\'nski, K. Han, M. Mella and Z. Teitler,
+On the locus of points of high rank,
+\emph{Eur. J. Math.} \textbf{4} (2018), 113--136.
+\bibitem{BM} J. Buczy\'nski and M. Micha{\l}ek,
+The asymptotics of maximal rank of three-way tensors,
+preprint, version~1 (November 2026),
+\href{https://arxiv.org/abs/2611.34052v1}{arXiv:2611.34052v1}.
+\bibitem{JosC} K. Josefsson,
+The maximal rank of a $4\times4\times4$ tensor is eight,
+preprint, version~1 (December 2026),
+\href{https://hexagonmath.org/2612.04416v1}{hexagonmath.org/2612.04416v1},
+registry record
+\href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000149&version=1}{PALOMAR-2026-12-18-000149}.
+\bibitem{Krawczyk} R. Krawczyk,
+Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken,
+\emph{Computing} \textbf{4} (1969), 187--201.
+\bibitem{Landsberg} J. M. Landsberg,
+\emph{Tensors: Geometry and Applications},
+Graduate Studies in Mathematics \textbf{128},
+American Mathematical Society, Providence, RI, 2012.
+\bibitem{Lick} T. Lickteig,
+Typical tensorial rank,
+\emph{Linear Algebra Appl.} \textbf{69} (1985), 95--120.
+\bibitem{Mathlib} The mathlib Community,
+The Lean mathematical library,
+in: \emph{Proceedings of the 9th ACM SIGPLAN International Conference on
+Certified Programs and Proofs (CPP 2020)}, ACM, 2020, pp.~367--381.
+\bibitem{Lean4} L. de Moura and S. Ullrich,
+The Lean 4 theorem prover and programming language,
+in: \emph{Automated Deduction -- CADE 28},
+Lecture Notes in Computer Science \textbf{12699}, Springer, Cham, 2021,
+pp.~625--635.
+\bibitem{Rump} S. M. Rump,
+Verification methods: rigorous results using floating-point arithmetic,
+\emph{Acta Numer.} \textbf{19} (2010), 287--449.
+\bibitem{Strassen1983} V. Strassen,
+Rank and optimal computation of generic tensors,
+\emph{Linear Algebra Appl.} \textbf{52/53} (1983), 645--685.
+\bibitem{SMS} T. Sumi, M. Miyazaki and T. Sakata,
+About the maximal rank of 3-tensors over the real and the complex number
+field,
+\emph{Ann. Inst. Statist. Math.} \textbf{62} (2010), 807--822,
+\href{https://arxiv.org/abs/0806.4048}{arXiv:0806.4048}.
+\bibitem{Tarski} A. Tarski,
+\emph{A Decision Method for Elementary Algebra and Geometry},
+2nd ed., University of California Press, Berkeley and Los Angeles, 1951.
+\end{thebibliography}
+\end{document}
