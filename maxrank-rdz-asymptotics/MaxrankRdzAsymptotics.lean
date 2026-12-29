@@ -1,0 +1,6 @@
+module
+
+public import TensorRankCore.Tensor3.RegularDecompositionOfZero
+public import TensorRankCore.ForMathlib.KrawczykCert
+public import MaxrankRdzAsymptotics.RdzCertBridge
+public import MaxrankRdzAsymptotics.MaxRank888Le35
