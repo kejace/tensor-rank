@@ -1,0 +1,2075 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,upref,booktabs,array}
+\usepackage{mathtools,microtype,xcolor,tikz-cd}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{linknavy}{RGB}{30,58,95}
+\usepackage[colorlinks=true,linkcolor=linknavy,citecolor=linknavy,urlcolor=linknavy]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={Real tensor rank of octonion multiplication: exact sub-additivity of the three-slice tensor and real border-rank gaps},
+  pdfauthor={Kristoffer Josefsson},
+  pdfsubject={Real tensor rank of the octonion algebra and of its restrictions},
+  pdfkeywords={tensor rank, border rank, octonions, quaternions, bilinear complexity, matrix pencils, rational curves, verified numerics}}
+\IfFileExists{gitrev.tex}{\input{gitrev.tex}}{\def\gitrev{unknown}}
+\raggedbottom
+\definecolor{copper}{RGB}{176,104,56}
+\definecolor{slate}{RGB}{74,88,108}
+\definecolor{sage}{RGB}{112,138,106}
+\definecolor{crimson}{RGB}{153,27,49}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}{Problem}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\imp}{Im}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\OO}{\mathbb O}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Rk}{\mathrm R}
+\newcommand{\bRk}{\underline{\mathrm R}}
+\newcommand{\TO}{T_{\OO}}
+\newcommand{\tauO}{\tau_{\OO}}
+\newcommand{\tauH}{\tau_{\HH}}
+\newcommand{\TQ}{T_{\HH}}
+\newcommand{\TQop}{T_{\HH}^{\mathrm{op}}}
+\newcommand{\sh}{\boxplus}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\spn}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\smat}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\w}{\omega}
+\newcommand{\shat}{\hat s}
+\title{Real tensor rank of octonion multiplication\\[4pt]
+\Large Exact sub-additivity of the three-slice tensor and real border-rank gaps}
+\author{Kristoffer Josefsson}
+\date{29 December 2026\\{\small commit \gitrev}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\TO$ be the structure tensor of the real octonion algebra, and for a
+subspace $W\subseteq\OO$ let $\TO|_W$ be the tensor of the restricted
+multiplication $W\times\OO\to\OO$. We determine or bound the real ranks
+of three members of this family. For $W=\spn{1,e_1,e_2}$ the restriction
+$\tauO$ has real rank exactly $13$. Since $\tauO$ is the sum of two copies
+of the corresponding quaternion tensor $\tauH$ sharing the three-dimensional
+factor, and $\Rk(\tauH)=7$, rank is strictly sub-additive on this sum:
+$13<7+7$. The thirteen-term decomposition is not obtained from the tensor
+equations, which are numerically degenerate at their solutions, but is
+reconstructed from a rational curve on a cubic scroll in $\PP^4$, parametrized
+by binary forms of degree twelve, on which thirteen pairs of antipodal
+parameter points are identified at real points. Over $\CC$ the rank and the
+border rank of $\tauO$ are both $12$. For $W=\HH$ the restriction is the sum of $\TQ$ and its opposite
+sharing the factor $\HH$, and its rank is at most $15<8+8$. For $\TO$ itself
+we give a decomposition into $25$ terms that is invariant under a Klein
+four-group of automorphisms; together with the substitution bound this
+reproves the estimate $18\le\Rk(\TO)\le25$ of Jain with a certificate an
+order of magnitude smaller. Finally, the rotation pencils that drive all these
+lower bounds have real rank $3m$ and real border rank $2m+1$, so the gap
+between the two is unbounded. The four main theorems on real rank and real
+border rank are formally verified in Lean~4, including every numerical
+certificate; the complex rank and border rank of $\tauO$ are proved in the
+text only.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+The rank of the structure tensor of an algebra is the least number of
+essential multiplications in a bilinear algorithm for its
+product~\cite{BCS,Landsberg}. For the real division algebras the picture is
+complete up to dimension four: three real multiplications are necessary and
+sufficient for a product of complex numbers, and eight for a product of
+quaternions, by Howell and Lafon~\cite{HowellLafon} and
+de~Groote~\cite{deGroote}. For the eight-dimensional algebra $\OO$ of
+octonions~\cite{Baez,SpringerVeldkamp} the general bound $2n-1$ of Fiduccia
+and Zalcstein~\cite{FiducciaZalcstein} gives $\Rk(\TO)\ge15$, and explicit
+algorithms of Cariow and Cariowa use $32$ and then $30$
+multiplications~\cite{CariowCariowa2012,CariowCariowa2015}.
+Jain~\cite{Jain} recently narrowed the interval to
+\[
+  18\;\le\;\Rk(\TO)\;\le\;25 .
+\]
+Here and throughout $\Rk$ denotes rank over $\RR$, and $\Rk_{\CC}$ rank over
+$\CC$.
+
+This paper studies $\TO$ through its restrictions. Write $L_a$ for the
+$8\times8$ matrix of left multiplication $x\mapsto ax$ on $\OO=\RR^8$ in the
+standard basis $1=e_0,e_1,\dots,e_7$. For a subspace $W\subseteq\OO$ with
+basis $w_1,\dots,w_k$ let
+\[
+  \TO|_W=(L_{w_1},\dots,L_{w_k})
+\]
+be the tensor with these $k$ slices; it is the tensor of the bilinear map
+$W\times\OO\to\OO$, and its rank does not depend on the basis. Three
+subspaces matter here:
+\[
+  W_3=\spn{1,e_1,e_2},\qquad W_4=\spn{1,e_1,e_2,e_3}=\HH,\qquad W_8=\OO ,
+\]
+and we write $\tauO=\TO|_{W_3}$. The same construction in the quaternions
+gives $\tauH=\TQ|_{\spn{1,i,j}}$, the tensor with the three $4\times4$ slices
+$I,L_i,L_j$; it has rank~$7$~\cite{Jain}.
+
+\paragraph{Shared-mode sums.}
+Octonion multiplication by a quaternion preserves the splitting
+$\OO=\HH\oplus\HH e_4$: with the Cayley--Dickson product of
+Section~\ref{sec:prelim}, $a\cdot(x,y)=(ax,ya)$ for $a\in\HH$. Hence
+\begin{equation}\label{eq:intro-sum}
+  \TO|_{\HH}=\TQ\sh\TQop,\qquad \tauO\cong\tauH\sh\tauH ,
+\end{equation}
+where $\sh$ places the slices of two tensors with the same number of slices
+in diagonal blocks (Definition~\ref{def:sums}). The sum $\sh$ shares the
+slice index. It is the tensor of two bilinear maps evaluated on a
+\emph{common} first argument, and it must be distinguished from the direct
+sum $\oplus$ of Strassen's additivity conjecture~\cite{Strassen1973}, in
+which all three factors are disjoint. Rank is sub-additive for both sums,
+$\Rk(T\sh T')\le\Rk(T\oplus T')\le\Rk(T)+\Rk(T')$.
+
+\paragraph{Main results.}
+The first theorem is due to Jain~\cite[Theorems~1 and~7]{Jain}.
+
+\begin{theorem}[Octonion multiplication]\label{thm:TO}
+The structure tensor of the real octonion algebra satisfies
+\[
+  18\;\le\;\Rk(\TO)\;\le\;25 .
+\]
+\end{theorem}
+
+Our proof of the lower bound follows the substitution argument
+of~\cite{Jain}. The upper bound is proved differently. The decomposition
+in~\cite{Jain} is certified by a Krawczyk test on an unstructured
+$512\times512$ system whose rational arithmetic is carried out by scripts
+outside the proof assistant. We impose invariance under a Klein four-group
+$V_4\subset\operatorname{Aut}(\OO)$: six orbits of four terms and one fixed
+term give $6\cdot4+1=25$. The symmetric system has $128$ equations in $150$
+unknowns, and the whole certificate becomes small enough to be checked by
+kernel reduction (Section~\ref{sec:V4}).
+
+\begin{theorem}[The three-slice tensor]\label{thm:tau}
+The tensor $\tauO=(L_1,L_{e_1},L_{e_2})$ of the multiplication
+$\spn{1,e_1,e_2}\times\OO\to\OO$ has real rank exactly thirteen:
+\[
+  \Rk(\tauO)=13 .
+\]
+\end{theorem}
+
+By \eqref{eq:intro-sum} and $\Rk(\tauH)=7$, Theorem~\ref{thm:tau} says that
+rank is strictly sub-additive on $\tauH\sh\tauH$: thirteen multiplications
+compute $ax$ and $ya$ for $a\in\spn{1,i,j}$ and $x,y\in\HH$, although each
+product alone needs seven. The lower bound $13$ is the substitution bound.
+The upper bound is the main new result. A decomposition into thirteen terms
+is out of reach of a direct certificate on the tensor equations: in
+numerical experiments the Jacobian of the decomposition map has rank $190$
+at every solution we found, two less than the number $192$ of equations. Instead we show
+(Section~\ref{sec:tau}) that a decomposition into thirteen terms determines
+a map $\PP^1\to\PP^4$ given by binary forms of degree twelve, birational
+onto a rational curve of degree twelve, which sends thirteen pairs of
+antipodal points of $\PP^1$ to thirteen real points, one for each term
+(Proposition~\ref{prop:anatomy}). We construct such a map with image on a
+rational normal cubic scroll, and recover the decomposition from its
+syzygies by exact algebra. The real numbers enter in two ways. Over $\CC$
+the rank drops, $\Rk_{\CC}(\tauO)=\bRk_{\CC}(\tauO)=12$
+(Proposition~\ref{prop:complex}), so that the real border rank of $\tauO$ is
+$12$ or $13$. And each of the thirteen terms corresponds to a real point of
+$\PP^4$ at which the map takes the same value on two complex conjugate
+parameter points. In the generic picture such a point is an ordinary double
+point, a node, of the image curve, and we use this word as a name; the
+singularities of the curve are not classified, and no proof depends on
+their type (Remark~\ref{rem:nodes}).
+
+\begin{theorem}[Quaternions sharing a factor]\label{thm:quat}
+Let $\TQ=(L_1,L_i,L_j,L_k)$ and $\TQop=(R_1,R_i,R_j,R_k)$ be the tensors of
+left and right multiplication on $\HH$. Then
+\begin{enumerate}
+\item[\textup{(i)}] $\Rk(\TQ)=\Rk(\TQop)=8$;
+\item[\textup{(ii)}] $\Rk(\TQ\sh\TQop)\le15$.
+\end{enumerate}
+In particular $\Rk(\TO|_{\HH})=\Rk(\TQ\sh\TQop)\le15<8+8$.
+\end{theorem}
+
+Part~\textup{(i)} is the classical theorem of Howell--Lafon and de~Groote.
+In part~\textup{(ii)} the tensor lies in $\RR^4\otimes\RR^8\otimes\RR^8$: it
+is the bilinear map $(a,(x,y))\mapsto(ax,ya)$ on $\HH\times\HH^2$. The
+statement concerns the shared-mode sum, and it is \emph{not} a statement
+about the direct sum $\TQ\oplus\TQop\in\RR^8\otimes\RR^8\otimes\RR^8$, for
+which we only know $14\le\Rk(\TQ\oplus\TQop)\le16$
+(Section~\ref{sec:quat}). The substitution bound gives
+$\Rk(\TQ\sh\TQop)\ge14$ (Proposition~\ref{prop:hurwitz}), so the rank of
+$\TO|_{\HH}$ is $14$ or $15$.
+
+\begin{theorem}[Rotation pencils]\label{thm:pencil}
+For $m\ge1$ let $P_m=(I_{2m},J_m)$, where $J_m$ is the block-diagonal matrix
+with $m$ blocks $\smat{0&-1\\1&0}$. Then
+\[
+  \Rk(P_m)=3m,\qquad \bRk(P_m)=2m+1 .
+\]
+For $m\ge2$ the real border rank is strictly smaller than the real rank, and
+the gap $m-1$ is unbounded.
+\end{theorem}
+
+The value of the rank is a case of the theorem of Grigoriev and Ja'Ja' on
+pencils~\cite{Grigoriev,JaJa}. The pencil spanned by $L_a$ and $L_b$ for
+orthonormal octonions $a,b$ is equivalent to $P_4$, and its rank $12$ is the
+source of every lower bound above. Theorem~\ref{thm:pencil} shows that this
+mechanism is invisible to border rank, where the same pencil only contributes
+$9$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  base/.style={draw=slate, line width=0.5pt, rounded corners=3pt, align=flush center,
+               font=\footnotesize, text width=4.05cm, minimum height=1.75cm},
+  top/.style={base, fill=copper!16},
+  bot/.style={base, fill=sage!20},
+  arr/.style={{Hooks[right,length=3pt,width=6pt]}-{Stealth[length=4.5pt]}, semithick, draw=slate},
+  eqn/.style={double, double distance=1.6pt, semithick, draw=slate}
+]
+  \node[top] (a) at (0,0)
+    {$\tauO=\TO|_{\spn{1,e_1,e_2}}$\\[2pt] three slices\\[2pt]
+     $\Rk=13$ \;(Theorem~\ref{thm:tau})};
+  \node[top] (b) at (5.45,0)
+    {$\TO|_{\HH}$\\[2pt] four slices\\[2pt]
+     $14\le\Rk\le15$ \;(Theorem~\ref{thm:quat})};
+  \node[top] (c) at (10.9,0)
+    {$\TO$\\[2pt] eight slices\\[2pt]
+     $18\le\Rk\le25$ \;(Theorem~\ref{thm:TO})};
+  \node[bot] (a2) at (0,-2.85)
+    {$\tauH\sh\tauH$\\[2pt] additive bound $7+7=14$\\[2pt]
+     $\Rk_{\CC}=\bRk_{\CC}=12$};
+  \node[bot] (b2) at (5.45,-2.85)
+    {$\TQ\sh\TQop$\\[2pt] additive bound $8+8=16$\\[2pt]
+     $15$ symmetric terms};
+  \node[bot] (c2) at (10.9,-2.85)
+    {$V_4$-invariant decomposition\\[2pt] $6\cdot4+1=25$ terms\\[2pt]
+     substitution: $6+12=18$};
+  \draw[arr] (a) -- (b);
+  \draw[arr] (b) -- (c);
+  \draw[eqn] (a) -- (a2);
+  \draw[eqn] (b) -- (b2);
+  \draw[eqn] (c) -- (c2);
+\end{tikzpicture}
+\caption{The three restrictions of octonion multiplication studied in this
+paper. Horizontal arrows are inclusions of slice spaces, so rank increases
+from left to right. The lower row records the description of each tensor
+that is used for its upper bound. In the first two columns the tensor is a
+shared-mode sum and its rank is strictly smaller than the sum of the ranks
+of the summands.}
+\label{fig:hierarchy}
+\end{figure}
+
+\paragraph{Formal verification.}
+The four main theorems are formally verified in Lean~4 (v4.37.1) with
+Mathlib~\cite{Lean4,Mathlib}, using only the standard foundational
+axioms.\footnote{Companion Lean~4 formalization at GitHub
+(\href{https://github.com/kejace/tensor-rank}{kejace/tensor-rank},
+revision \gitrev), built on the shared core library
+(\href{https://github.com/kejace/tensor-rank-core}{kejace/tensor-rank-core},
+revision 9cef460d88).}
+Explicitly, the machine-checked statements are
+\begin{enumerate}
+\item[\textup{(1)}] $18\le\Rk(\TO)\le25$ \;(Theorem~\ref{thm:TO});
+\item[\textup{(2)}] $\Rk(\tauO)=13$ \;(Theorem~\ref{thm:tau});
+\item[\textup{(3)}] $\Rk(\TQ)=\Rk(\TQop)=8$ and
+  $\Rk(\TQ\sh\TQop)=\Rk(\TO|_{\HH})\le15$ \;(Theorem~\ref{thm:quat});
+\item[\textup{(4)}] $\Rk(P_m)=3m$ and $\bRk(P_m)=2m+1$ for all $m\ge1$, so that
+  $\bRk(P_m)<\Rk(P_m)$ for $m\ge2$ \;(Theorem~\ref{thm:pencil}).
+\end{enumerate}
+The formalization restates these results in a challenge file whose
+definitions depend on Mathlib alone, with a matching solution file that
+derives them from the library; the pencil statement is recorded there for
+$m\ge2$. The scope of the formalization beyond the main theorems is as
+follows.
+
+\emph{Formalized as stated.} The Hurwitz identities
+(Lemma~\ref{lem:hurwitz}), the pencil and substitution lemmas
+(Lemmas~\ref{lem:pencil} and~\ref{lem:subst}), the lower bounds
+(Theorem~\ref{thm:lower}), the certified real solutions of the three
+polynomial systems (Theorems~\ref{thm:upper25} and~\ref{thm:quat15},
+Proposition~\ref{prop:nodes}), the steps of the reconstruction
+(Lemmas~\ref{lem:node} and~\ref{lem:syzygies}, Theorem~\ref{thm:tau13}), and
+the rank of quaternion multiplication (Proposition~\ref{prop:quat8}), up to
+the conventions of Remark~\ref{rem:conventions}. All numerical
+certificates, including the interval arithmetic of Section~\ref{sec:tau},
+are evaluated over exact rational numbers by kernel reduction, without
+compiled evaluation and without external oracles.
+
+\emph{Formalized in a specialized form.} The quantitative existence
+principle (Theorem~\ref{thm:krawczyk}) and ten auxiliary statements are given
+in the text in a more general or more convenient form than the main proofs
+require. The formalization contains them in the form in which those proofs
+use them; Table~\ref{tab:formal} lists that form for each. The general
+statements are proved in the text.
+
+\emph{Not formalized.} The six statements marked \emph{paper proof},
+among them the complex rank and border rank of $\tauO$
+(Proposition~\ref{prop:complex}) and the lower bound
+$\Rk(\TO|_{\HH})\ge14$ (Proposition~\ref{prop:hurwitz}), are proved in full
+in the text and are not formally verified. The same applies to the remarks
+and to the discussion between the numbered statements. Results quoted from
+the literature without proof are not formalized, and the numerical
+observations, namely
+the Jacobian rank $190$, the experiments of Remark~\ref{rem:geometry} and
+those mentioned in Section~\ref{sec:open}, are reported as observations
+and carry no proof.
+
+\begin{table}[!b]
+\centering
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.755\textwidth}@{}}
+\toprule
+statement & form contained in the formalization\\
+\midrule
+Lemma~\ref{lem:blocks}
+  & the block form of the four slices $L_{e_0},\dots,L_{e_3}$, and
+    \eqref{eq:tau-normal} for the three slices of $\tauO$\\
+Theorem~\ref{thm:krawczyk}
+  & for maps $F$ that are strictly differentiable at every point, which
+    holds for continuously differentiable maps\\
+Lemma~\ref{lem:V4system}
+  & the character sum, the support of $\TO$, and the implication from a
+    solution of \eqref{eq:V4system} to a decomposition with $25$ terms\\
+Lemma~\ref{lem:frame}
+  & the four identities \eqref{eq:frame4} and the invertibility of
+    $[X_0\,|\,X_1]$\\
+Lemma~\ref{lem:ident}
+  & the implication from the vanishing of the four displayed coefficients
+    to $M_1=M_0B$ and $M_2=M_0C$; the coefficients are shown to vanish for
+    the matrix $M(u)$ of Theorem~\ref{thm:tau13}\\
+Corollary~\ref{cor:compression}
+  & the rank bound for every $r$ from $M(u)=M_0L_u$ with $M_0$ invertible;
+    this identity is derived for the same matrix $M(u)$\\
+Lemma~\ref{lem:polar}
+  & $v=c\,V(s)$ for every nonzero $v$ and every zero $s\ne0$ of $q_v$; two
+    distinct zeros of $q_v$ when $v_0^2+v_1^2>0$\\
+Lemma~\ref{lem:division}
+  & for the four syzygies of Lemma~\ref{lem:syzygies}, under the additional
+    hypothesis $v_0^2+v_1^2>0$\\
+Lemma~\ref{lem:iota}
+  & for $r=15$\\
+Lemma~\ref{lem:trace}
+  & $f(T)\ge0$ whenever $\Rk(T)\le n$; the passage to the closure for the
+    pencils $P_m$\\
+Lemma~\ref{lem:cyclic}
+  & for $n\ge1$ and $B$ given with an invertible matrix
+    $[x\,|\,Bx\,|\dots|\,B^{n-1}x]$; for unreduced Hessenberg matrices\\
+\bottomrule
+\end{tabular}
+\caption{Statements that the formalization contains in a specialized form.
+The hypothesis $v_0^2+v_1^2>0$ is certified at the thirteen points of
+Proposition~\ref{prop:nodes}, which is where the two lemmas are applied.}
+\label{tab:formal}
+\end{table}
+
+\paragraph{Organization.}
+Section~\ref{sec:prelim} fixes conventions and proves the quantitative
+Krawczyk theorem used for all existence statements. Section~\ref{sec:lower}
+contains the lower bounds. Section~\ref{sec:V4} constructs the
+$V_4$-invariant decomposition of $\TO$. Section~\ref{sec:tau}, the core of
+the paper, proves $\Rk(\tauO)\le13$. Section~\ref{sec:quat} treats the
+quaternion tensor $\TQ\sh\TQop$, and Section~\ref{sec:pencil} the rotation
+pencils. Open problems are collected in Section~\ref{sec:open}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Tensors as tuples of slices}
+
+A tensor in $\RR^p\otimes\RR^m\otimes\RR^n$ is written as a tuple
+$T=(T_1,\dots,T_p)$ of $m\times n$ real matrices, its \emph{slices}.
+
+\begin{definition}[Rank and border rank]\label{def:rank}
+The tensor $T=(T_1,\dots,T_p)$ has \emph{rank at most $r$} if there are
+vectors $u_t\in\RR^m$, $v_t\in\RR^n$, $w_t\in\RR^p$ for $t=1,\dots,r$ with
+\begin{equation}\label{eq:rank}
+  T_k=\sum_{t=1}^r w_t(k)\,u_tv_t\tp\qquad(k=1,\dots,p).
+\end{equation}
+The \emph{rank} $\Rk(T)$ is the least such $r$. The tensor has \emph{border
+rank at most $r$} if it is a limit of tensors of rank at most $r$, and
+$\bRk(T)$ is the least such $r$. Ranks over $\CC$ are defined in the same
+way and are written $\Rk_{\CC}$, $\bRk_{\CC}$.
+\end{definition}
+
+Border rank was introduced in~\cite{BCLR}; see~\cite{BCS,Landsberg} for
+background.
+
+In matrix form, \eqref{eq:rank} reads $T_k=U\,\diag(w_1(k),\dots,w_r(k))\,V$
+with $U\in\RR^{m\times r}$ and $V\in\RR^{r\times n}$. The following
+invariances are immediate from the definition and are used without comment.
+If $S_j=\sum_kg_{jk}T_k$ for a matrix $(g_{jk})$, then $\Rk(S)\le\Rk(T)$,
+with equality if $(g_{jk})$ is invertible; in particular the rank depends
+only on the span of the slices when they are linearly independent. If $X,Y$
+are matrices, then $\Rk(XT_1Y,\dots,XT_pY)\le\Rk(T)$, with equality if $X$
+and $Y$ are invertible. Rank is unchanged when all slices are transposed,
+and more generally under any permutation of the three factors. We call two
+tensors \emph{equivalent}, written $T\cong T'$, if they differ by invertible
+linear maps on the three factors.
+
+\begin{definition}[Two sums]\label{def:sums}
+Let $T=(T_1,\dots,T_p)$ and $T'=(T'_1,\dots,T'_p)$ have the same number of
+slices, of sizes $m\times n$ and $m'\times n'$. Their \emph{shared-mode sum}
+is the tensor
+\[
+  T\sh T'=\bigl(\diag(T_1,T'_1),\dots,\diag(T_p,T'_p)\bigr)
+  \in\RR^p\otimes\RR^{m+m'}\otimes\RR^{n+n'} .
+\]
+The \emph{direct sum} of $T$ and a tensor $T''$ with $p''$ slices is the
+tensor $T\oplus T''\in\RR^{p+p''}\otimes\RR^{m+m''}\otimes\RR^{n+n''}$ with
+the $p+p''$ slices $\diag(T_k,0)$ and $\diag(0,T''_l)$.
+\end{definition}
+
+If $T$ and $T'$ are the tensors of bilinear maps $f(a,x)$ and $f'(a',x')$,
+then $T\oplus T'$ is the tensor of $((a,a'),(x,x'))\mapsto(f(a,x),f'(a',x'))$
+and $T\sh T'$ that of its restriction $(a,(x,x'))\mapsto(f(a,x),f'(a,x'))$
+to the diagonal $a=a'$. The slices of $T\sh T'$ are the sums of
+corresponding slices of $T\oplus T'$, so
+\begin{equation}\label{eq:subadd}
+  \max\{\Rk(T),\Rk(T')\}\;\le\;\Rk(T\sh T')\;\le\;\Rk(T\oplus T')\;\le\;\Rk(T)+\Rk(T') .
+\end{equation}
+Strassen's direct sum conjecture~\cite{Strassen1973} asserted equality in the
+last inequality; it was refuted by Shitov~\cite{Shitov}. Strict inequality
+between the outer terms of \eqref{eq:subadd} is a weaker phenomenon, already
+visible for pencils (Remark~\ref{rem:pencil-additivity}).
+
+\subsection{Octonions}
+
+We use the Cayley--Dickson description $\OO=\HH\oplus\HH$ with product and
+norm
+\begin{equation}\label{eq:CD}
+  (a,b)(c,d)=(ac-\bar db,\;da+b\bar c),\qquad \abs{(a,b)}^2=\abs a^2+\abs b^2 ,
+\end{equation}
+and the basis $e_0,\dots,e_7$ in which $e_0,\dots,e_3$ are $(1,0)$, $(i,0)$,
+$(j,0)$, $(k,0)$ and $e_4,\dots,e_7$ are $(0,1)$, $(0,i)$, $(0,j)$, $(0,k)$.
+Then $e_ie_j=\pm e_{i\oplus j}$, where $i\oplus j$ is the bitwise sum of the
+indices modulo~$2$, so that $\OO$ is graded by the group $(\mathbb Z/2)^3$. For
+$a=\sum a_ie_i$ the matrix of left multiplication is
+\begin{equation}\label{eq:La}
+\setlength{\arraycolsep}{3.5pt}
+L_a=\begin{pmatrix}
+a_0&-a_1&-a_2&-a_3&-a_4&-a_5&-a_6&-a_7\\
+a_1&a_0&-a_3&a_2&-a_5&a_4&a_7&-a_6\\
+a_2&a_3&a_0&-a_1&-a_6&-a_7&a_4&a_5\\
+a_3&-a_2&a_1&a_0&-a_7&a_6&-a_5&a_4\\
+a_4&a_5&a_6&a_7&a_0&-a_1&-a_2&-a_3\\
+a_5&-a_4&a_7&-a_6&a_1&a_0&a_3&-a_2\\
+a_6&-a_7&-a_4&a_5&a_2&-a_3&a_0&a_1\\
+a_7&a_6&-a_5&-a_4&a_3&a_2&-a_1&a_0
+\end{pmatrix}.
+\end{equation}
+The \emph{structure tensor} $\TO\in\RR^8\otimes\RR^8\otimes\RR^8$ is the
+tensor with the eight slices $L_{e_0},\dots,L_{e_7}$; as a trilinear form it
+is $(a,x,z)\mapsto\pair{ax}{z}$.
+
+\begin{lemma}[Hurwitz identities]\label{lem:hurwitz}
+For all $a,b\in\OO$,
+\[
+  L_a\tp L_a=\abs a^2I,\qquad L_a\tp L_b+L_b\tp L_a=2\pair abI .
+\]
+If $a,b$ are orthonormal, then $L_a$ is orthogonal and $S=L_a^{-1}L_b$
+satisfies $S\tp=-S$ and $S^2=-I$.
+\end{lemma}
+
+\begin{proof}
+The first identity states that the norm is multiplicative,
+$\abs{ax}=\abs a\abs x$~\cite{Baez,SpringerVeldkamp}; it can also be read off
+from \eqref{eq:La}. The second is its polarization. For orthonormal $a,b$
+the matrix $S=L_a\tp L_b$ is skew by the second identity, and
+$S\tp S=L_b\tp L_aL_a\tp L_b=I$, hence $S^2=-S\tp S=-I$.
+\end{proof}
+
+\begin{lemma}[Quaternionic block structure]\label{lem:blocks}
+Let $L^{\HH}_a$ and $R^{\HH}_a$ denote the $4\times4$ matrices of
+$x\mapsto ax$ and $x\mapsto xa$ on $\HH$. For $a\in\HH=\spn{e_0,\dots,e_3}$,
+\[
+  L_a=\diag\bigl(L^{\HH}_a,R^{\HH}_a\bigr),
+  \qquad\text{so}\qquad \TO|_{\HH}=\TQ\sh\TQop .
+\]
+If moreover $a\in\spn{1,i,j}$, then $R^{\HH}_a=D_4L^{\HH}_aD_4$ with
+$D_4=\diag(1,1,1,-1)$. Consequently, with $D=\diag(1,1,1,1,1,1,1,-1)$,
+\begin{equation}\label{eq:tau-normal}
+  \tauO=\bigl(DID,\;DBD,\;DCD\bigr),\qquad
+  B=\diag(L_i,L_i),\quad C=\diag(L_j,L_j),
+\end{equation}
+where
+\[
+  L_i=\smat{0&-1&0&0\\1&0&0&0\\0&0&0&-1\\0&0&1&0},\qquad
+  L_j=\smat{0&0&-1&0\\0&0&0&1\\1&0&0&0\\0&-1&0&0}
+\]
+are the matrices of left multiplication by $i$ and $j$ on $\HH$. Thus
+$\tauO\cong\tauH\sh\tauH$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:CD}, $(a,0)(c,d)=(ac,da)$, which is the block form. The linear
+map $\theta$ of $\HH$ fixing $1,i,j$ and sending $k$ to $-k$ is an
+anti-automorphism, since $\theta(ij)=-k=ji=\theta(j)\theta(i)$. Its matrix
+is $D_4$, and $\theta(ax)=\theta(x)a$ for $a\in\spn{1,i,j}$ gives
+$D_4L^{\HH}_a=R^{\HH}_aD_4$.
+\end{proof}
+
+The matrices $B$ and $C$ of \eqref{eq:tau-normal} satisfy
+\begin{equation}\label{eq:clifford}
+  B^2=C^2=-I,\qquad BC=-CB ,
+\end{equation}
+and these relations are all that Section~\ref{sec:tau} uses.
+
+\begin{remark}[Conventions of the formalization]\label{rem:conventions}
+The formalization orders the factors of some tensors differently. Its
+octonion tensor has the entries $\pair{e_ie_j}{e_k}$ with $k$ as the slice
+index, which is a permutation of the factors of $\TO$, and its quaternion
+tensors have the slices $L_a\tp$ and $R_a\tp$ where the text has $L_a$ and
+$R_a$. Since $L_a\tp=L_{\bar a}$ and $R_a\tp=R_{\bar a}$, the change of basis
+$a\mapsto\bar a$ of the slice space intertwines the two conventions, so the
+transposed tensors are equivalent to $\TQ$, $\TQop$ and $\TQ\sh\TQop$ and
+all rank statements transfer. The tensors $\tauO$ and $\TO|_{\HH}$ are
+stored with the slices of the text.
+\end{remark}
+
+\subsection{A quantitative existence theorem}
+
+All upper bounds in this paper assert the existence of real solutions of
+polynomial systems near explicit rational points. They rest on one
+quantitative form of the Newton--Kantorovich--Krawczyk
+principle~\cite{Krawczyk,Rump}, stated for underdetermined systems. Vectors
+carry the supremum norm $\norm x=\max_i\abs{x_i}$ and matrices the induced
+norm $\norm A=\max_i\sum_j\abs{A_{ij}}$.
+
+\begin{theorem}[Krawczyk test with a right inverse]\label{thm:krawczyk}
+Let $F\colon\RR^M\to\RR^N$ be continuously differentiable with Jacobian
+matrix $J(x)$. Let $x_0\in\RR^M$, let $R$ be an $M\times N$ matrix, and let
+$\eps,\alpha,r,C_1,C_2\ge0$ and $\rho>0$ be such that
+\begin{enumerate}
+\item[\textup{(i)}] $\norm{F(x_0)}\le\eps$, \quad
+  $\norm{I-J(x_0)R}\le\alpha$, \quad $\norm R\le r$;
+\item[\textup{(ii)}] $\norm{J(x_0+\Delta)-J(x_0)}\le C_1\norm\Delta+C_2\norm\Delta^2$
+  whenever $\norm\Delta\le r\rho$;
+\item[\textup{(iii)}] $\theta:=\alpha+C_1r^2\rho+C_2r^3\rho^2<1$ and
+  $\eps\le(1-\theta)\rho$.
+\end{enumerate}
+Then there is $y\in\RR^N$ with $\norm y\le\rho$ and $F(x_0+Ry)=0$. Moreover
+the Jacobian $J(x_0+Ry)$ is surjective.
+\end{theorem}
+
+\begin{proof}
+Let $\mathsf B=\{y\in\RR^N:\norm y\le\rho\}$ and define
+$g\colon\mathsf B\to\RR^N$ by $g(y)=y-F(x_0+Ry)$. Fixed points of $g$ are
+the solutions sought. For $y\in\mathsf B$ put $\Delta=Ry$, so that
+$\norm\Delta\le r\rho$. The derivative of $g$ at $y$ is
+\[
+  Dg(y)=I-J(x_0+\Delta)R=\bigl(I-J(x_0)R\bigr)-\bigl(J(x_0+\Delta)-J(x_0)\bigr)R ,
+\]
+and by \textup{(i)} and \textup{(ii)}
+\[
+  \norm{Dg(y)}\;\le\;\alpha+\bigl(C_1r\rho+C_2r^2\rho^2\bigr)r\;=\;\theta .
+\]
+The ball $\mathsf B$ is convex, so the mean value inequality shows that $g$
+is $\theta$-Lipschitz on $\mathsf B$. Since $g(0)=-F(x_0)$,
+\[
+  \norm{g(y)}\;\le\;\norm{g(0)}+\theta\norm y\;\le\;(1-\theta)\rho+\theta\rho\;=\;\rho
+  \qquad(y\in\mathsf B),
+\]
+by \textup{(iii)}. Thus $g$ maps the complete metric space $\mathsf B$ into
+itself and is a contraction, and the Banach fixed point theorem gives
+$y\in\mathsf B$ with $g(y)=y$, that is, $F(x_0+Ry)=0$. At this point
+$\norm{I-J(x_0+Ry)R}\le\theta<1$, so $J(x_0+Ry)R$ is invertible by the
+Neumann series, and $J(x_0+Ry)$ is surjective.
+\end{proof}
+
+The theorem is applied to three kinds of polynomial systems, with rational
+data $x_0$, $R$ and rational bounds. The systems for the decompositions of
+$\TO$ and of $\TQ\sh\TQop$ are cubic. The thirteen systems of
+Proposition~\ref{prop:nodes} consist of one equation of degree $3$ and one
+of degree $7$. Table~\ref{tab:krawczyk} lists the parameters. In each case
+the bounds in \textup{(i)} are verified by exact rational arithmetic. For
+the cubic systems the Lipschitz bound \textup{(ii)} follows from a bound on
+the coordinates in the ball; for the systems of degrees $3$ and $7$ it
+follows from a bound on the second derivatives, computed from the
+coefficients. The solution set near $x_0+Ry$ is a manifold of dimension $M-N$ by
+surjectivity of the Jacobian; only the existence of one real point on it is
+used.
+
+\begin{table}[htb]
+\centering
+\small\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+system & $N\times M$ & $\eps$ & $\alpha$ & $r$ & $C_1$ & $C_2$ & $\rho$ & $\theta$\\
+\midrule
+$\TO$, Section~\ref{sec:V4}
+  & $128\times150$ & $1.38\cdot10^{-10}$ & $1.11\cdot10^{-2}$ & $501.42$ & $1350$ & $75$ & $10^{-9}$ & $0.351$\\
+$\TQ\sh\TQop$, Section~\ref{sec:quat}
+  & $144\times180$ & $5\cdot10^{-12}$ & $4\cdot10^{-4}$ & $148$ & $270$ & $45$ & $10^{-11}$ & $4.6\cdot10^{-4}$\\
+nodes, Section~\ref{sec:tau}
+  & $2\times2$ & $10^{-34}$ & $10^{-16}$ & $1$ & $2\cdot10^{5}$ & $0$ & $10^{-24}$ & $1.1\cdot10^{-16}$\\
+\bottomrule
+\end{tabular}
+\caption{Parameters of the three applications of
+Theorem~\ref{thm:krawczyk}: the $V_4$-invariant system for $\TO$, the
+symmetric system for $\TQ\sh\TQop$, and the thirteen systems of
+Proposition~\ref{prop:nodes}, called nodes. Shown are the number of
+equations $N$ and of unknowns $M$ and the verified rational bounds, rounded
+upwards for display. The last row is applied thirteen times.}
+\label{tab:krawczyk}
+\end{table}
+
+\section{Lower bounds by substitution}\label{sec:lower}
+
+The lower bounds combine a rank estimate for pencils carrying a complex
+structure with the substitution method. Both steps appear in~\cite{Jain};
+we give short proofs in the form needed later.
+
+\begin{lemma}[Pencils with a complex structure]\label{lem:pencil}
+Let $n=2m$ and let $A,B$ be real $n\times n$ matrices with $A$ invertible
+and $(A^{-1}B)^2=-I$. Then $\Rk(A,B)\ge3m$.
+\end{lemma}
+
+\begin{proof}
+Put $S=A^{-1}B$ and suppose that $A=\sum_{t=1}^r\alpha_tu_tv_t\tp$ and
+$B=\sum_{t=1}^r\beta_tu_tv_t\tp$, where no pair $(\alpha_t,\beta_t)$ is
+zero.
+
+\emph{Normalization.} Choose $c\in\RR$ with $\alpha_t+c\beta_t\ne0$ for all
+$t$, and replace $(A,B)$ by $(A+cB,\;B-cA)$. The new pair is expressed
+through the same $r$ rank-one matrices. Since $A+cB=A(I+cS)$ and
+$B-cA=A(S-cI)=AS(I+cS)$, the new first matrix is invertible, with
+$(I+cS)(I-cS)=(1+c^2)I$, and the new quotient is $(I+cS)^{-1}S(I+cS)=S$. We
+may therefore assume $\alpha_t\ne0$ for all $t$. Let $P$ be the
+$n\times r$ matrix with columns $\alpha_tA^{-1}u_t$, let $Q$ be the
+$r\times n$ matrix with rows $v_t\tp$, and let
+$\Lambda=\diag(\beta_t/\alpha_t)$. Then
+\[
+  PQ=I_n,\qquad P\Lambda Q=S .
+\]
+
+\emph{Two rank estimates.} The matrix $QP$ is idempotent of rank $n$, so
+$E=I_r-QP$ is idempotent of rank $r-n$. From $S^2=-I$,
+\[
+  -I=P\Lambda\,QP\,\Lambda Q=P\Lambda^2Q-P\Lambda E\Lambda Q ,
+  \qquad\text{that is,}\qquad
+  P(\Lambda^2+I)Q=P\Lambda E\Lambda Q .
+\]
+The right-hand side has rank at most $r-n$. On the left,
+$\Lambda^2+I$ is a real diagonal matrix with entries at least $1$, hence
+invertible, and Sylvester's inequality
+$\rk(XY)\ge\rk X+\rk Y-r$ for $X=P$ and $Y=(\Lambda^2+I)Q$ gives rank at
+least $2n-r$. Therefore $2n-r\le r-n$, and $r\ge\tfrac32n=3m$.
+\end{proof}
+
+The proof uses the real numbers at one point only: $\Lambda^2+I$ is
+invertible. Over $\CC$ the entries of $\Lambda$ may equal $\pm i$, and
+indeed $\Rk_{\CC}(A,B)=n$, since $S$ is diagonalizable over $\CC$.
+
+\begin{lemma}[Substitution]\label{lem:subst}
+Let $T=(T_1,\dots,T_p)$ be a tensor with $\Rk(T)\le r+s$ and $p\ge s+2$.
+Then there are orthonormal vectors $a,b\in\RR^p$ such that the pencil
+$\bigl(\sum_ka_kT_k,\;\sum_kb_kT_k\bigr)$ has rank at most $r$.
+\end{lemma}
+
+\begin{proof}
+Write $T_k=\sum_{t=1}^{r+s}w_t(k)u_tv_t\tp$. The orthogonal complement of
+$w_{r+1},\dots,w_{r+s}$ in $\RR^p$ has dimension at least $p-s\ge2$; let
+$a,b$ be orthonormal vectors in it. Then
+$\sum_ka_kT_k=\sum_{t\le r}\pair a{w_t}u_tv_t\tp$, and likewise for $b$.
+\end{proof}
+
+\begin{theorem}[Lower bounds]\label{thm:lower}
+$\Rk(\TO)\ge18$ and $\Rk(\tauO)\ge13$.
+\end{theorem}
+
+\begin{proof}
+Let $W\subseteq\OO$ be a subspace of dimension $k\ge2$ with orthonormal basis
+$w_1,\dots,w_k$, and suppose that $\Rk(\TO|_W)\le k+9=11+(k-2)$. By
+Lemma~\ref{lem:subst} with $r=11$ and $s=k-2$ there are orthonormal
+$a,b\in\RR^k$ such that the pencil $(L_{a'},L_{b'})$ has rank at most $11$,
+where $a'=\sum a_iw_i$ and $b'=\sum b_iw_i$ are orthonormal octonions. By
+Lemma~\ref{lem:hurwitz}, $L_{a'}$ is invertible and
+$(L_{a'}^{-1}L_{b'})^2=-I$, so Lemma~\ref{lem:pencil} with $m=4$ gives rank
+at least $12$, a contradiction. Hence $\Rk(\TO|_W)\ge k+10$. For $W=\OO$
+this is $18$, and for $W=\spn{1,e_1,e_2}$ it is $13$.
+\end{proof}
+
+The argument used only the Hurwitz identities, and it applies to any
+family of matrices satisfying them.
+
+\begin{proposition}[Hurwitz families; paper proof]\label{prop:hurwitz}
+Let $n\ge1$ and let $A_1,\dots,A_p$ with $p\ge2$ be real $n\times n$
+matrices such that $A_k\tp A_l+A_l\tp A_k=2\delta_{kl}I$ for all $k,l$. Then
+$n$ is even and
+\[
+  \Rk(A_1,\dots,A_p)\;\ge\;\tfrac32n+p-2 .
+\]
+In particular:
+\begin{enumerate}
+\item[\textup{(a)}] $\Rk(\TO|_W)\ge\dim W+10$ for every subspace $W\subseteq\OO$
+  of dimension at least two, and so $\Rk(\TO|_{\HH})=\Rk(\TQ\sh\TQop)\ge14$;
+\item[\textup{(b)}] $\Rk(\TQ)\ge8$ and $\Rk(\tauH)\ge7$;
+\item[\textup{(c)}] for $m\ge1$ the shared-mode sum
+  $\tau_m=\tauH\sh\dots\sh\tauH$ of $m$ copies of $\tauH$ satisfies
+  $6m+1\le\Rk(\tau_m)\le7m$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For orthonormal $a,b\in\RR^p$ the matrices $A=\sum a_kA_k$ and
+$B=\sum b_kA_k$ satisfy $A\tp A=B\tp B=I$ and $A\tp B+B\tp A=0$, so
+$S=A^{-1}B=A\tp B$ is skew with $S\tp S=I$ and $S^2=-I$. In particular
+$\det(S)^2=(-1)^n$ forces $n$ to be even, so that $n\ge2$ and
+$\tfrac32n-1\ge0$. If the rank were at most
+$(\tfrac32n-1)+(p-2)$, Lemma~\ref{lem:subst} would produce such a pencil of
+rank at most $\tfrac32n-1$, contradicting Lemma~\ref{lem:pencil}. Part
+\textup{(a)} is the case of $A_k=L_{w_k}$ for an orthonormal basis of $W$,
+by Lemma~\ref{lem:hurwitz} and Lemma~\ref{lem:blocks}. The quaternions
+satisfy the same identities with $n=4$, which gives \textup{(b)} for $p=4$
+and $p=3$. In \textup{(c)} the slices $I_m\otimes I_4$, $I_m\otimes L_i$,
+$I_m\otimes L_j$ are a Hurwitz family with $n=4m$ and $p=3$, and the upper
+bound is \eqref{eq:subadd} with $\Rk(\tauH)\le7$.
+\end{proof}
+
+The bound $\Rk(\tauH)\le7$ used in \textup{(c)} is witnessed by an explicit
+rational decomposition, displayed in Table~\ref{tab:tauH}: with the rows
+$u_t,v_t,w_t$ of the table, the $k$-th slice of $\tauH=(I,L_i,L_j)$ equals
+$\sum_{t=1}^7w_t(k)\,u_tv_t\tp$. Hence $\Rk(\tauH)=7$, as stated
+in~\cite{Jain}. For $m=1,2$ the lower bound in \textup{(c)} is attained, the
+second case being Theorem~\ref{thm:tau}.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$t$ & $2u_t$ & $v_t$ & $w_t$\\
+\midrule
+$1$ & $(1,0,0,1)$ & $(0,1,-1,0)$ & $(0,-2,0)$\\
+$2$ & $(0,-1,-1,0)$ & $(0,1,1,0)$ & $(-2,0,0)$\\
+$3$ & $(0,1,-1,0)$ & $(-1,0,0,1)$ & $(0,0,2)$\\
+$4$ & $(0,0,1,-1)$ & $(0,1,0,1)$ & $(-1,-1,1)$\\
+$5$ & $(0,0,-1,-1)$ & $(0,-1,0,1)$ & $(-1,1,-1)$\\
+$6$ & $(1,1,0,0)$ & $(1,0,-1,0)$ & $(1,1,1)$\\
+$7$ & $(1,-1,0,0)$ & $(1,0,1,0)$ & $(1,-1,-1)$\\
+\bottomrule
+\end{tabular}
+\caption{A rational decomposition of $\tauH=(I,L_i,L_j)$ into seven terms.}
+\label{tab:tauH}
+\end{table}
+
+\begin{remark}[Scope of the method]\label{rem:scope}
+For an even-dimensional real normed division algebra of dimension $n$,
+that is, a real algebra with a positive definite multiplicative norm, the
+proposition gives $\tfrac52n-2$, which is~\cite[Theorem~4]{Jain} and
+improves the bound $2n-1$ of~\cite{FiducciaZalcstein} for $n\ge4$. Positive
+definiteness is essential: the split composition algebra $\RR\times\RR$
+has the multiplicative but indefinite norm $(x,y)\mapsto xy$, and its rank
+is $2<3$. The method cannot give more: the
+pencil of Lemma~\ref{lem:pencil} has rank exactly $\tfrac32n$ by
+Theorem~\ref{thm:pencil}, and each substitution step gains exactly one.
+By the same theorem the border rank of that pencil is only $n+1$, so the
+argument says nothing about border rank beyond the trivial bound.
+\end{remark}
+
+\section{A \texorpdfstring{$V_4$}{V4}-invariant decomposition of octonion multiplication}\label{sec:V4}
+
+In this section $\TO$ is regarded as the element of
+$\RR^8\otimes\RR^8\otimes\RR^8$ with coordinates
+$t_{ijk}=\pair{e_ie_j}{e_k}$. Its entries are $0$ and $\pm1$, and
+$t_{ijk}\ne0$ exactly when $i\oplus j\oplus k=0$.
+
+\subsection{The symmetric ansatz}
+
+Because $e_ie_j=\pm e_{i\oplus j}$, every character $\chi$ of the grading
+group $(\mathbb Z/2)^3$ defines an automorphism $e_i\mapsto\chi(i)e_i$ of
+$\OO$. Let
+\[
+  \sigma_1=\diag(1,1,1,1,-1,-1,-1,-1),\qquad
+  \sigma_2=\diag(1,1,-1,-1,1,1,-1,-1),
+\]
+and let $V_4=\{1,\sigma_1,\sigma_2,\sigma_1\sigma_2\}$ be the Klein
+four-group they generate. Each $g\in V_4$ is an orthogonal automorphism of
+$\OO$, so $(g\otimes g\otimes g)\TO=\TO$. The subspace of $\OO$ fixed by
+$V_4$ is $\spn{e_0,e_1}\cong\CC$. We look for decompositions that consist of
+six $V_4$-orbits of four terms and one fixed term:
+\begin{equation}\label{eq:V4ansatz}
+  \TO=\sum_{t=1}^{6}\,\sum_{g\in V_4}ga_t\otimes gb_t\otimes gc_t
+     \;+\;a_0\otimes b_0\otimes c_0,
+  \qquad a_t,b_t,c_t\in\RR^8,\quad a_0,b_0,c_0\in\spn{e_0,e_1}.
+\end{equation}
+The right-hand side has $6\cdot4+1=25$ terms and
+$6\cdot24+3\cdot2=150$ parameters.
+
+\begin{lemma}[Reduced system]\label{lem:V4system}
+Call a triple $(i,j,k)\in\{0,\dots,7\}^3$ \emph{admissible} if
+$i\oplus j\oplus k\in\{0,1\}$; there are $128$ admissible triples. The
+identity \eqref{eq:V4ansatz} holds if and only if
+\begin{equation}\label{eq:V4system}
+  4\sum_{t=1}^{6}a_t(i)\,b_t(j)\,c_t(k)\;+\;\epsilon_{ijk}\,a_0(i)\,b_0(j)\,c_0(k)
+  \;=\;t_{ijk}
+  \qquad\text{for all admissible }(i,j,k),
+\end{equation}
+where $\epsilon_{ijk}=1$ if $i,j,k\in\{0,1\}$ and $\epsilon_{ijk}=0$
+otherwise.
+\end{lemma}
+
+\begin{proof}
+The element $g\in V_4$ acts on $e_i$ by a sign $\chi_g(i)$, and
+$i\mapsto\chi_g(i)$ is a character of $(\mathbb Z/2)^3$. The $(i,j,k)$
+coordinate of $\sum_gga\otimes gb\otimes gc$ is therefore
+\[
+  a(i)\,b(j)\,c(k)\sum_{g\in V_4}\chi_g(i\oplus j\oplus k) .
+\]
+The characters $\chi_g$ are trivial exactly on $\{0,1\}$, so by orthogonality
+the sum equals $4$ if $(i,j,k)$ is admissible and $0$ otherwise. The fixed
+term is supported on $\{0,1\}^3$, which consists of admissible triples, and
+$t_{ijk}=0$ for all non-admissible triples. Thus both sides of
+\eqref{eq:V4ansatz} vanish outside the admissible triples and agree on them
+exactly when \eqref{eq:V4system} holds.
+\end{proof}
+
+\subsection{The certificate}
+
+\begin{theorem}[Upper bound]\label{thm:upper25}
+The system \eqref{eq:V4system} of $128$ cubic equations in $150$ unknowns
+has a real solution. Consequently $\Rk(\TO)\le25$.
+\end{theorem}
+
+\begin{proof}
+Let $F\colon\RR^{150}\to\RR^{128}$ be the difference of the two sides of
+\eqref{eq:V4system}. We apply Theorem~\ref{thm:krawczyk} with an explicit
+point $x_0\in10^{-12}\,\mathbb Z^{150}$, an explicit matrix
+$R\in10^{-6}\,\mathbb Z^{150\times128}$, the radius $\rho=10^{-9}$, and the
+bounds
+\[
+  \eps=\tfrac{8581613058795850733589783}{62500000000000000000000000000000000},
+  \qquad
+  \alpha=\tfrac{5540742913947356100864311983}{500000000000000000000000000000},
+  \qquad
+  r=\tfrac{100282453}{200000}.
+\]
+The three inequalities of hypothesis~\textup{(i)} involve only rational
+numbers and are verified exactly. For hypothesis~\textup{(ii)}, all
+coordinates of $x_0$ are at most $9$ in absolute value. Each component of
+$F$ is a sum of seven cubic monomials with coefficients $4,\dots,4,1$, so
+each row of $J(x_0+\Delta)-J(x_0)$ is made up of at most $21$ contributions
+of the form $\lambda\bigl((x'+\delta')(x''+\delta'')-x'x''\bigr)$ with
+$\abs{x'},\abs{x''}\le9$ and $\abs{\delta'},\abs{\delta''}\le\norm\Delta$,
+whose coefficients $\lambda\in\{4,1\}$ add up to $3\cdot25$. Hence
+\[
+  \norm{J(x_0+\Delta)-J(x_0)}\;\le\;75\bigl(18\norm\Delta+\norm\Delta^2\bigr)
+  =1350\norm\Delta+75\norm\Delta^2 ,
+\]
+that is, $C_1=1350$ and $C_2=75$. Then
+$\theta=\alpha+C_1r^2\rho+C_2r^3\rho^2<0.351$ and
+$(1-\theta)\rho>6.4\cdot10^{-10}>\eps$, so hypothesis~\textup{(iii)} holds.
+The theorem yields a real zero of $F$ within distance
+$r\rho<5.1\cdot10^{-7}$ of $x_0$, and Lemma~\ref{lem:V4system} converts it
+into a decomposition \eqref{eq:V4ansatz} with $25$ terms.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:TO}]
+Combine Theorem~\ref{thm:lower} and Theorem~\ref{thm:upper25}.
+\end{proof}
+
+\begin{remark}[Size of the certificate]\label{rem:size}
+Without symmetry a decomposition into $25$ terms has $600$ coordinates and
+must satisfy $512$ equations; the certificate of~\cite{Jain} fixes $88$
+coordinates and works with a square system of size $512$. The ansatz
+\eqref{eq:V4ansatz} divides both numbers by four. The approximate right
+inverse $R$ then has $150\cdot128$ entries instead of $512^2$, and the
+evaluation of $\norm{I-J(x_0)R}$ in exact arithmetic, which dominates the
+cost, becomes feasible inside the kernel of the proof assistant. As
+in~\cite{Jain}, the decomposition is certified to exist near $x_0$; its
+coordinates are real algebraic numbers that are not displayed.
+\end{remark}
+
+\begin{remark}[The four-slice restriction]\label{rem:fourslice}
+The restriction $\TO|_{\HH}$ lies between $\tauO$ and $\TO$
+(Figure~\ref{fig:hierarchy}). By Lemma~\ref{lem:blocks} it is the
+quaternion tensor $\TQ\sh\TQop$, and its decomposition into $15$ terms is
+constructed in Section~\ref{sec:quat} by a second symmetric ansatz.
+\end{remark}
+
+\section{The three-slice tensor: thirteen terms from a rational curve}\label{sec:tau}
+
+By \eqref{eq:tau-normal} the tensor $\tauO$ is equivalent to $(I,B,C)$ with
+the $8\times8$ matrices $B=\diag(L_i,L_i)$ and $C=\diag(L_j,L_j)$, which
+satisfy the relations \eqref{eq:clifford}. For $u\in\CC^3$ put
+\[
+  L_u=u_0I+u_1B+u_2C ,
+\]
+and let $\pair uw=u_0w_0+u_1w_1+u_2w_2$ be the bilinear form on $\CC^3$. A
+real decomposition of $(I,B,C)$ with $r$ terms is an identity
+\begin{equation}\label{eq:dec}
+  L_u=U\Delta_uQ,\qquad \Delta_u=\diag\bigl(\pair{v_1}u,\dots,\pair{v_r}u\bigr),
+\end{equation}
+with $U\in\RR^{8\times r}$, $Q\in\RR^{r\times8}$ and $v_1,\dots,v_r\in\RR^3$.
+Both sides are linear in $u$, so \eqref{eq:dec} holds for all $u\in\CC^3$ as
+soon as it holds for $u\in\RR^3$. The construction of this section
+evaluates it on the conic of null vectors $\pair uu=0$, where $L_u$ becomes
+singular.
+
+\subsection{The null conic and its kernel frame}
+
+For a \emph{spinor} $s=(p,q)\in\CC^2$ let
+\begin{equation}\label{eq:omega}
+  \w(s)=\bigl(p^2-q^2,\;i(p^2+q^2),\;-2pq\bigr),\qquad \shat=(-\bar q,\bar p).
+\end{equation}
+Then $\pair{\w(s)}{\w(s)}=0$, and $s\mapsto[\w(s)]$ parametrizes the null
+conic in $\PP^2$. The \emph{antipode} $s\mapsto\shat$ satisfies
+\begin{equation}\label{eq:antipode}
+  \w(\shat)=-\overline{\w(s)},\qquad \hat{\shat}=-s .
+\end{equation}
+
+\begin{lemma}[Kernel frame]\label{lem:frame}
+Let $X(s)=\diag\bigl(X^\circ(s),X^\circ(s)\bigr)$ be the $8\times4$ matrix
+with the blocks
+\[
+  X^\circ(s)=\begin{pmatrix}p&q\\-ip&iq\\q&-p\\iq&ip\end{pmatrix}.
+\]
+Then $L_{\w(s)}X(s)=0$ for all $s\in\CC^2$. Moreover $X(s)=pX_0+qX_1$ with
+constant matrices $X_0,X_1\in\CC^{8\times4}$ such that the $8\times8$ matrix
+$[X_0\,|\,X_1]$ is invertible.
+\end{lemma}
+
+\begin{proof}
+It suffices to treat one block. For the first column $x=(p,-ip,q,iq)\tp$ of
+$X^\circ(s)$ one has $L_ix=(ip,p,-iq,q)\tp$ and $L_jx=(-q,iq,p,ip)\tp$, and
+the four coordinates of
+$(p^2-q^2)x+i(p^2+q^2)L_ix-2pq\,L_jx$ vanish identically; the second column
+is similar. The eight columns of $[X_0\,|\,X_1]$ are pairwise orthogonal for
+the Hermitian inner product and have squared length $2$.
+\end{proof}
+
+Comparing the coefficients of $p^3,p^2q,pq^2,q^3$ in $L_{\w(s)}X(s)=0$ gives
+the four identities
+\begin{equation}\label{eq:frame4}
+  (I+iB)X_0=0,\qquad (I+iB)X_1=2CX_0,\qquad (-I+iB)X_0=2CX_1,\qquad (-I+iB)X_1=0 .
+\end{equation}
+The frame determines the tensor $(I,B,C)$ up to a common left factor:
+
+\begin{lemma}[Identification]\label{lem:ident}
+Let $M_0,M_1,M_2\in\CC^{8\times8}$ and $M(u)=u_0M_0+u_1M_1+u_2M_2$. If
+$M(\w(s))X(s)=0$ for all $s\in\CC^2$, then
+\[
+  M_1=M_0B\qquad\text{and}\qquad M_2=M_0C .
+\]
+\end{lemma}
+
+\begin{proof}
+The four coefficients of $M(\w(s))X(s)$ are
+\[
+  (M_0+iM_1)X_0,\qquad (M_0+iM_1)X_1-2M_2X_0,\qquad
+  (-M_0+iM_1)X_0-2M_2X_1,\qquad (-M_0+iM_1)X_1 ,
+\]
+and all vanish. Put $E=M_1-M_0B$. Subtracting $M_0$ times the first and the
+last identity of \eqref{eq:frame4} from the first and the last coefficient
+gives $iEX_0=0$ and $iEX_1=0$, so $E=0$ because $[X_0\,|\,X_1]$ is
+invertible. Now substitute $M_1=M_0B$ in the two middle coefficients and
+use the two middle identities of \eqref{eq:frame4}:
+\begin{align*}
+  0&=M_0(I+iB)X_1-2M_2X_0=2(M_0C-M_2)X_0,\\
+  0&=M_0(-I+iB)X_0-2M_2X_1=2(M_0C-M_2)X_1 .
+\end{align*}
+Hence $M_2=M_0C$.
+\end{proof}
+
+\begin{corollary}[Compression criterion]\label{cor:compression}
+Let $v_1,\dots,v_r\in\RR^3$, $P\in\RR^{8\times r}$ and $Q\in\RR^{r\times8}$,
+and put $M(u)=P\Delta_uQ$ with $\Delta_u$ as in \eqref{eq:dec}. If
+$M(\w(s))X(s)=0$ for all $s$ and $M_0=M(e_0)$ is invertible, then
+$L_u=(M_0^{-1}P)\Delta_uQ$ for all $u$, and $\Rk(\tauO)\le r$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:ident}, $M(u)=M_0L_u$.
+\end{proof}
+
+\subsection{Real points and antipodal pairs}
+
+For a spinor $s=(p,q)$ let
+\begin{equation}\label{eq:V}
+  V(s)=\bigl(2\re(\bar pq),\;2\imp(\bar pq),\;\abs p^2-\abs q^2\bigr)\in\RR^3,
+  \qquad \sigma(s)=\abs p^2+\abs q^2 .
+\end{equation}
+These are the Hopf coordinates of $s$, and they satisfy the polynomial
+identities
+\begin{equation}\label{eq:hopf}
+  \pair VV=\sigma^2,\qquad \pair V\w=0,\qquad i\,\w\times\overline\w=2\sigma V,
+  \qquad V(\shat)=-V(s),\quad\sigma(\shat)=\sigma(s).
+\end{equation}
+
+\begin{lemma}[Polar spinors]\label{lem:polar}
+Let $v\in\RR^3$ be nonzero. The binary quadric
+\[
+  q_v(s)=\pair v{\w(s)}=(v_0+iv_1)\,p^2-2v_2\,pq+(-v_0+iv_1)\,q^2
+\]
+has two distinct zeros in $\PP^1$. If $[s]$ is one of them, the other is
+$[\shat]$, and $v=c\,V(s)$ for a nonzero real number $c$.
+\end{lemma}
+
+\begin{proof}
+The discriminant of $q_v$ is $4(v_0^2+v_1^2+v_2^2)\ne0$. Since $v$ is real,
+\eqref{eq:antipode} gives $q_v(\shat)=-\overline{q_v(s)}$, so $\shat$ is a
+zero whenever $s$ is; and $[\shat]\ne[s]$, because $\shat=\lambda s$ would
+imply $-s=\hat{\shat}=\abs\lambda^2s$. If $q_v(s)=0$, then $v$ is orthogonal
+to $\w=\w(s)$ and to $\overline\w$, and by \eqref{eq:hopf}
+\[
+  2\sigma\,(v\times V)=i\,v\times(\w\times\overline\w)
+  =i\bigl(\pair v{\overline\w}\,\w-\pair v\w\,\overline\w\bigr)=0 .
+\]
+As $V(s)\ne0$, the real vectors $v$ and $V(s)$ are proportional.
+\end{proof}
+
+We call $s$ and $\shat$ the \emph{polar spinors} of $v$. Thus the real
+points of the plane $\PP^2$ correspond to the antipodal pairs of $\PP^1$:
+the polar line of $[v]$ meets the null conic in $\w(s)$ and
+$\w(\shat)$.
+
+\begin{lemma}[Hermitian conversion; paper proof]\label{lem:hermitian}
+Let $F$ and $G$ be real ternary forms of the same degree $e\ge1$. There are
+unique real ternary forms $H_{F,G}$ of degree $2e$ and $J_{F,G}$ of degree
+$2e-1$ such that
+\begin{equation}\label{eq:hermitian}
+  F(\w(s))\,\overline{G(\w(s))}=H_{F,G}(V(s))+i\,\sigma(s)\,J_{F,G}(V(s))
+  \qquad\text{for all }s\in\CC^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The left-hand side $f(s)$ is bihomogeneous of bidegree $(2e,2e)$ in
+$(s,\bar s)$, hence a polynomial of degree $2e$ in the four products
+\[
+  p\bar p=\tfrac12(\sigma+V_2),\qquad q\bar q=\tfrac12(\sigma-V_2),\qquad
+  \bar pq=\tfrac12(V_0+iV_1),\qquad p\bar q=\tfrac12(V_0-iV_1).
+\]
+Eliminating even powers of $\sigma$ by $\sigma^2=\pair VV$ gives
+$f=H(V)+\sigma J'(V)$ with complex forms $H$, $J'$ of degrees $2e$ and
+$2e-1$. They are unique because $V(s)$ ranges over all of $\RR^3$ and
+$\sigma=\abs V$. By \eqref{eq:antipode} and since $F,G$ are real of the
+same degree, $f(\shat)=\overline{f(s)}$; by \eqref{eq:hopf} the antipode
+replaces $(V,\sigma)$ by $(-V,\sigma)$. Comparing
+$f(\shat)=H(V)-\sigma J'(V)$ with $\overline{f(s)}$ shows that $H$ has real
+coefficients and $J'$ purely imaginary ones.
+\end{proof}
+
+For the four pairs of forms used below, $H_{F,G}$ and $J_{F,G}$ are explicit
+polynomials with rational coefficients, and \eqref{eq:hermitian} is a finite
+polynomial identity. Note that $H_{F,F}(V(s))=\abs{F(\w(s))}^2$ and
+$J_{F,F}=0$.
+
+\subsection{Anatomy of a minimal decomposition}
+
+Before constructing a decomposition we show what one must look like. This
+subsection explains the construction, and its results are not used in the
+proof of Theorem~\ref{thm:tau}.
+
+\begin{lemma}[paper proof]\label{lem:AB}
+\begin{enumerate}
+\item[\textup{(a)}] For $s\ne0$ the matrix $L_{\w(s)}$ has rank $4$, and
+  the columns of $X(s)$ form a basis of its kernel.
+\item[\textup{(b)}] The matrices $B$ and $C$ have no common eigenvector in
+  $\CC^8$, neither from the right nor from the left.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(a)} The columns of $X(s)$ are pairwise orthogonal of squared
+length $2\sigma(s)\ne0$, so $\dim\ker L_{\w}\ge4$. For
+$u\in\CC^3$ let $u^*=(u_0,-u_1,-u_2)$. The relations \eqref{eq:clifford}
+give $L_uL_{w^*}+L_wL_{u^*}=2\pair uwI$. With $u=\w$ and $w=\overline\w$
+this shows $\ker L_{\w^*}\cap\ker L_{\overline\w^*}=0$, as
+$\pair{\w}{\overline\w}=2\sigma^2\ne0$. The two kernels are complex
+conjugate, so each has dimension at most $4$. Finally $BC$ anticommutes
+with $B$ and $C$, so $L_{\w^*}=(BC)L_\w(BC)^{-1}$ and
+$\dim\ker L_\w=\dim\ker L_{\w^*}\le4$.
+\textup{(b)} If $Bx=\beta x$ and $Cx=\gamma x$, then $\beta^2=\gamma^2=-1$,
+and $BC+CB=0$ gives $2\beta\gamma x=0$, so $x=0$. The same argument applies
+to row vectors.
+\end{proof}
+
+\begin{proposition}[Minimal decompositions and rational curves; paper proof]\label{prop:anatomy}
+Let \eqref{eq:dec} be a real decomposition of $(I,B,C)$ with $r$ terms, and
+let $\mathcal K=\ker U\subseteq\CC^r$.
+\begin{enumerate}
+\item[\textup{(i)}] For every $s\ne0$ the map $x\mapsto\Delta_{\w(s)}Qx$ is
+  injective on $\ker L_{\w(s)}$ and has image in $\mathcal K$. Consequently
+  $r\ge13$.
+\item[\textup{(ii)}] Let $r=13$, so that $\dim\mathcal K=5$. The images
+  $H_s=\Delta_{\w(s)}Q\ker L_{\w(s)}$ are hyperplanes of $\mathcal K$. There
+  is a vector $\varphi=(\varphi_1,\dots,\varphi_5)$ of binary forms of degree
+  $12$ without common zero, with values in the dual space $\mathcal K^*$,
+  such that $H_s=\ker\varphi(s)$ for all $s\ne0$. It satisfies
+  $[\varphi(\shat)]=[\overline{\varphi(s)}]$.
+\item[\textup{(iii)}] Let $r=13$. Every $v_t$ is nonzero, and if
+  $s_t,\shat_t$ are its polar spinors, then
+  \[
+    [\varphi(s_t)]=[\varphi(\shat_t)]=[\kappa_t]\in\PP(\mathcal K^*),
+  \]
+  where $\kappa_t$ is the restriction to $\mathcal K$ of the $t$-th
+  coordinate function of\/ $\CC^{13}$. It is nonzero, and real for the real
+  structure of\/ $\mathcal K=\ker U$.
+\item[\textup{(iv)}] Let $r=13$. The map
+  $[\varphi]\colon\PP^1\to\PP(\mathcal K^*)\cong\PP^4$ is birational onto its
+  image $\Gamma$, which is a rational curve of degree twelve spanning
+  $\PP^4$. For every $t$ the distinct points $[s_t]$ and $[\shat_t]$ of the
+  normalization $\PP^1$ of\/ $\Gamma$ lie over $[\kappa_t]$, so $[\kappa_t]$
+  is a singular point of\/ $\Gamma$.
+\end{enumerate}
+\end{proposition}
+
+In other words, a decomposition of $\tauO$ into thirteen terms produces a
+rational curve $[\varphi]\colon\PP^1\to\PP^4$ of degree twelve, real for the
+antipodal structure, on which each of the thirteen terms appears as a real
+point $[\kappa_t]$ where the two complex conjugate branches through
+$s_t$ and $\shat_t$ meet. The matrix $U$ is determined up to a left factor
+by $\ker U$, that is, by the thirteen covectors $\kappa_t$. The proposition
+does not determine the type of the singular points $[\kappa_t]$; see
+Remark~\ref{rem:nodes}.
+
+\begin{proof}
+Since $U\Delta_{e_0}Q=I$, the matrix $U$ is surjective and
+$\dim\mathcal K=r-8$.
+
+\textup{(i)} Let $\w=\w(s)$ and $x\in\ker L_\w$. Then
+$U\Delta_\w Qx=L_\w x=0$, so $\Delta_\w Qx\in\mathcal K$. Suppose
+$\Delta_\w Qx=0$. Then $Qx$ is supported on the set
+$T=\{t:\pair{v_t}\w=0\}$. For $t\in T$ the real vector $v_t$ is orthogonal
+to $\w$ and $\overline\w$, so $v_t=c_tV(s)$ with $c_t\in\RR$ by the proof of
+Lemma~\ref{lem:polar}. Hence for all $u$
+\[
+  L_ux=U\Delta_uQx=\pair{V(s)}u\,y,\qquad y=\sum_{t\in T}c_t\,(Qx)_t\,Ue_t .
+\]
+With $u=e_0$ this reads $x=V_0(s)\,y$. If $x\ne0$, then $L_ux$ is a multiple
+of $x$ for every $u$, and $x$ is a common eigenvector of $B$ and $C$,
+contradicting Lemma~\ref{lem:AB}\textup{(b)}. Thus the map is injective.
+By Lemma~\ref{lem:AB}\textup{(a)} the four vectors
+$h_j(s)=\Delta_{\w(s)}Qx_j(s)$, where $x_j(s)$ are the columns of $X(s)$,
+are linearly independent elements of $\mathcal K$ for every $s\ne0$, and
+their coordinates are cubic forms in $s$. If $r\le12$, we may add zero
+terms and assume $r=12$; then $\dim\mathcal K=4$, and the determinant of
+$h_1,\dots,h_4$ in a basis of $\mathcal K$ is a binary form of degree $12$
+without zeros on $\CC^2\setminus\{0\}$, which is impossible.
+
+\textup{(ii)} For $r=13$ the vectors $h_j(s)$ span a hyperplane $H_s$ of
+$\mathcal K$. The $4\times4$ minors of their $5\times4$ coordinate matrix,
+with alternating signs, are forms $\varphi_1,\dots,\varphi_5$ of degree
+$12$; they have no common zero since the matrix has rank $4$, and
+$\varphi(s)$ annihilates $H_s$. As $U,Q,v_t$ are real and
+$\w(\shat)=-\overline{\w(s)}$, we get $H_{\shat}=\overline{H_s}$ and hence
+$[\varphi(\shat)]=[\overline{\varphi(s)}]$.
+
+\textup{(iii)} If some $v_t$ vanished, the decomposition would have twelve
+terms. Every vector of $H_{s_t}$ has $t$-th coordinate
+$\pair{v_t}{\w(s_t)}(\,\cdot\,)=0$, so $H_{s_t}\subseteq\ker\kappa_t$, with
+equality once $\kappa_t\ne0$; the same holds for $\shat_t$. Suppose
+$\kappa_t=0$. Then the $t$-th coordinate function vanishes on $\ker U$, so
+$e_t\tp=z\tp U$ for some $z\in\RR^8$, and
+$z\tp L_u=\pair{v_t}u\,e_t\tp Q$ for all $u$. With $u=e_0$ we see that
+$z\tp$ is a nonzero multiple of $e_t\tp Q$, so $z$ is a common left
+eigenvector of $B$ and $C$, again contradicting
+Lemma~\ref{lem:AB}\textup{(b)}.
+
+\textup{(iv)} We use coordinates on $\mathcal K$, so that $\varphi(s)$
+pairs with a vector $y\in\CC^5$ to $\sum_i\varphi_i(s)y_i$. First,
+$\varphi$ has no nonzero syzygy of degree $k\le2$. Indeed, let $y$ be a
+vector of five binary forms of degree $k$ with $\sum_i\varphi_iy_i=0$. For
+$s\ne0$ the vector $y(s)$ lies in $H_s$, so $y=\sum_jc_jh_j$ with uniquely
+determined functions $c_j$. By Cramer's rule $\varphi_ic_j$ is a form of
+degree $k+9$ for every $i$. Hence the denominator of the rational function
+$c_j$ divides all $\varphi_i$ and is constant, and $c_j$ is a form of degree
+$k-3<0$, that is, $c_j=0$.
+
+The covectors $\kappa_1,\dots,\kappa_{13}$ span $\mathcal K^*$, because the
+coordinate functions of\/ $\CC^{13}$ span the dual of every subspace. By
+\textup{(iii)} they lie on $\Gamma$, so $\Gamma$ is a curve spanning
+$\PP^4$. Let $\psi\colon\PP^1\to\Gamma$ be its normalization, a projective
+line by L\"uroth's theorem, and write
+$[\varphi]=\psi\circ f$ with $f\colon\PP^1\to\PP^1$ of degree $d$. Then
+$\psi$ is given by five binary forms $\psi_i$ of some degree $e$ without
+common zero, $f$ by two binary forms of degree $d$ without common zero, and
+$\varphi_i=c\,\psi_i\circ f$ with a constant $c\ne0$, so $de=12$. The forms
+$\psi_i$ are linearly independent, hence $e\ge4$ and $d\le3$.
+
+Suppose $d=2$, so $e=6$. Multiplication by $(\psi_1,\dots,\psi_5)$ maps the
+$10$-dimensional space of vectors of five linear forms to the
+$8$-dimensional space of forms of degree $7$, so there is a nonzero vector
+$\ell$ of linear forms with $\sum_i\psi_i\ell_i=0$. Then $\ell\circ f$ is a
+nonzero syzygy of $\varphi$ of degree two, which is impossible.
+
+Suppose $d=3$, so $e=4$. Then $\psi_1,\dots,\psi_5$ are a basis of the
+binary quartics, $\psi$ is an embedding, and $f=\psi^{-1}\circ[\varphi]$.
+The fibre $D$ of $f$ over the point $\psi^{-1}[\kappa_1]$ is a divisor of
+degree three on $\PP^1$. By \textup{(ii)} the antipode $\alpha$ of\/ $\PP^1$
+satisfies $[\varphi]\circ\alpha=\gamma\circ[\varphi]$, where $\gamma$ is
+complex conjugation on $\PP(\mathcal K^*)$. As $\gamma$ preserves $\Gamma$
+and fixes the real point $[\kappa_1]$, the antipode maps $D$ to itself and
+preserves multiplicities. But $\alpha$ has no fixed point, so $D$ is a sum
+of antipodal pairs and has even degree, a contradiction.
+
+Therefore $d=1$: the map $[\varphi]$ is the normalization of\/ $\Gamma$, and
+$\Gamma$ has degree $de=12$. By \textup{(iii)} and Lemma~\ref{lem:polar}
+the points $[s_t]\ne[\shat_t]$ have the same image $[\kappa_t]$. A point of
+a curve with two points of the normalization over it is singular.
+\end{proof}
+
+The proof of \textup{(i)} is a second proof of the lower bound
+$\Rk(\tauO)\ge13$. For $m$ copies of $\tauH$ the same argument gives the
+bound $6m+1$ of Proposition~\ref{prop:hurwitz}\textup{(c)}, and a
+decomposition with $6m+1$ terms yields in the same way a map
+$\PP^1\to\PP^{2m}$ given by binary forms of degree $6m$ without common zero,
+which sends $6m+1$ antipodal pairs to real points. For $\tauH$ this is a map
+to the plane given by sextic forms, with seven such pairs.
+
+\begin{remark}[Nodes]\label{rem:nodes}
+On a general rational curve of this kind, a singular point over which the
+normalization has two points is an ordinary double point, a \emph{node}:
+two smooth branches with distinct tangents. This is the picture behind
+Proposition~\ref{prop:anatomy}, and we use the word node below as a name
+for a real point at which $[\varphi]$ takes the same value on two antipodal
+points. The name carries no claim. We do not prove that the points
+$[\kappa_t]$ are ordinary double points, nor that they are pairwise
+distinct, and the singularities of\/ $\Gamma$ are not classified. The proof
+of Theorem~\ref{thm:tau} does not use Proposition~\ref{prop:anatomy} at all:
+it uses the two equations and the two inequalities \eqref{eq:nodecond} at
+thirteen real points, and the invertibility of two matrices.
+\end{remark}
+
+\subsection{A map to a cubic scroll with thirteen real nodes}
+
+We now reverse Proposition~\ref{prop:anatomy}. Let $\cA,\cB,\cN$ be the real
+ternary quadrics and $\cM$ the real ternary quartic of
+Table~\ref{tab:forms}, and let
+\[
+  a=\cA\circ\w,\qquad b=\cB\circ\w,\qquad \nu=\cN\circ\w,\qquad \mu=\cM\circ\w
+\]
+be their pull-backs to spinors, binary forms of degrees $4,4,4,8$. Define
+\begin{equation}\label{eq:phi}
+  \varphi=\bigl(a^2\nu,\;ab\,\nu,\;b^2\nu,\;a\mu,\;b\mu\bigr),
+\end{equation}
+a vector of five binary forms of degree $12$ with coefficients in $\QQ(i)$.
+By \eqref{eq:antipode}, and because the ternary forms are real of even
+degree, $\varphi(\shat)=\overline{\varphi(s)}$. Wherever
+$\varphi(s)\ne0$, the point $[\varphi(s)]$ lies on the rational normal
+scroll $\rk\smat{z_0&z_1&z_3\\z_1&z_2&z_4}\le1$ in $\PP^4$, a surface of
+degree three.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}cl@{}}
+\toprule
+form & definition, in the coordinates $(x,y,z)$ of $\RR^3$\\
+\midrule
+$\cA$ & $0.166667\,x^2-0.558824\,xy+xz+0.230769\,y^2+0.195122\,yz$\\[2pt]
+$\cB$ & $-0.440889\,x^2+0.653762\,xy-0.069767\,xz+0.218182\,y^2+yz$\\[2pt]
+$\cN$ & $x^2+0.660377\,xy-0.406780\,xz-0.422222\,y^2-0.472727\,yz$\\[2pt]
+$\cM$ & $-0.320146\,x^4+0.157162\,x^3y+0.021277\,x^3z+0.309091\,x^2y^2+x^2yz$\\
+      & $\quad{}-0.107143\,xy^3-0.120690\,xy^2z-0.260000\,y^4+0.159091\,y^3z$\\
+\bottomrule
+\end{tabular}
+\caption{The ternary forms defining the vector $\varphi$ of \eqref{eq:phi}. The
+coefficients are exactly the displayed decimal fractions. Terms containing
+$z^2$ are absent, since $z^2=-x^2-y^2$ on the null conic.}
+\label{tab:forms}
+\end{table}
+
+\begin{lemma}[Node covectors]\label{lem:node}
+Let $v\in\RR^3$ satisfy
+\begin{equation}\label{eq:nodecond}
+  J_{\cB,\cA}(v)=0,\qquad J_{\cA\cN,\cM}(v)=0,\qquad
+  H_{\cA,\cA}(v)>0,\qquad H_{\cN,\cN}(v)>0 ,
+\end{equation}
+and define the real vector
+\begin{equation}\label{eq:kappa}
+  \kappa(v)=(1,\;\rho,\;\rho^2,\;\eta,\;\rho\eta),\qquad
+  \rho=\frac{H_{\cB,\cA}(v)}{H_{\cA,\cA}(v)},\quad
+  \eta=\frac{H_{\cA\cN,\cM}(v)}{H_{\cA,\cA}(v)\,H_{\cN,\cN}(v)} .
+\end{equation}
+Then for each of the two polar spinors $s$ of $v$,
+\[
+  \varphi(s)=\lambda\,\kappa(v)\qquad\text{with}\qquad\lambda=a(s)^2\nu(s)\ne0 .
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:polar}, $v=cV$ with $V=V(s)$ and $c\ne0$ real. The forms
+$J$ have odd degree and the forms $H$ even degree, and $\rho$, $\eta$ are
+homogeneous of degree zero, so \eqref{eq:nodecond} and \eqref{eq:kappa} hold
+with $V$ in place of $v$, for the same $\rho$ and $\eta$. By
+\eqref{eq:hermitian}, $\abs{a(s)}^2=H_{\cA,\cA}(V)>0$ and
+$\abs{\nu(s)}^2=H_{\cN,\cN}(V)>0$, so $\lambda\ne0$. Further
+$b\bar a=H_{\cB,\cA}(V)$ and $a\nu\bar\mu=H_{\cA\cN,\cM}(V)$ are real,
+because the corresponding forms $J$ vanish at $V$. Hence
+\[
+  \frac ba=\frac{b\bar a}{\abs a^2}=\rho,\qquad
+  \frac{\mu}{a\nu}=\frac{\overline{a\nu\bar\mu}}{\abs a^2\abs\nu^2}=\eta ,
+\]
+and $\varphi(s)=a^2\nu\,\bigl(1,\tfrac ba,\tfrac{b^2}{a^2},\tfrac{\mu}{a\nu},\tfrac ba\tfrac{\mu}{a\nu}\bigr)=\lambda\,\kappa(v)$.
+\end{proof}
+
+The first two conditions in \eqref{eq:nodecond} define a real plane cubic
+$\Gamma_3$ and a real plane septic $\Gamma_7$. At each of their real
+intersection points where $H_{\cA,\cA}$ and $H_{\cN,\cN}$ are positive, the
+map $[\varphi]$ takes the real value $[\kappa(v)]\in\PP^4$ at both polar
+spinors of $v$, by Lemma~\ref{lem:node}. We call such a point $v$ a
+\emph{node} of $\varphi$, in the sense of Remark~\ref{rem:nodes}. To
+certify intersection points we use the affine chart
+\begin{equation}\label{eq:chart}
+  v(X,Y)=\tfrac13\bigl(2+2X-Y,\;-1+2X+2Y,\;2-X+2Y\bigr),
+\end{equation}
+which is the composition of $(X,Y)\mapsto(1,X,Y)$ with a rational rotation.
+
+\begin{proposition}[Thirteen certified real solutions]\label{prop:nodes}
+There are thirteen points $(X_t,Y_t)\in\RR^2$ such that each vector
+$v=v(X_t,Y_t)$ satisfies the two equations and the two inequalities
+\eqref{eq:nodecond} and, in addition, $v_0^2+v_1^2>0$. The point
+$(X_t,Y_t)$ lies within distance $10^{-24}$ in the supremum norm of an
+explicit rational centre. The thirteen centres are decimal fractions with
+at most $35$ digits after the decimal point; their exact values are stored
+in the accompanying formalization, in the order of Table~\ref{tab:nodes},
+which displays them rounded to six decimals.
+\end{proposition}
+
+\begin{proof}
+In the chart \eqref{eq:chart} the two equations become a cubic and a septic
+polynomial equation in $(X,Y)$ with rational coefficients. For each $t$ we
+apply Theorem~\ref{thm:krawczyk} to this system of two equations in two
+unknowns, multiplied by a rational $2\times2$ matrix of nonzero determinant
+that approximates the inverse Jacobian at the centre, with $R=I$ and the
+parameters in the last row of Table~\ref{tab:krawczyk}. The Lipschitz
+constant comes from a bound on the second derivatives on the unit box around
+the centre, computed from the absolute values of the coefficients. The
+three inequalities are verified on the whole box of radius $10^{-24}$
+around each centre by interval arithmetic with rational endpoints, which
+encloses $H_{\cA,\cA}$, $H_{\cN,\cN}$ and $v_0^2+v_1^2$ in positive
+intervals there. At the thirteen centres the first two forms take values of
+at least $0.021$ and $1.28$.
+\end{proof}
+
+We write $v_t=v(X_t,Y_t)$ for these thirteen vectors. The proposition
+certifies thirteen real solutions of \eqref{eq:nodecond} and nothing about
+the singularities of the image of $[\varphi]$.
+Figure~\ref{fig:nodes} shows the two curves and the thirteen nodes in the
+real projective plane.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}crr@{\qquad\qquad}crr@{}}
+\toprule
+$t$ & $X_t$ & $Y_t$ & $t$ & $X_t$ & $Y_t$\\
+\midrule
+$1$ & $-3.733055$ & $-8.204376$ & $8$ & $0.125095$ & $-0.314763$\\
+$2$ & $-1.471598$ & $0.927886$ & $9$ & $0.555109$ & $-0.547358$\\
+$3$ & $-1.042374$ & $2.626957$ & $10$ & $1.328366$ & $3.928907$\\
+$4$ & $-0.874497$ & $0.317534$ & $11$ & $1.433212$ & $1.884517$\\
+$5$ & $-0.498413$ & $0.039652$ & $12$ & $3.794363$ & $-1.580716$\\
+$6$ & $-0.147053$ & $-0.188145$ & $13$ & $5.968978$ & $1.714580$\\
+$7$ & $-0.109760$ & $3.033192$ & & &\\
+\bottomrule
+\end{tabular}
+\caption{The centres of the thirteen certified boxes of
+Proposition~\ref{prop:nodes} in the chart \eqref{eq:chart}, rounded to six
+decimals. The table is a summary for orientation. The certified boxes have
+radius $10^{-24}$ around the exact rational centres stored in the
+formalization, and not around the rounded values displayed here.}
+\label{tab:nodes}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  cub/.style={copper, line width=0.9pt, line join=round, line cap=round},
+  sep/.style={slate, line width=0.7pt, line join=round, line cap=round}]
+  \fill[sage!10] (0,0) circle[radius=3];
+  \begin{scope}
+    \clip (0,0) circle[radius=3];
+    \draw[cub] (1.417,-2.640) -- (1.255,-2.316) -- (0.918,-1.668) -- (0.821,-1.475) -- (0.786,-1.396) -- (0.763,-1.335) -- (0.752,-1.291) -- (0.751,-1.248) -- (0.767,-1.204) -- (0.813,-1.151) -- (0.875,-1.099) -- (1.099,-0.927) -- (1.230,-0.817) -- (1.379,-0.681) -- (1.510,-0.546) -- (1.633,-0.404) -- (1.738,-0.267) -- (1.837,-0.118) -- (1.922,0.031) -- (2.001,0.197) -- (2.059,0.355) -- (2.100,0.512) -- (2.121,0.661) -- (2.125,0.801) -- (2.111,0.932) -- (2.095,1.002) -- (2.076,1.064) -- (2.051,1.125) -- (2.025,1.178) -- (1.964,1.274) -- (1.881,1.370) -- (1.790,1.449) -- (1.677,1.527) -- (1.557,1.589) -- (1.423,1.644) -- (1.274,1.688) -- (1.116,1.722) -- (0.985,1.741) -- (0.854,1.752) -- (0.714,1.757) -- (0.565,1.755) -- (0.390,1.743) -- (0.215,1.722) -- (0.037,1.694) -- (-0.285,1.636) -- (-0.416,1.619) -- (-0.486,1.615) -- (-0.547,1.619) -- (-0.608,1.630) -- (-0.661,1.648) -- (-0.731,1.685) -- (-0.801,1.741) -- (-0.871,1.813) -- (-0.950,1.909) -- (-1.038,2.031) -- (-1.143,2.191) -- (-1.416,2.640);
+    \draw[cub] (-0.994,-1.615) -- (-1.169,-1.600) -- (-1.326,-1.572) -- (-1.475,-1.532) -- (-1.615,-1.478) -- (-1.738,-1.414) -- (-1.843,-1.342) -- (-1.936,-1.256) -- (-1.974,-1.213) -- (-2.014,-1.160) -- (-2.074,-1.055) -- (-2.117,-0.941) -- (-2.144,-0.819) -- (-2.155,-0.687) -- (-2.149,-0.547) -- (-2.125,-0.398) -- (-2.085,-0.250) -- (-2.031,-0.101) -- (-1.952,0.066) -- (-1.861,0.223) -- (-1.747,0.386) -- (-1.624,0.534) -- (-1.493,0.669) -- (-1.353,0.791) -- (-1.213,0.890) -- (-1.143,0.931) -- (-1.081,0.961) -- (-0.985,0.996) -- (-0.941,1.005) -- (-0.897,1.009) -- (-0.854,1.007) -- (-0.819,1.001) -- (-0.749,0.975) -- (-0.679,0.930) -- (-0.600,0.856) -- (-0.512,0.752) -- (-0.416,0.618) -- (-0.276,0.402) -- (-0.092,0.097) -- (0.138,-0.302) -- (0.357,-0.696) -- (0.463,-0.897) -- (0.524,-1.029) -- (0.550,-1.108) -- (0.554,-1.143) -- (0.551,-1.169) -- (0.535,-1.204) -- (0.504,-1.239) -- (0.444,-1.283) -- (0.366,-1.326) -- (0.255,-1.379) -- (0.148,-1.423) -- (0.026,-1.467) -- (-0.086,-1.502) -- (-0.320,-1.560) -- (-0.547,-1.597) -- (-0.661,-1.609) -- (-0.775,-1.616) -- (-0.889,-1.618) -- cycle;
+    \draw[sep] (0.710,-2.911) -- (0.591,-2.869) -- (0.460,-2.827) -- (-0.114,-2.666) -- (-0.269,-2.613) -- (-0.401,-2.561) -- (-0.550,-2.491) -- (-0.676,-2.421) -- (-0.810,-2.333) -- (-1.020,-2.181) -- (-1.081,-2.144) -- (-1.125,-2.125) -- (-1.169,-2.112) -- (-1.221,-2.103) -- (-1.432,-2.090) -- (-1.528,-2.078) -- (-1.624,-2.056) -- (-1.712,-2.024) -- (-1.764,-1.998) -- (-1.817,-1.965) -- (-1.862,-1.931) -- (-1.904,-1.889) -- (-1.939,-1.846) -- (-1.969,-1.799) -- (-1.992,-1.749) -- (-2.006,-1.703) -- (-2.017,-1.633) -- (-2.014,-1.563) -- (-1.999,-1.502) -- (-1.972,-1.440) -- (-1.933,-1.388) -- (-1.883,-1.344) -- (-1.825,-1.312) -- (-1.764,-1.294) -- (-1.694,-1.288) -- (-1.624,-1.297) -- (-1.554,-1.321) -- (-1.493,-1.356) -- (-1.431,-1.405) -- (-1.370,-1.468) -- (-1.316,-1.537) -- (-1.195,-1.706) -- (-1.134,-1.775) -- (-1.099,-1.804) -- (-1.055,-1.827) -- (-1.011,-1.838) -- (-0.967,-1.840) -- (-0.897,-1.828) -- (-0.801,-1.795) -- (-0.696,-1.748) -- (-0.368,-1.589) -- (-0.188,-1.510) -- (0.036,-1.423) -- (0.530,-1.246) -- (0.661,-1.191) -- (0.784,-1.133) -- (0.889,-1.075) -- (0.985,-1.014) -- (1.081,-0.946) -- (1.186,-0.863) -- (1.291,-0.770) -- (1.388,-0.678) -- (1.484,-0.577) -- (1.580,-0.467) -- (1.668,-0.359) -- (1.749,-0.250) -- (1.820,-0.144) -- (1.888,-0.031) -- (1.945,0.074) -- (1.997,0.188) -- (2.038,0.293) -- (2.071,0.398) -- (2.093,0.486) -- (2.107,0.565) -- (2.123,0.722) -- (2.123,0.801) -- (2.119,0.880) -- (2.109,0.959) -- (2.093,1.038) -- (2.074,1.108) -- (2.049,1.178) -- (2.022,1.239) -- (1.988,1.300) -- (1.948,1.361) -- (1.906,1.414) -- (1.861,1.461) -- (1.814,1.502) -- (1.764,1.538) -- (1.711,1.572) -- (1.650,1.603) -- (1.589,1.629) -- (1.458,1.672) -- (1.300,1.706) -- (1.116,1.729) -- (0.906,1.742) -- (0.661,1.745) -- (0.390,1.738) -- (0.188,1.728) -- (0.013,1.713) -- (-0.136,1.696) -- (-0.267,1.673) -- (-0.372,1.646) -- (-0.458,1.615) -- (-0.526,1.580) -- (-0.585,1.537) -- (-0.619,1.502) -- (-0.652,1.458) -- (-0.676,1.414) -- (-0.699,1.361) -- (-0.734,1.248) -- (-0.797,0.985) -- (-0.834,0.854) -- (-0.880,0.724) -- (-0.933,0.608) -- (-1.002,0.493) -- (-1.081,0.392) -- (-1.178,0.297) -- (-1.274,0.226) -- (-1.361,0.178) -- (-1.449,0.144) -- (-1.545,0.122) -- (-1.633,0.116) -- (-1.720,0.124) -- (-1.808,0.148) -- (-1.887,0.185) -- (-1.957,0.237) -- (-2.015,0.302) -- (-2.060,0.381) -- (-2.088,0.460) -- (-2.104,0.556) -- (-2.105,0.652) -- (-2.092,0.757) -- (-2.062,0.870) -- (-2.020,0.976) -- (-1.970,1.073) -- (-1.908,1.169) -- (-1.834,1.264) -- (-1.755,1.350) -- (-1.677,1.424) -- (-1.580,1.505) -- (-1.296,1.712) -- (-1.229,1.764) -- (-1.165,1.825) -- (-1.109,1.896) -- (-1.067,1.974) -- (-1.035,2.062) -- (-1.011,2.156) -- (-0.951,2.438) -- (-0.926,2.526) -- (-0.899,2.605) -- (-0.866,2.684) -- (-0.825,2.762) -- (-0.780,2.832) -- (-0.725,2.902);
+    \foreach \x/\y in {-1.042/2.039, 2.119/0.876, 1.025/1.736, 1.965/0.117, 1.587/-0.460, 0.996/-1.007, 0.314/1.735, 0.460/-1.273, -0.287/-1.553, -0.457/1.616, -0.795/0.995, -1.859/-1.329, -1.885/0.184} {\fill[crimson] (\x,\y) circle[radius=1.6pt];}
+  \end{scope}
+  \draw[slate, line width=0.5pt] (0,0) circle[radius=3];
+  \begin{scope}[shift={(4.6,0.9)}, font=\footnotesize]
+    \draw[cub] (0,0) -- (0.7,0); \node[anchor=west] at (0.85,0) {cubic $\Gamma_3$: $J_{\cB,\cA}=0$};
+    \draw[sep] (0,-0.6) -- (0.7,-0.6); \node[anchor=west] at (0.85,-0.6) {septic $\Gamma_7$: $J_{\cA\cN,\cM}=0$};
+    \fill[crimson] (0.35,-1.2) circle[radius=1.6pt]; \node[anchor=west] at (0.85,-1.2) {the nodes $v_1,\dots,v_{13}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The real projective plane of first factors, drawn as a disc with
+antipodal boundary points identified. The thirteen first factors $v_t$ of
+the decomposition of $\tauO$ are real intersection points of the cubic
+$\Gamma_3$ and the septic $\Gamma_7$. If the two curves have no common
+component, they meet in $21$ complex points counted with multiplicity, by
+B\'ezout's theorem; this count is not used.}
+\label{fig:nodes}
+\end{figure}
+
+\subsection{Reconstruction of the decomposition}
+
+Let $v_1,\dots,v_{13}$ be the vectors of Proposition~\ref{prop:nodes}, let
+$\kappa_t=\kappa(v_t)$, and let $K$ be the real $13\times5$ matrix with rows
+$\kappa_t$. Following Proposition~\ref{prop:anatomy}, the left factor of the
+decomposition must annihilate $K$, and the right factor is found from the
+cubic syzygies of $\varphi$. Figure~\ref{fig:workflow} summarizes the
+steps.
+
+For a binary form $f$, or a vector of binary forms, let
+$f^\wedge(s)=\overline{f(\shat)}$. This operation is conjugate-linear, and
+$(f^\wedge)^\wedge=-f$ for forms of odd degree by \eqref{eq:antipode}. A
+\emph{cubic syzygy} of $\varphi$ is a vector $y=(y_1,\dots,y_5)$ of binary
+cubic forms with $\pair{\varphi(s)}{y(s)}=0$ identically. Syzygies exist for
+dimension reasons: multiplication by $\varphi$ maps the $20$-dimensional
+space of such vectors to the $16$-dimensional space of binary forms of
+degree $15$. Since $\varphi(\shat)=\overline{\varphi(s)}$, the vector
+$y^\wedge$ is a syzygy whenever $y$ is.
+
+\begin{lemma}[Syzygies]\label{lem:syzygies}
+There are two cubic syzygies $y_1,y_3$ of $\varphi$ with coefficients in
+$\QQ(i)$. With $y_2=y_1^\wedge$ and $y_4=y_3^\wedge$ we obtain four cubic
+syzygies, which we collect as the columns of a $5\times4$ matrix $Y(s)$ of
+cubic forms:
+\[
+  \varphi(s)\tp\,Y(s)=0 .
+\]
+\end{lemma}
+
+The syzygies are explicit; after clearing denominators their coefficients
+are Gaussian integers with up to $96$ digits, and the identity is checked by
+exact integer arithmetic. The formalization stores these Gaussian-integer
+vectors. In the equations below $Y$ denotes their multiple by $10^{-96}$,
+and the matrices $Q$, $M_0$ and $G$ of Theorem~\ref{thm:tau13} refer to this
+normalization. A common rescaling of the syzygies rescales $Q$ and $M_0$ by
+the same factor and does not change the resulting decomposition.
+
+\begin{lemma}[Division]\label{lem:division}
+Let $v$ satisfy \eqref{eq:nodecond} and let $y$ be a cubic syzygy of
+$\varphi$. Then there are $\alpha,\beta\in\CC$ with
+\[
+  \pair{\kappa(v)}{y(s)}=q_v(s)\,(\alpha p+\beta q),\qquad
+  \pair{\kappa(v)}{y^\wedge(s)}=q_v(s)\,(-\bar\beta p+\bar\alpha q)
+\]
+for all $s=(p,q)$.
+\end{lemma}
+
+\begin{proof}
+Let $s_0,\shat_0$ be the polar spinors of $v$. By Lemma~\ref{lem:node},
+$\pair{\kappa(v)}{y(s_0)}=\lambda^{-1}\pair{\varphi(s_0)}{y(s_0)}=0$, and
+likewise at $\shat_0$. A binary cubic that vanishes at the two distinct zeros
+of the quadric $q_v$ is divisible by $q_v$; let $\ell(s)=\alpha p+\beta q$
+be the quotient. As $\kappa(v)$ is real and
+$q_v(\shat)=-\overline{q_v(s)}$,
+\[
+  \pair{\kappa(v)}{y^\wedge(s)}=\overline{\pair{\kappa(v)}{y(\shat)}}
+  =\overline{q_v(\shat)}\;\overline{\ell(\shat)}=-q_v(s)\,\overline{\ell(\shat)},
+\]
+and $\overline{\ell(\shat)}=\bar\beta p-\bar\alpha q$.
+\end{proof}
+
+The quotient is computed from the extreme coefficients: if
+$\pair{\kappa(v)}{y}=f_0p^3+\dots+f_3q^3$, then
+$\alpha=f_0/(v_0+iv_1)$ and $\beta=f_3/(-v_0+iv_1)$, provided
+$v_0+iv_1\ne0$; this holds at the thirteen points of
+Proposition~\ref{prop:nodes}.
+
+The pair of linear forms in Lemma~\ref{lem:division} is exactly a real
+combination of the rows of the frame block of Lemma~\ref{lem:frame}:
+\begin{equation}\label{eq:realrow}
+  \bigl(\alpha p+\beta q,\;-\bar\beta p+\bar\alpha q\bigr)
+  =\bigl(\re\alpha,\;-\imp\alpha,\;\re\beta,\;\imp\beta\bigr)\,X^\circ(s) .
+\end{equation}
+This coincidence of the quaternionic structure $y\mapsto y^\wedge$ on
+syzygies with the kernel frame of the tensor is what makes the
+reconstruction work.
+
+\begin{theorem}[Upper bound for the three-slice tensor]\label{thm:tau13}
+$\Rk(\tauO)\le13$.
+\end{theorem}
+
+\begin{proof}
+\emph{The right factor.} For $t=1,\dots,13$ and $c\in\{1,3\}$ let
+$\alpha_{t,c},\beta_{t,c}$ be the numbers of Lemma~\ref{lem:division} for
+$v=v_t$ and $y=y_c$, and let $Q$ be the real $13\times8$ matrix with rows
+\[
+  \bigl(\re\alpha_{t,1},\,-\imp\alpha_{t,1},\,\re\beta_{t,1},\,\imp\beta_{t,1},\;
+        \re\alpha_{t,3},\,-\imp\alpha_{t,3},\,\re\beta_{t,3},\,\imp\beta_{t,3}\bigr).
+\]
+By Lemma~\ref{lem:division} and \eqref{eq:realrow}, the entry $(t,c)$ of
+$\Delta_{\w(s)}QX(s)$ equals $\pair{\kappa_t}{y_c(s)}$ for $c=1,\dots,4$.
+That is,
+\begin{equation}\label{eq:key}
+  \Delta_{\w(s)}\,Q\,X(s)=K\,Y(s)\qquad\text{for all }s\in\CC^2 .
+\end{equation}
+
+\emph{The left factor.} The $5\times5$ submatrix $K_{\mathrm p}$ of $K$ formed
+by the rows $3,4,5,9,13$ is invertible; let $K_{\mathrm r}$ be the
+$8\times5$ matrix of the remaining rows. Let $P\in\RR^{8\times13}$ be the
+matrix whose columns $3,4,5,9,13$ form $-K_{\mathrm r}K_{\mathrm p}^{-1}$ and
+whose remaining columns form $I_8$. Then
+\[
+  PK=-K_{\mathrm r}K_{\mathrm p}^{-1}K_{\mathrm p}+K_{\mathrm r}=0 .
+\]
+
+\emph{Identification.} Put $M(u)=P\Delta_uQ$. By \eqref{eq:key},
+$M(\w(s))X(s)=PK\,Y(s)=0$ for all $s$. The matrix $M_0=M(e_0)$ is invertible.
+By Corollary~\ref{cor:compression},
+\[
+  L_u=\bigl(M_0^{-1}P\bigr)\Delta_uQ\qquad(u\in\RR^3),
+\]
+which is a decomposition of $(I,B,C)$ with thirteen terms, and
+$\Rk(\tauO)=\Rk(I,B,C)\le13$ by \eqref{eq:tau-normal}.
+
+\emph{The two invertibility statements.} The entries of $K$, $Q$ and $M_0$
+are explicit rational functions of the coordinates $(X_t,Y_t)$, whose
+denominators $H_{\cA,\cA}$, $H_{\cN,\cN}$ and $v_0^2+v_1^2$ are bounded
+below by positive constants on the boxes of Proposition~\ref{prop:nodes}.
+They are enclosed by interval arithmetic on these boxes, with endpoints on
+the dyadic grid $2^{-120}\,\mathbb Z$. For an explicit rational matrix
+$\tilde K$ this gives $\norm{I-\tilde KK_{\mathrm p}}\le10^{-19}$, so
+$K_{\mathrm p}$ is invertible and, by the Neumann series,
+$\norm{K_{\mathrm p}^{-1}-\tilde K}\le10^{-15}$. This enclosure of
+$K_{\mathrm p}^{-1}$ gives an enclosure of $P$ and of $M_0$, and for a second
+explicit rational matrix $G$ one obtains $\norm{I-GM_0}\le\tfrac1{100}$.
+Hence $M_0$ is invertible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tau}]
+Combine Theorem~\ref{thm:lower} and Theorem~\ref{thm:tau13}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzcd}[column sep=4.6em, row sep=2.6em]
+  (\cA,\cB,\cN,\cM)
+    \arrow[r, "{\text{pull back by }\w}"]
+    \arrow[d, "{\text{Lemma~\ref{lem:hermitian}}}"']
+  & \varphi\colon\PP^1\to\PP^4
+    \arrow[r, "{\pair{\varphi}{y}=0}"]
+  & Y(s),\ \text{cubic syzygies}
+    \arrow[d, "{\text{divide by }q_{v_t}}"] \\
+  \Gamma_3\cap\Gamma_7
+    \arrow[r, "{\text{Theorem~\ref{thm:krawczyk}}}"]
+  & v_1,\dots,v_{13},\quad K=(\kappa_t)
+    \arrow[r, "{\text{Lemma~\ref{lem:division}}}"]
+    \arrow[d, "{PK=0}"']
+  & Q\in\RR^{13\times8}
+    \arrow[d, "{\Delta_{\w}QX=KY}"] \\
+  & P\in\RR^{8\times13}
+    \arrow[r]
+  & M(u)=P\Delta_uQ
+    \arrow[d, "{\text{Lemma~\ref{lem:ident}},\ M_0\text{ invertible}}"] \\
+  & & L_u=M_0^{-1}P\,\Delta_u\,Q
+\end{tikzcd}
+\caption{The reconstruction of a decomposition of $\tauO$ into thirteen
+terms. Real solutions of polynomial equations are certified only in the
+step from $\Gamma_3\cap\Gamma_7$ to the nodes. Interval arithmetic is used
+there and for the invertibility of $M_0$ and of a $5\times5$ block of $K$;
+the remaining arrows are exact algebra with coefficients in $\QQ(i)$ and
+rational functions of the thirteen nodes.}
+\label{fig:workflow}
+\end{figure}
+
+\begin{remark}[Exact and numerical parts]\label{rem:exact}
+The only non-rational objects in the proof are the thirteen real points
+$(X_t,Y_t)$, each a transversal real solution of two rational polynomial
+equations in two unknowns. The vectors $v_t$, the matrices $K$, $P$, $Q$,
+$M_0$, and the thirteen rank-one terms are rational functions of these
+points. This is why the reconstruction can be certified although the
+tensor equations themselves resist it: the numerically degenerate system of
+$192$ equations for the $13\cdot19$ coordinates of a decomposition is
+replaced by thirteen well-conditioned $2\times2$ systems and two matrix
+inversions.
+\end{remark}
+
+\begin{remark}[Geometry of the curve]\label{rem:geometry}
+The following facts explain the choice \eqref{eq:phi}. They are not
+formalized and are not used in the proofs. For the decomposition of
+Theorem~\ref{thm:tau13} the columns of $K$ are a basis of $\ker U=\ker P$,
+and by \eqref{eq:key} the hyperplane $H_s$ of
+Proposition~\ref{prop:anatomy} is spanned in this basis by the columns of
+$Y(s)$. Both $\varphi(s)$ and the vector of
+Proposition~\ref{prop:anatomy}\textup{(ii)} annihilate these columns, and
+the latter has no common zero, so $\varphi$ is a constant multiple of it.
+Hence \eqref{eq:phi} has no common zero, and by
+Proposition~\ref{prop:anatomy}\textup{(iv)} the map $[\varphi]$ is
+birational onto a curve $\Gamma$ of degree $12$ on the scroll. The rational
+normal scroll~\cite{Harris} is the Hirzebruch surface $\mathbb F_1$ embedded
+by $H=E+2F$, and $\Gamma$ has class $4H$: it meets each ruling in four
+points, the zeros of a form $c_1a+c_2b$. By the adjunction formula the
+arithmetic genus of this class is $15$, so the $\delta$-invariants of the
+singular points of\/ $\Gamma$ add up to $15$. A numerical computation
+indicates that $\Gamma$ has fifteen distinct singular points, namely the
+thirteen real points $[\kappa_t]$ and one complex conjugate pair. In that
+case each of them has $\delta$-invariant one, and the points $[\kappa_t]$
+are ordinary double points; this is not proved here. Maps with thirteen
+real nodes of this kind are rare: in a few hundred random samples of real
+forms $\cA,\cB,\cN,\cM$ we observed at most seven.
+\end{remark}
+
+\subsection{The complex rank}
+
+\begin{proposition}[Complex rank and border rank; paper proof]\label{prop:complex}
+$\Rk_{\CC}(\tauO)=\bRk_{\CC}(\tauO)=12$. Consequently
+$12\le\bRk(\tauO)\le13$ over the real numbers.
+\end{proposition}
+
+\begin{proof}
+\emph{Upper bound.} Since $B^2=-I$, the space $\CC^8$ is the sum of the
+eigenspaces $E_\pm$ of $B$ for $\pm i$. As $C$ is invertible and
+anticommutes with $B$, it exchanges $E_+$ and $E_-$, so both have dimension
+four. Choose a basis $f_1,\dots,f_4$ of $E_+$. In the basis
+$f_1,Cf_1,\dots,f_4,Cf_4$ of $\CC^8$ the three matrices $I,B,C$ are
+block-diagonal with four identical $2\times2$ blocks
+\[
+  \smat{1&0\\0&1},\qquad\smat{i&0\\0&-i},\qquad\smat{0&-1\\1&0}.
+\]
+These three matrices lie in the span of the three matrices of rank one
+$\smat{1&0\\0&0}$, $\smat{0&0\\0&1}$ and
+$\smat{i\\1}\smat{1&i}=\smat{i&-1\\1&i}$. Hence
+$\Rk_{\CC}(\tauO)\le4\cdot3=12$.
+
+\emph{Lower bound.} For a tensor $T=(T_0,T_1,T_2)$ with $n\times n$ slices
+consider the $3n\times3n$ matrix
+\[
+  \mathsf K(T)=\begin{pmatrix}0&T_2&-T_1\\-T_2&0&T_0\\T_1&-T_0&0\end{pmatrix},
+\]
+a Koszul flattening of $T$~\cite{Landsberg}; for tensors with three slices
+it carries the same information as Strassen's
+equations~\cite{Strassen1983}. It is linear in $T$. If $T=(w_0,w_1,w_2)\otimes xy\tp$ has rank one, then
+$\mathsf K(T)$ is the Kronecker product of a skew-symmetric $3\times3$
+matrix with $xy\tp$ and has rank at most $2$. Hence
+$\rk\mathsf K(T)\le2\,\Rk_{\CC}(T)$, and by semicontinuity of matrix rank
+$\rk\mathsf K(T)\le2\,\bRk_{\CC}(T)$. For $T=(I,B,C)$ the matrix
+$\mathsf K(T)$ is invertible: if $\mathsf K(T)(x,y,z)\tp=0$, then
+$z=Cx$, $y=Bx$ and $0=Cy-Bz=(CB-BC)x=-2BCx$, so $x=0$. Therefore
+$24\le2\,\bRk_{\CC}(\tauO)$. The same inequality holds for the real border
+rank, and $\bRk(\tauO)\le\Rk(\tauO)=13$.
+\end{proof}
+
+The same proof gives $\Rk_{\CC}(\tau_m)=\bRk_{\CC}(\tau_m)=6m$ for the sum of
+$m$ copies of $\tauH$, to be compared with the real bound $6m+1$. The
+complex decomposition above has the first factors $(1,\pm i,-i)$ and
+$(0,0,1)$ in each block. The points $(1,i,-i)$ and $(0,0,1)$ lie on a common
+tangent line of the null conic. A tangent line of the null conic contains
+only one real point, and this is exactly where the proof of
+Proposition~\ref{prop:anatomy}\textup{(i)} uses the real numbers.
+
+\section{Quaternions sharing a factor}\label{sec:quat}
+
+By Lemma~\ref{lem:blocks} the four-slice restriction $\TO|_{\HH}$ is the
+tensor
+\[
+  \TQ\sh\TQop=(A_1,A_i,A_j,A_k),\qquad A_a=\diag(L_a,R_a),
+\]
+where $L_a$ and $R_a$ now denote the $4\times4$ matrices of left and right
+multiplication by $a\in\HH$. It is the tensor of the bilinear map
+\[
+  \HH\times(\HH\oplus\HH)\to\HH\oplus\HH,\qquad (a,(x,y))\mapsto(ax,\,ya),
+\]
+an element of $\RR^4\otimes\RR^8\otimes\RR^8$.
+
+\subsection{The two summands}
+
+\begin{proposition}[Quaternion multiplication]\label{prop:quat8}
+$\Rk(\TQ)=\Rk(\TQop)=8$.
+\end{proposition}
+
+\begin{proof}
+The lower bound for $\TQ$ is the substitution bound of
+Proposition~\ref{prop:hurwitz}\textup{(b)}. For the upper bound,
+Table~\ref{tab:quat8} lists vectors with
+$L_{e_k}=\sum_{t=1}^8w_t(k)\,u_tv_t\tp$ for the four basis quaternions
+$e_k\in\{1,i,j,k\}$. Let $N=\diag(1,-1,-1,-1)$ be the matrix of quaternion
+conjugation. From $\overline{xa}=\bar a\bar x$ and $L_{\bar a}=L_a\tp$ we get
+\begin{equation}\label{eq:RL}
+  R_a=N\,L_a\tp N ,
+\end{equation}
+so $\TQop$ is obtained from $\TQ$ by transposing all slices and an
+invertible change of coordinates, and has the same rank.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}cccc@{\qquad\quad}cccc@{}}
+\toprule
+$t$ & $2u_t$ & $v_t$ & $w_t$ & $t$ & $u_t$ & $2v_t$ & $w_t$\\
+\midrule
+$1$ & $(1,1,1,1)$ & $(1,0,0,0)$ & $(1,1,1,1)$ &
+$5$ & $(1,0,0,0)$ & $(1,1,1,1)$ & $(1,-1,-1,-1)$\\
+$2$ & $(-1,1,-1,1)$ & $(0,1,0,0)$ & $(1,1,-1,-1)$ &
+$6$ & $(0,1,0,0)$ & $(-1,1,-1,1)$ & $(1,-1,1,1)$\\
+$3$ & $(-1,1,1,-1)$ & $(0,0,1,0)$ & $(1,-1,1,-1)$ &
+$7$ & $(0,0,1,0)$ & $(-1,1,1,-1)$ & $(1,1,-1,1)$\\
+$4$ & $(-1,-1,1,1)$ & $(0,0,0,1)$ & $(1,-1,-1,1)$ &
+$8$ & $(0,0,0,1)$ & $(-1,-1,1,1)$ & $(1,1,1,-1)$\\
+\bottomrule
+\end{tabular}
+\caption{A decomposition of quaternion multiplication
+$\TQ=(L_1,L_i,L_j,L_k)$ into eight terms.}
+\label{tab:quat8}
+\end{table}
+
+Proposition~\ref{prop:quat8} is the theorem of Howell--Lafon and
+de~Groote~\cite{HowellLafon,deGroote}; it is part~\textup{(i)} of
+Theorem~\ref{thm:quat}.
+
+\subsection{An involution and fifteen symmetric terms}
+
+The tensor $\TQ\sh\TQop$ has a symmetry that exchanges its two summands.
+Let
+\[
+  \iota=\begin{pmatrix}0&N\\N&0\end{pmatrix},
+\]
+the symmetric involution $(x,y)\mapsto(\bar y,\bar x)$ of $\HH\oplus\HH$.
+
+\begin{lemma}[Symmetry]\label{lem:iota}
+For every $a\in\HH$ the matrix $A_a\iota$ is symmetric. Consequently, if
+$\xi_1,\dots,\xi_r\in\RR^8$ and $w_1,\dots,w_r\in\RR^4$ satisfy
+\begin{equation}\label{eq:symdec}
+  A_{e_k}\,\iota=\sum_{t=1}^rw_t(k)\,\xi_t\xi_t\tp\qquad(k=1,\dots,4),
+\end{equation}
+then $A_{e_k}=\sum_tw_t(k)\,\xi_t(\iota\xi_t)\tp$ and
+$\Rk(\TQ\sh\TQop)\le r$.
+\end{lemma}
+
+\begin{proof}
+We have $A_a\iota=\smat{0&L_aN\\R_aN&0}$, and
+$(L_aN)\tp=NL_a\tp=R_aN$ by \eqref{eq:RL}. The second statement follows by
+multiplying \eqref{eq:symdec} with $\iota=\iota^{-1}=\iota\tp$ from the
+right.
+\end{proof}
+
+In terms of the trilinear form $t(a;\xi;\zeta)=\zeta\tp A_a\xi$, the lemma
+says $t(a;\xi;\zeta)=t(a;\iota\zeta;\iota\xi)$: the tensor is invariant
+under the exchange of its two eight-dimensional factors composed with
+$\iota$. A term $w\otimes\xi\otimes\iota\xi$ is individually invariant
+under this involution, and \eqref{eq:symdec} asks for a decomposition into
+such terms. Equivalently, the four-dimensional space of symmetric matrices
+$A_a\iota$ is to be spanned by few symmetric matrices of rank one. Writing
+$\xi_t=(x_t,y_t)$ with $x_t,y_t\in\RR^4$, the system \eqref{eq:symdec}
+becomes
+\begin{equation}\label{eq:quatsystem}
+  \sum_{t}w_t(k)\,x_tx_t\tp=0,\qquad
+  \sum_{t}w_t(k)\,y_ty_t\tp=0,\qquad
+  \sum_{t}w_t(k)\,x_ty_t\tp=L_{e_k}N
+  \qquad(k=1,\dots,4).
+\end{equation}
+The first two families are equations between symmetric $4\times4$ matrices,
+so \eqref{eq:quatsystem} consists of $40+40+64=144$ cubic equations, in
+$12r$ unknowns.
+
+\begin{theorem}[Fifteen terms]\label{thm:quat15}
+For $r=15$ the system \eqref{eq:quatsystem} of $144$ equations in $180$
+unknowns has a real solution. Consequently
+\[
+  \Rk(\TO|_{\HH})=\Rk(\TQ\sh\TQop)\le15 .
+\]
+\end{theorem}
+
+\begin{proof}
+We apply Theorem~\ref{thm:krawczyk} to the map
+$F\colon\RR^{180}\to\RR^{144}$ given by \eqref{eq:quatsystem}, with an
+explicit rational point $x_0$, an explicit rational $180\times144$ matrix
+$R$, and
+\[
+  \eps=\tfrac1{2\cdot10^{11}},\qquad\alpha=\tfrac1{2500},\qquad r=148,\qquad
+  \rho=10^{-11},
+\]
+the bounds in hypothesis~\textup{(i)} being verified in exact rational
+arithmetic. The coordinates of $x_0$ are at most $3$ in absolute value, and
+each component of $F$ is a sum of $15$ cubic monomials, so as in the proof
+of Theorem~\ref{thm:upper25}
+\[
+  \norm{J(x_0+\Delta)-J(x_0)}\le15\cdot3\,\bigl(6\norm\Delta+\norm\Delta^2\bigr)
+  =270\norm\Delta+45\norm\Delta^2 .
+\]
+Then $\theta<4.6\cdot10^{-4}$ and $(1-\theta)\rho>9.9\cdot10^{-12}>\eps$.
+The resulting real solution gives the decomposition by
+Lemma~\ref{lem:iota}.
+\end{proof}
+
+This proves part~\textup{(ii)} of Theorem~\ref{thm:quat}. Together with
+Proposition~\ref{prop:hurwitz}\textup{(a)},
+\[
+  14\;\le\;\Rk(\TQ\sh\TQop)\;\le\;15\;<\;16=\Rk(\TQ)+\Rk(\TQop).
+\]
+
+\begin{remark}[Shared mode versus direct sum]\label{rem:direct}
+Theorem~\ref{thm:quat15} does not bear on Strassen's direct sum conjecture.
+The direct sum $\TQ\oplus\TQop\in\RR^8\otimes\RR^8\otimes\RR^8$ is the tensor
+of $((a,a'),(x,y))\mapsto(ax,ya')$ with independent $a$ and $a'$; up to
+equivalence it is the structure tensor of the algebra $\HH\times\HH$. The
+theorem of Alder and Strassen~\cite{AlderStrassen} gives
+$\Rk(\TQ\oplus\TQop)\ge2\cdot8-2=14$, and \eqref{eq:subadd} gives the upper
+bound $16$. The tensor $\TQ\sh\TQop$ is the restriction of this direct sum
+to the diagonal $a=a'$, and the symmetric terms
+$w_t\otimes\xi_t\otimes\iota\xi_t$ of Theorem~\ref{thm:quat15} mix the two
+summands, which is possible only because the factor $a$ is shared.
+\end{remark}
+
+\section{Rotation pencils and real border rank}\label{sec:pencil}
+
+All lower bounds of Section~\ref{sec:lower} come from the pencil of
+Lemma~\ref{lem:pencil}. In this section we determine its rank and its
+border rank. Let $J_m$ be the $2m\times2m$ block-diagonal matrix with $m$
+blocks $\smat{0&-1\\1&0}$ and $P_m=(I_{2m},J_m)$. In the notation of
+Definition~\ref{def:sums}, $P_m=P_1\sh\dots\sh P_1$.
+
+\begin{lemma}[A trace obstruction]\label{lem:trace}
+For a pencil $T=(T_0,T_1)$ of real $n\times n$ matrices let
+$f(T)=\tr\bigl((\adj(T_0)\,T_1)^2\bigr)$. If\/ $\bRk(T)\le n$, then
+$f(T)\ge0$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $\Rk(T)\le n$, so that $T_0=X\Lambda Z$ and
+$T_1=X\Lambda'Z$ with real $n\times n$ matrices $X,Z$ and real diagonal
+matrices $\Lambda,\Lambda'$. Since the adjugate is multiplicative in
+reverse order and $\adj(X)X=\det(X)I$,
+\[
+  \adj(T_0)\,T_1=\det(X)\,\adj(Z)\,D\,Z,\qquad D=\adj(\Lambda)\Lambda' ,
+\]
+and therefore
+\[
+  f(T)=\det(X)^2\,\tr\bigl(\adj(Z)\,D\,Z\adj(Z)\,D\,Z\bigr)
+      =\det(X)^2\det(Z)^2\,\tr(D^2)\;\ge\;0 ,
+\]
+because $D$ is a real diagonal matrix. The function $f$ is a polynomial in
+the entries of $T$, so the inequality persists on the closure of the set of
+tensors of rank at most $n$.
+\end{proof}
+
+\begin{lemma}[Cyclic matrices]\label{lem:cyclic}
+Let $B$ be a real $n\times n$ matrix with a cyclic vector. Then
+$\Rk(I_n,B)\le n+1$. This applies in particular to every unreduced
+Hessenberg matrix, that is, a matrix with $b_{ij}=0$ for $i>j+1$ and
+$b_{j+1,j}\ne0$ for all $j$.
+\end{lemma}
+
+\begin{proof}
+In the basis $x,Bx,\dots,B^{n-1}x$ given by a cyclic vector $x$, the matrix
+$B$ becomes the companion matrix $C_f$ of its characteristic polynomial $f$;
+a simultaneous similarity does not change the rank of $(I_n,B)$. Let
+$g=\prod_{l=1}^n(\lambda-d_l)$ with distinct real numbers $d_l$. The
+companion matrices $C_f$ and $C_g$ differ only in the last column, so
+$C_f=C_g+ce_n\tp$ for a vector $c$. The matrix $C_g$ has $n$ distinct real
+eigenvalues, hence $C_g=S\diag(d_1,\dots,d_n)S^{-1}$ with $S$ real. If
+$s_l$ are the columns of $S$ and $s_l'$ the rows of $S^{-1}$, then
+\[
+  I_n=\sum_{l=1}^ns_ls_l',\qquad C_f=\sum_{l=1}^nd_l\,s_ls_l'+ce_n\tp ,
+\]
+so both matrices lie in the span of $n+1$ matrices of rank one. For an
+unreduced Hessenberg matrix the vector $e_1$ is cyclic, since $B^ke_1$ has a
+nonzero coordinate in position $k+1$ and zeros below it.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pencil}]
+\emph{Rank.} The lower bound $\Rk(P_m)\ge3m$ is Lemma~\ref{lem:pencil}. For
+the upper bound it suffices to treat one block, by \eqref{eq:subadd}. With
+$E_\pm=\tfrac12\smat{1\\\pm1}\smat{1&\pm1}$ and $E_{12}=\smat{0&1\\0&0}$,
+\[
+  I_2=E_++E_-,\qquad \smat{0&-1\\1&0}=E_+-E_--2E_{12},
+\]
+so $\Rk(P_1)\le3$ and $\Rk(P_m)\le3m$.
+
+\emph{Border rank, lower bound.} Here $\adj(I)=I$ and
+$f(P_m)=\tr(J_m^2)=-2m<0$, so $\bRk(P_m)>2m$ by Lemma~\ref{lem:trace}.
+
+\emph{Border rank, upper bound.} For $\epsilon>0$ let $B_\epsilon$ be the
+matrix obtained from $J_m$ by placing $\epsilon$ in the $m-1$ positions
+$(2l+1,2l)$, $1\le l\le m-1$, which join consecutive blocks. Then
+$B_\epsilon$ is tridiagonal with all subdiagonal entries nonzero, an
+unreduced Hessenberg matrix, and $\Rk(I_{2m},B_\epsilon)\le2m+1$ by
+Lemma~\ref{lem:cyclic}. Since $B_\epsilon\to J_m$ as $\epsilon\to0$, we get
+$\bRk(P_m)\le2m+1$.
+\end{proof}
+
+For $m=1$ the pencil $P_1$ is the $2\times2\times2$ tensor of complex
+multiplication, whose rank and border rank are both $3$; it lies in the
+open set of real $2\times2\times2$ tensors of rank three~\cite{deSilvaLim}.
+Over $\CC$ every $P_m$ has rank $2m$.
+
+\begin{corollary}[Octonionic pencils; paper proof]\label{cor:octpencil}
+Let $a,b\in\OO$ be orthonormal. Then the pencil $(L_a,L_b)$ is equivalent to
+$P_4$, and
+\[
+  \Rk(L_a,L_b)=12,\qquad\bRk(L_a,L_b)=9 .
+\]
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:hurwitz} the matrix $S=L_a^{-1}L_b$ is orthogonal and
+skew-symmetric. Such a matrix is conjugate to $J_4$ by an orthogonal matrix
+$O$, and $(L_a,L_b)\cong(I,S)\cong(I,O\tp SO)=P_4$.
+\end{proof}
+
+\begin{remark}[Additivity for pencils]\label{rem:pencil-additivity}
+Theorem~\ref{thm:pencil} shows that on $P_m=P_1\sh\dots\sh P_1$ the rank is
+additive, while the border rank $2m+1$ is far from the sum $3m$ of the
+border ranks of the summands. For pencils containing the identity this
+additivity of the rank is general. By the theorem of Grigoriev and
+Ja'Ja'~\cite{Grigoriev,JaJa}, see also~\cite[Chapter~19]{BCS},
+$\Rk(I_n,B)=n+\delta(B)$, where $\delta(B)$ is the number of invariant
+polynomials of $B$ that are not products of distinct real linear factors.
+The invariant polynomials of $\diag(B,B)$ are those of $B$ repeated twice,
+so $(I_n,B)\sh(I_n,B)$ has twice the rank of $(I_n,B)$. Rank can drop when
+the summands differ: $\diag(J_1,2J_1)$ has four distinct eigenvalues and is
+cyclic, so $(I_2,J_1)\sh(I_2,2J_1)$ has rank at most $5<3+3$ by
+Lemma~\ref{lem:cyclic}. The strict sub-additivity of
+Theorem~\ref{thm:tau} on a sum $\tauH\sh\tauH$ of two \emph{equal}
+summands therefore has no analogue for two slices.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}[Octonion multiplication]
+Determine $\Rk(\TO)\in\{18,\dots,25\}$. By Remark~\ref{rem:scope} the
+substitution method cannot improve the lower bound. The analysis of
+Section~\ref{sec:tau} suggests studying the restrictions $\TO|_W$ for
+$\dim W=4,5,\dots$ through the kernels of $L_u$ on the null quadric of $W$.
+\end{problem}
+
+\begin{problem}[Complex rank]
+Determine $\Rk_{\CC}(\TO)$ and $\bRk_{\CC}(\TO)$, the ranks of the complexified
+octonion algebra. Proposition~\ref{prop:complex} and
+Theorem~\ref{thm:upper25} give $12\le\bRk_{\CC}(\TO)\le\Rk_{\CC}(\TO)\le25$.
+The substitution argument of Section~\ref{sec:lower} is not available over
+$\CC$, where the subspaces of a given dimension are no longer all equivalent.
+\end{problem}
+
+\begin{problem}[Real border rank of the three-slice tensor]
+Decide whether $\bRk(\tauO)$ equals $12$ or $13$
+(Proposition~\ref{prop:complex}). The same question is open for $\tauH$,
+whose real border rank is $6$ or $7$. Lemma~\ref{lem:trace} is an example of
+a semialgebraic obstruction that separates real border rank from complex
+border rank for pencils; an analogue for three slices would settle the
+question.
+\end{problem}
+
+\begin{problem}[The four-slice restriction]
+Decide whether $\Rk(\TO|_{\HH})=\Rk(\TQ\sh\TQop)$ equals $14$ or $15$.
+\end{problem}
+
+\begin{problem}[Direct sum of two quaternion algebras]
+Determine $\Rk(\TQ\oplus\TQop)\in\{14,15,16\}$, the real rank of the algebra
+$\HH\times\HH$. A value below $16$ would be a counterexample to the direct
+sum conjecture over $\RR$ of a very simple kind. Theorem~\ref{thm:quat15}
+shows that additivity fails as soon as the two quaternion factors are
+identified.
+\end{problem}
+
+\begin{problem}[More copies]
+For $m\ge3$, is $\Rk(\tau_m)=6m+1$? By Section~\ref{sec:tau} this asks for
+maps $\PP^1\to\PP^{2m}$ given by binary forms of degree $6m$, real for the
+antipodal structure, that send $6m+1$ antipodal pairs to real points, and
+for which the reconstruction of Theorem~\ref{thm:tau13} succeeds.
+\end{problem}
+
+\begin{problem}[Structure of minimal decompositions]
+Describe the set of decompositions of $\tauO$ into thirteen terms. Is there
+one with rational coordinates, or with coordinates in a number field of
+small degree? The curve of Section~\ref{sec:tau} lies on a cubic scroll;
+numerical experiments also produce decompositions whose curves do not, so
+the set of minimal decompositions has more than one kind of member.
+\end{problem}
+
+\begin{thebibliography}{99}
+\bibitem{AlderStrassen} A. Alder and V. Strassen,
+On the algorithmic complexity of associative algebras,
+\emph{Theoret. Comput. Sci.} \textbf{15} (1981), 201--211.
+\bibitem{Baez} J. C. Baez,
+The octonions,
+\emph{Bull. Amer. Math. Soc. (N.S.)} \textbf{39} (2002), 145--205.
+\bibitem{BCLR} D. Bini, M. Capovani, F. Romani and G. Lotti,
+$O(n^{2.7799})$ complexity for $n\times n$ approximate matrix
+multiplication,
+\emph{Inform. Process. Lett.} \textbf{8} (1979), 234--235.
+\bibitem{BCS} P. B\"urgisser, M. Clausen and M. A. Shokrollahi,
+\emph{Algebraic Complexity Theory},
+Grundlehren der mathematischen Wissenschaften \textbf{315},
+Springer, Berlin, 1997.
+\bibitem{CariowCariowa2012} A. Cariow and G. Cariowa,
+Algorithm for multiplying two octonions,
+\emph{Radioelectron. Commun. Syst.} \textbf{55} (2012), 464--473;
+erratum, \emph{Radioelectron. Commun. Syst.} \textbf{56} (2013), 55,
+\href{https://doi.org/10.3103/S073527271301007X}{doi:10.3103/S073527271301007X}.
+\bibitem{CariowCariowa2015} A. Cariow and G. Cariowa,
+An unified approach for developing rationalized algorithms for
+hypercomplex number multiplication,
+\emph{Przegl\k{a}d Elektrotechniczny} \textbf{91} (2015), no.~2, 36--39.
+\bibitem{deGroote} H. F. de Groote,
+On the complexity of quaternion multiplication,
+\emph{Inform. Process. Lett.} \textbf{3} (1975), 177--179.
+\bibitem{deSilvaLim} V. de Silva and L.-H. Lim,
+Tensor rank and the ill-posedness of the best low-rank approximation
+problem,
+\emph{SIAM J. Matrix Anal. Appl.} \textbf{30} (2008), 1084--1127,
+\href{https://doi.org/10.1137/06066518X}{doi:10.1137/06066518X}.
+\bibitem{FiducciaZalcstein} C. M. Fiduccia and Y. Zalcstein,
+Algebras having linear multiplicative complexities,
+\emph{J. Assoc. Comput. Mach.} \textbf{24} (1977), 311--331.
+\bibitem{Grigoriev} D. Yu. Grigoriev,
+Multiplicative complexity of a pair of bilinear forms and of the
+polynomial multiplication,
+in: \emph{Mathematical Foundations of Computer Science 1978},
+Lecture Notes in Computer Science \textbf{64}, Springer, Berlin, 1978,
+pp.~250--256.
+\bibitem{Harris} J. Harris,
+\emph{Algebraic Geometry: A First Course},
+Graduate Texts in Mathematics \textbf{133}, Springer, New York, 1992.
+\bibitem{HowellLafon} T. D. Howell and J.-C. Lafon,
+The complexity of the quaternion product,
+Technical Report TR 75-245, Cornell University, 1975.
+\bibitem{JaJa} J. Ja'Ja',
+Optimal evaluation of pairs of bilinear forms,
+\emph{SIAM J. Comput.} \textbf{8} (1979), 443--462.
+\bibitem{Jain} H. Jain,
+Bounds on the real tensor rank of octonion multiplication,
+preprint (2026),
+\href{https://arxiv.org/abs/2608.16649}{arXiv:2608.16649}.
+\bibitem{Krawczyk} R. Krawczyk,
+Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken,
+\emph{Computing} \textbf{4} (1969), 187--201.
+\bibitem{Landsberg} J. M. Landsberg,
+\emph{Tensors: Geometry and Applications},
+Graduate Studies in Mathematics \textbf{128},
+American Mathematical Society, Providence, RI, 2012.
+\bibitem{Mathlib} The mathlib Community,
+The Lean mathematical library,
+in: \emph{Proceedings of the 9th ACM SIGPLAN International Conference on
+Certified Programs and Proofs (CPP 2020)}, ACM, 2020, pp.~367--381.
+\bibitem{Lean4} L. de Moura and S. Ullrich,
+The Lean 4 theorem prover and programming language,
+in: \emph{Automated Deduction -- CADE 28},
+Lecture Notes in Computer Science \textbf{12699}, Springer, Cham, 2021,
+pp.~625--635.
+\bibitem{Rump} S. M. Rump,
+Verification methods: rigorous results using floating-point arithmetic,
+\emph{Acta Numer.} \textbf{19} (2010), 287--449.
+\bibitem{Shitov} Y. Shitov,
+Counterexamples to Strassen's direct sum conjecture,
+\emph{Acta Math.} \textbf{222} (2019), 363--379,
+\href{https://doi.org/10.4310/ACTA.2019.v222.n2.a3}{doi:10.4310/ACTA.2019.v222.n2.a3}.
+\bibitem{SpringerVeldkamp} T. A. Springer and F. D. Veldkamp,
+\emph{Octonions, Jordan Algebras and Exceptional Groups},
+Springer Monographs in Mathematics, Springer, Berlin, 2000.
+\bibitem{Strassen1973} V. Strassen,
+Vermeidung von Divisionen,
+\emph{J. Reine Angew. Math.} \textbf{264} (1973), 184--202.
+\bibitem{Strassen1983} V. Strassen,
+Rank and optimal computation of generic tensors,
+\emph{Linear Algebra Appl.} \textbf{52/53} (1983), 645--685,
+\href{https://doi.org/10.1016/0024-3795(83)80041-X}{doi:10.1016/0024-3795(83)80041-X}.
+\end{thebibliography}
+\end{document}
