@@ -67,9 +67,14 @@ theorem hasStrictFDerivAt_F (x : Fin 150 → ℝ) :
         (hasStrictFDerivAt_apply (𝕜 := ℝ) (slot q t 1) x)).mul
         (hasStrictFDerivAt_apply (𝕜 := ℝ) (slot q t 2) x)).const_mul (weight q t)))).sub_const
       (tensorEntry (coord q 0) (coord q 1) (coord q 2) : ℝ)
-  convert hasStrictFDerivAt_pi.mpr hd using 1 <;> ext d q <;>
-    simp [J_mulVec, F, Finset.sum_apply] <;>
-    apply Finset.sum_congr rfl <;> intro t ht <;> ring
+  convert hasStrictFDerivAt_pi.mpr hd using 1
+  · ext d q
+    simp [F, Finset.sum_apply]
+  · ext d q
+    simp [J_mulVec, Finset.sum_apply]
+    apply Finset.sum_congr rfl
+    intro t _
+    ring
 
 theorem weight_nonneg (q : Fin 128) (t : Fin 7) : 0 ≤ weight q t := by
   unfold weight
