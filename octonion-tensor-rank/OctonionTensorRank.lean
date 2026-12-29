@@ -5,3 +5,4 @@ public import TensorRankCore.Tensor3.PencilBorderRankGap
 public import OctonionTensorRank.OctonionRank25
 public import OctonionTensorRank.QuaternionDirectSum15Cert
 public import OctonionTensorRank.OctonionLowerBound18
+public import OctonionTensorRank.TauOctonionRank13
