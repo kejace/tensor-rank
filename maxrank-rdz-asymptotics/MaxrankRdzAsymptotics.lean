@@ -8,3 +8,4 @@ public import MaxrankRdzAsymptotics.MaxRank889Le37
 public import MaxrankRdzAsymptotics.MaxRank899Le39
 public import MaxrankRdzAsymptotics.MaxRank181818Le168
 public import MaxrankRdzAsymptotics.DihedralENTF
+public import MaxrankRdzAsymptotics.BlockObstruction
