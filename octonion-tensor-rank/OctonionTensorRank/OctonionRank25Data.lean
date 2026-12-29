@@ -12,8 +12,6 @@ No decimal approximation or external arithmetic oracle is used in the proofs.
 The right inverse is stored in 150 separate, directly accessible array rows.
 -/
 set_option Elab.async false
-set_option trace.profiler true
-set_option trace.profiler.threshold 2000
 
 @[expose] public section
 namespace OctonionTensorRank.Rank25Cert

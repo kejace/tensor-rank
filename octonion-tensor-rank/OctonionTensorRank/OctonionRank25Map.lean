@@ -69,7 +69,7 @@ theorem hasStrictFDerivAt_F (x : Fin 150 → ℝ) :
       (tensorEntry (coord q 0) (coord q 1) (coord q 2) : ℝ)
   convert hasStrictFDerivAt_pi.mpr hd using 1
   · ext d q
-    simp [F, Finset.sum_apply]
+    simp [F]
   · ext d q
     simp [J_mulVec, Finset.sum_apply]
     apply Finset.sum_congr rfl

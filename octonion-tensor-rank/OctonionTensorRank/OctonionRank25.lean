@@ -79,8 +79,6 @@ The `#print axioms` command below records the theorem's logical dependencies.
 -/
 
 set_option Elab.async false
-set_option trace.profiler true
-set_option trace.profiler.threshold 2000
 
 @[expose] public section
 namespace OctonionTensorRank
@@ -209,7 +207,5 @@ theorem hasRankLe_of_F_eq_zero (x : Fin 150 → ℝ) (hx : F x = 0) :
 theorem octonionMulTensor_hasRankLe_25 : HasRankLe octonionMulTensor 25 := by
   obtain ⟨x, hx⟩ := Rank25Cert.exists_root
   exact hasRankLe_of_F_eq_zero x hx
-
-#print axioms octonionMulTensor_hasRankLe_25
 
 end OctonionTensorRank

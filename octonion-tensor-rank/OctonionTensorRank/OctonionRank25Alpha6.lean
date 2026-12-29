@@ -4,8 +4,6 @@ public import OctonionTensorRank.OctonionRank25Data
 import Mathlib.Tactic
 
 set_option Elab.async false
-set_option trace.profiler true
-set_option trace.profiler.threshold 2000
 
 @[expose] public section
 namespace OctonionTensorRank.Rank25Cert
