@@ -1,0 +1,35 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OctonionTensorRankChallenge.octonionMulTensor_exact_bounds",
+    "OctonionTensorRankChallenge.tauOctonion_exact_rank_13",
+    "OctonionTensorRankChallenge.real_quaternion_directSum_nonadditive",
+    "OctonionTensorRankChallenge.octonionW4_hasRankLe_15",
+    "OctonionTensorRankChallenge.rotPencil_exact_border_and_rank_gap"
+  ],
+  "definition_names": [
+    "OctonionTensorRankChallenge.Tensor3",
+    "OctonionTensorRankChallenge.HasRankLe",
+    "OctonionTensorRankChallenge.HasBorderRankLe",
+    "OctonionTensorRankChallenge.basisMul",
+    "OctonionTensorRankChallenge.tensorEntry",
+    "OctonionTensorRankChallenge.octonionMulTensor",
+    "OctonionTensorRankChallenge.L_oct",
+    "OctonionTensorRankChallenge.tauOctonion",
+    "OctonionTensorRankChallenge.octonionW4",
+    "OctonionTensorRankChallenge.quatLeft",
+    "OctonionTensorRankChallenge.quatMulTensor",
+    "OctonionTensorRankChallenge.quatSign",
+    "OctonionTensorRankChallenge.quatConj",
+    "OctonionTensorRankChallenge.quatMulTensorOp",
+    "OctonionTensorRankChallenge.quatDirectSum",
+    "OctonionTensorRankChallenge.rotMatrix",
+    "OctonionTensorRankChallenge.rotPencil"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -71,7 +71,7 @@ theorem hasStrictFDerivAt_F (x : Fin 150 → ℝ) :
   · ext d q
     simp [F]
   · ext d q
-    simp [J_mulVec, Finset.sum_apply]
+    simp [J_mulVec]
     apply Finset.sum_congr rfl
     intro t _
     ring

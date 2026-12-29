@@ -13,3 +13,11 @@ path = "../../tensor-rank-core"
 
 [[lean_lib]]
 name = "OctonionTensorRank"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
