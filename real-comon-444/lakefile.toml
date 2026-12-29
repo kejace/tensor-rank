@@ -1,0 +1,23 @@
+name = "RealComon444"
+version = "0.1.0"
+defaultTargets = ["RealComon444"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[require]]
+name = "TensorRankCore"
+path = "../../tensor-rank-core"
+
+[[lean_lib]]
+name = "RealComon444"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
