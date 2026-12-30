@@ -3,10 +3,10 @@ module
 public import TensorRankCore.Tensor3.RegularDecompositionOfZero
 public import TensorRankCore.ForMathlib.KrawczykCert
 public import MaxrankRdzAsymptotics.RdzCertBridge
-public import MaxrankRdzAsymptotics.MaxRank888Le35
+public import MaxrankRdzAsymptotics.MaxRank888Le33
 public import MaxrankRdzAsymptotics.MaxRank889Le37
 public import MaxrankRdzAsymptotics.MaxRank899Le39
-public import MaxrankRdzAsymptotics.MaxRank999Le42
+public import MaxrankRdzAsymptotics.MaxRank999Le40
 public import MaxrankRdzAsymptotics.MaxRank101010Le49
 public import MaxrankRdzAsymptotics.MaxRank181818Le168
 public import MaxrankRdzAsymptotics.DihedralENTF

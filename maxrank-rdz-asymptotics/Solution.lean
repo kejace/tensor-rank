@@ -157,17 +157,17 @@ private theorem splitReachable_core {n : ℕ} {x : Σ r, FactorSpace K n n n r}
   | splitB _ hP t a b ha hb hab ih => exact .splitB ih hP t a b ha hb hab
   | splitC _ hP t a b ha hb hab ih => exact .splitC ih hP t a b ha hb hab
 
-theorem maxRankLe_8_8_8_35_real :
-    MaxRankLe ℝ 8 8 8 35 := by
-  exact MaxrankRdzAsymptotics.maxRankLe_8_8_8_35_real
+theorem maxRankLe_8_8_8_33_real :
+    MaxRankLe ℝ 8 8 8 33 := by
+  exact MaxrankRdzAsymptotics.maxRankLe_8_8_8_33_real
 
-theorem maxRankLe_8_8_8_35_complex :
-    MaxRankLe ℂ 8 8 8 35 := by
-  exact MaxrankRdzAsymptotics.maxRankLe_8_8_8_35_complex
+theorem maxRankLe_8_8_8_33_complex :
+    MaxRankLe ℂ 8 8 8 33 := by
+  exact MaxrankRdzAsymptotics.maxRankLe_8_8_8_33_complex
 
-theorem maxRankLe_8_8_8_35_realClosed (R : Type*) [Field R] [IsRealClosed R] :
-    MaxRankLe R 8 8 8 35 := by
-  exact MaxrankRdzAsymptotics.maxRankLe_8_8_8_35_realClosed R
+theorem maxRankLe_8_8_8_33_realClosed (R : Type*) [Field R] [IsRealClosed R] :
+    MaxRankLe R 8 8 8 33 := by
+  exact MaxrankRdzAsymptotics.maxRankLe_8_8_8_33_realClosed R
 
 theorem maxRankLe_8_8_9_37_real :
     MaxRankLe ℝ 8 8 9 37 := by
@@ -193,17 +193,17 @@ theorem maxRankLe_8_9_9_39_realClosed (R : Type*) [Field R] [IsRealClosed R] :
     MaxRankLe R 8 9 9 39 := by
   exact MaxrankRdzAsymptotics.maxRankLe_8_9_9_39_realClosed R
 
-theorem maxRankLe_9_9_9_42_real :
-    MaxRankLe ℝ 9 9 9 42 := by
-  exact MaxrankRdzAsymptotics.maxRankLe_9_9_9_42_real
+theorem maxRankLe_9_9_9_40_real :
+    MaxRankLe ℝ 9 9 9 40 := by
+  exact MaxrankRdzAsymptotics.maxRankLe_9_9_9_40_real
 
-theorem maxRankLe_9_9_9_42_complex :
-    MaxRankLe ℂ 9 9 9 42 := by
-  exact MaxrankRdzAsymptotics.maxRankLe_9_9_9_42_complex
+theorem maxRankLe_9_9_9_40_complex :
+    MaxRankLe ℂ 9 9 9 40 := by
+  exact MaxrankRdzAsymptotics.maxRankLe_9_9_9_40_complex
 
-theorem maxRankLe_9_9_9_42_realClosed (R : Type*) [Field R] [IsRealClosed R] :
-    MaxRankLe R 9 9 9 42 := by
-  exact MaxrankRdzAsymptotics.maxRankLe_9_9_9_42_realClosed R
+theorem maxRankLe_9_9_9_40_realClosed (R : Type*) [Field R] [IsRealClosed R] :
+    MaxRankLe R 9 9 9 40 := by
+  exact MaxrankRdzAsymptotics.maxRankLe_9_9_9_40_realClosed R
 
 theorem maxRankLe_10_10_10_49_real :
     MaxRankLe ℝ 10 10 10 49 := by

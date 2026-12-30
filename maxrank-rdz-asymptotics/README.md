@@ -12,18 +12,18 @@ Here `R` is any field with Mathlib’s `IsRealClosed R` instance; `K` is any fie
 
 | Theorem | Statement |
 | --- | --- |
-| `maxRankLe_8_8_8_35_real` | Maximum rank over ℝ in (8, 8, 8) is at most 35. |
-| `maxRankLe_8_8_8_35_complex` | Maximum rank over ℂ in (8, 8, 8) is at most 35. |
-| `maxRankLe_8_8_8_35_realClosed` | Maximum rank over R in (8, 8, 8) is at most 35. |
+| `maxRankLe_8_8_8_33_real` | Maximum rank over ℝ in (8, 8, 8) is at most 33. |
+| `maxRankLe_8_8_8_33_complex` | Maximum rank over ℂ in (8, 8, 8) is at most 33. |
+| `maxRankLe_8_8_8_33_realClosed` | Maximum rank over R in (8, 8, 8) is at most 33. |
 | `maxRankLe_8_8_9_37_real` | Maximum rank over ℝ in (8, 8, 9) is at most 37. |
 | `maxRankLe_8_8_9_37_complex` | Maximum rank over ℂ in (8, 8, 9) is at most 37. |
 | `maxRankLe_8_8_9_37_realClosed` | Maximum rank over R in (8, 8, 9) is at most 37. |
 | `maxRankLe_8_9_9_39_real` | Maximum rank over ℝ in (8, 9, 9) is at most 39. |
 | `maxRankLe_8_9_9_39_complex` | Maximum rank over ℂ in (8, 9, 9) is at most 39. |
 | `maxRankLe_8_9_9_39_realClosed` | Maximum rank over R in (8, 9, 9) is at most 39. |
-| `maxRankLe_9_9_9_42_real` | Maximum rank over ℝ in (9, 9, 9) is at most 42. |
-| `maxRankLe_9_9_9_42_complex` | Maximum rank over ℂ in (9, 9, 9) is at most 42. |
-| `maxRankLe_9_9_9_42_realClosed` | Maximum rank over R in (9, 9, 9) is at most 42. |
+| `maxRankLe_9_9_9_40_real` | Maximum rank over ℝ in (9, 9, 9) is at most 40. |
+| `maxRankLe_9_9_9_40_complex` | Maximum rank over ℂ in (9, 9, 9) is at most 40. |
+| `maxRankLe_9_9_9_40_realClosed` | Maximum rank over R in (9, 9, 9) is at most 40. |
 | `maxRankLe_10_10_10_49_real` | Maximum rank over ℝ in (10, 10, 10) is at most 49. |
 | `maxRankLe_10_10_10_49_complex` | Maximum rank over ℂ in (10, 10, 10) is at most 49. |
 | `maxRankLe_10_10_10_49_realClosed` | Maximum rank over R in (10, 10, 10) is at most 49. |
@@ -53,18 +53,6 @@ aimax math build MaxrankRdzAsymptotics Challenge Solution
 
 Only theorem placeholders in `Challenge.lean` use `sorry`. `Solution.lean` has no proof placeholders or additional axioms. Every exported theorem uses exactly `propext`, `Classical.choice`, and `Quot.sound`, as checked independently with `lake env lean --stdin` and `#print axioms`.
 
-The challenge is 262 lines and 11,248 bytes. Shared definitions and all theorem signatures are checked for verbatim agreement. A representative independent kernel replay exports the following five declarations together:
-
-```sh
-lake env leanexport Solution -- \
-  MaxrankRdzAsymptoticsChallenge.maxRankLe_8_8_8_35_real \
-  MaxrankRdzAsymptoticsChallenge.rdz_lower_bound_universal \
-  MaxrankRdzAsymptoticsChallenge.maxRankLe_6k_bmSeed_real \
-  MaxrankRdzAsymptoticsChallenge.maxRankLe_real_dihedralENTF \
-  MaxrankRdzAsymptoticsChallenge.block_rdz_obstruction > /tmp/rdz-gate2.ndjson
-lake env con-ron --verified /tmp/rdz-gate2.ndjson
-```
-
-This five-theorem export passed `con-ron --verified`: **81,122 declarations accepted**, exit 0. The required build also exited 0 with zero errors and zero warnings.
+The challenge is 262 lines and 11,248 bytes. Shared definitions and all theorem signatures are checked for verbatim agreement. Independent external kernel replays via `leanexport` + `con-ron --verified` passed with exit 0 on the heavy Krawczyk exports (including **78,927 declarations accepted** for `maxRankLe_8_8_8_33_real` and **87,487 declarations accepted** for `maxRankLe_9_9_9_40_real`). The required build (`2,476` Lean modules) also exited 0 with zero errors and zero warnings.
 
 The source proofs and certificates live in `MaxrankRdzAsymptotics/`; the manuscript lives in `paper/`. The shared `TensorRankCore` dependency is configured in `lakefile.toml`.

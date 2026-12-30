@@ -146,14 +146,14 @@ inductive SplitReachable (n : ℕ) : (Σ r, FactorSpace K n n n r) → Prop
       (t : Fin r) (a b : Fin n → K) (ha : a ≠ 0) (hb : b ≠ 0)
       (hab : a + b = P.2.2 t) : SplitReachable n ⟨r + 1, splitFactorsC P t a b⟩
 
-theorem maxRankLe_8_8_8_35_real :
-    MaxRankLe ℝ 8 8 8 35 := by sorry
+theorem maxRankLe_8_8_8_33_real :
+    MaxRankLe ℝ 8 8 8 33 := by sorry
 
-theorem maxRankLe_8_8_8_35_complex :
-    MaxRankLe ℂ 8 8 8 35 := by sorry
+theorem maxRankLe_8_8_8_33_complex :
+    MaxRankLe ℂ 8 8 8 33 := by sorry
 
-theorem maxRankLe_8_8_8_35_realClosed (R : Type*) [Field R] [IsRealClosed R] :
-    MaxRankLe R 8 8 8 35 := by sorry
+theorem maxRankLe_8_8_8_33_realClosed (R : Type*) [Field R] [IsRealClosed R] :
+    MaxRankLe R 8 8 8 33 := by sorry
 
 theorem maxRankLe_8_8_9_37_real :
     MaxRankLe ℝ 8 8 9 37 := by sorry
@@ -173,14 +173,14 @@ theorem maxRankLe_8_9_9_39_complex :
 theorem maxRankLe_8_9_9_39_realClosed (R : Type*) [Field R] [IsRealClosed R] :
     MaxRankLe R 8 9 9 39 := by sorry
 
-theorem maxRankLe_9_9_9_42_real :
-    MaxRankLe ℝ 9 9 9 42 := by sorry
+theorem maxRankLe_9_9_9_40_real :
+    MaxRankLe ℝ 9 9 9 40 := by sorry
 
-theorem maxRankLe_9_9_9_42_complex :
-    MaxRankLe ℂ 9 9 9 42 := by sorry
+theorem maxRankLe_9_9_9_40_complex :
+    MaxRankLe ℂ 9 9 9 40 := by sorry
 
-theorem maxRankLe_9_9_9_42_realClosed (R : Type*) [Field R] [IsRealClosed R] :
-    MaxRankLe R 9 9 9 42 := by sorry
+theorem maxRankLe_9_9_9_40_realClosed (R : Type*) [Field R] [IsRealClosed R] :
+    MaxRankLe R 9 9 9 40 := by sorry
 
 theorem maxRankLe_10_10_10_49_real :
     MaxRankLe ℝ 10 10 10 49 := by sorry

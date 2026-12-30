@@ -1,0 +1,10 @@
+module
+
+public import MaxrankRdzAsymptotics.MaxRank999Le40Alpha5Part0
+public import MaxrankRdzAsymptotics.MaxRank999Le40Alpha5Part1
+public import MaxrankRdzAsymptotics.MaxRank999Le40Alpha5Part2
+public import MaxrankRdzAsymptotics.MaxRank999Le40Alpha5Part3
+
+@[expose] public section
+namespace MaxrankRdzAsymptotics.Cert999Le40
+end MaxrankRdzAsymptotics.Cert999Le40
