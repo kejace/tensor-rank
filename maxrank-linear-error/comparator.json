@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MaxrankLinearErrorChallenge.maxRank_le_iff",
+    "MaxrankLinearErrorChallenge.maxRank_upper_realClosed",
+    "MaxrankLinearErrorChallenge.maxRank_upper_algClosed",
+    "MaxrankLinearErrorChallenge.maxRank_lower_realClosed",
+    "MaxrankLinearErrorChallenge.maxRank_lower_algClosed_charZero",
+    "MaxrankLinearErrorChallenge.linearError_realClosed",
+    "MaxrankLinearErrorChallenge.linearError_algClosed_charZero",
+    "MaxrankLinearErrorChallenge.linearError_upper_algClosed",
+    "MaxrankLinearErrorChallenge.maxRank_real_isBigO",
+    "MaxrankLinearErrorChallenge.maxRank_complex_isBigO"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

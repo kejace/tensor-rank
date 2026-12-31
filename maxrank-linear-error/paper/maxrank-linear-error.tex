@@ -1,0 +1,1285 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,upref,booktabs,array}
+\usepackage{mathtools,microtype,xcolor,tikz-cd,enumitem}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\definecolor{linknavy}{RGB}{30,58,95}
+\usepackage[colorlinks=true,linkcolor=linknavy,citecolor=linknavy,urlcolor=linknavy]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={The maximal rank of an n x n x n tensor is n\textasciicircum 2/3+O(n)},
+  pdfauthor={Kristoffer Josefsson},
+  pdfsubject={Maximal rank of cubic three-way tensors with linear error term},
+  pdfkeywords={tensor rank, maximal rank, Segre varieties, regular decompositions of zero, real closed fields}}
+\IfFileExists{gitrev.tex}{\input{gitrev.tex}}{\def\gitrev{unknown}}
+\raggedbottom
+\definecolor{copper}{RGB}{176,104,56}
+\definecolor{slate}{RGB}{74,88,108}
+\definecolor{sage}{RGB}{112,138,106}
+\definecolor{crimson}{RGB}{153,27,49}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}{Problem}
+\numberwithin{equation}{section}
+\setlist[enumerate]{label=\textup{(\roman*)}}
+\DeclareMathOperator{\MaxR}{MaxR}
+\DeclareMathOperator{\im}{im}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Rk}{\mathrm R}
+\newcommand{\ot}{\otimes}
+\newcommand{\cell}{\mathcal C}
+\newcommand{\lb}{\ell}
+\newcommand{\bp}{\mathbf p}
+
+\title{The maximal rank of an \texorpdfstring{$n\times n\times n$}{n x n x n} tensor\\
+is \texorpdfstring{$n^2/3+O(n)$}{n\^{}2/3+O(n)}}
+\author{Kristoffer Josefsson}
+\date{31 December 2026\\{\small commit \gitrev}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The maximal rank of a tensor in $K^n\ot K^n\ot K^n$ is at least
+$n^2/3+2n/9+O(1)$, and Buczy\'nski and Micha{\l}ek proved that it is
+$n^2/3+O(n^{3/2})$. We show that the error term is linear:
+$\MaxR_K(n,n,n)\le3m^2+10m\le n^2/3+14n/3+8$ with $m=\lceil n/3\rceil$,
+over $\RR$, over every real closed field and over every algebraically
+closed field of characteristic different from two. The proof is a regular
+decomposition of zero of length $3m^2+10m$: $3m^2$ terms with bilinearly
+parametrized first two factors, whose sum collapses to $10m$ decomposable
+tensors, and whose differential splits into $m^2$ cells, each made block
+triangular by one specialization with diagonal blocks from five small
+integer matrices. This result is formalized in Lean. Over fields of
+characteristic zero, the same argument with further finite calculations
+lowers the linear coefficient: to $10/3$ for every $n$, with blocks of
+dimension two, and to $7/3$ and then $104/45$, with ordinary terms in
+crossed two-dimensional subspaces. Finally, no regular decomposition of
+zero gives a coefficient below $11/9$, and unions of blocks, the shape of
+the earlier constructions, cannot beat the order $n^{3/2}$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $K$ be a field. The \emph{rank} $\Rk_K(T)$ of a tensor
+$T\in K^a\ot K^b\ot K^c$ is the least number $r$ of terms in an expression
+$T=\sum_{t=1}^r u_t\ot v_t\ot w_t$, and
+\[
+  \MaxR_K(a,b,c)=\max\{\Rk_K(T):T\in K^a\ot K^b\ot K^c\}
+\]
+is the \emph{maximal rank} of the format $(a,b,c)$. The decomposable
+tensors form a cone of dimension $a+b+c-2$, so a count of parameters gives
+\begin{equation}\label{eq:count}
+  \MaxR_K(n,n,n)\;\ge\;\Bigl\lceil\frac{n^3}{3n-2}\Bigr\rceil
+  \;=\;\frac{n^2}{3}+\frac{2n}{9}+O(1)
+\end{equation}
+for $K=\RR$ and for every algebraically closed field~\cite[(4.1)]{BM}. By the
+theorems of Strassen and Lickteig, the right-hand side is the rank of a
+general complex tensor when $n\ne3$~\cite{Strassen1983,Lick}. For the
+largest rank, the classical estimates of Atkinson--Stephens and
+Atkinson--Lloyd, and their real counterparts due to
+Sumi--Miyazaki--Sakata, give
+\begin{equation}\label{eq:classical}
+  \MaxR_K(n,n,n)\le\frac{n(n+1)}{2}\qquad(K=\RR\text{ or }\CC);
+\end{equation}
+see~\cite{AS,AL} and~\cite[Theorems~3.4 and~3.7]{SMS}. Buczy\'nski and
+Micha{\l}ek~\cite{BM} recently determined the leading term:
+$\MaxR_K(n,n,n)=n^2/3+O(n^{3/2})$ for $K=\RR$ and for every algebraically
+closed field, with an explicit finite bound $B(n)$ satisfying
+$B(n)\ge n^2/3+\tfrac{2\sqrt6}{9}n^{3/2}+\tfrac{2n}{9}$~\cite[Lemma~5.1]{BM}.
+
+We show that the error term is of the same order as in the lower
+bound~\eqref{eq:count}.
+
+\begin{theorem}[Linear error term]\label{thm:main}
+Let $K$ be $\RR$, a real closed field, or an algebraically closed field of
+characteristic different from~$2$. For every $n\ge1$, with
+$m=\lceil n/3\rceil$,
+\[
+  \Bigl\lceil\frac{n^3}{3n-2}\Bigr\rceil
+  \;\le\;\MaxR_K(n,n,n)\;\le\;3m^2+10m\;\le\;\frac{n^2}{3}+\frac{14}{3}\,n+8 .
+\]
+In particular $\MaxR_K(n,n,n)=n^2/3+O(n)$; more precisely
+\[
+  \frac{2}{9}\,n\;\le\;\MaxR_K(n,n,n)-\frac{n^2}{3}\;\le\;\frac{14}{3}\,n+8,
+\]
+and $\MaxR_K(n,n,n)\le n^2/3+10n/3$ when $3$ divides $n$.
+\end{theorem}
+
+The lower bound is~\eqref{eq:count}, transferred to real closed fields;
+the content of Theorem~\ref{thm:main} is the upper bound. Its linear
+coefficient is $10/3$ for multiples of three and $14/3$ in general,
+because the format is padded to $3\lceil n/3\rceil$. Further finite
+calculations sharpen the coefficient in characteristic zero.
+
+\begin{theorem}[Sharper coefficients by calculation]\label{thm:crossed}
+Let $K$ be $\RR$, a real closed field, or an algebraically closed field of
+characteristic zero. For $n\ge2$ put
+\[
+  L(n)=\frac{n^2+10n}{3},\quad\frac{n^2+10n+16}{3},\quad\frac{n^2+10n+6}{3}
+  \qquad\text{for }n\equiv0,1,2\pmod3 .
+\]
+\begin{enumerate}
+\item $\MaxR_K(n,n,n)\le L(n)\le(n^2+10n+16)/3$ for every $n\ge2$.
+\item $\MaxR_K(n,n,n)\le n^2/3+7n/3+3376/3$ for every $n\ge1$, and
+  $\MaxR_K(n,n,n)\le48m^2+28m=n^2/3+7n/3$ for $n=12m$.
+\item $\MaxR_K(n,n,n)\le n^2/3+104n/45+540\,292/45$ for every $n\ge1$, and
+  $\MaxR_K(n,n,n)\le675m^2+104m=n^2/3+104n/45$ for $n=45m$.
+\end{enumerate}
+\end{theorem}
+
+Each part of Theorem~\ref{thm:crossed} runs the argument of
+Theorem~\ref{thm:main} with other local data, and rests in addition on the
+nonsingularity of finitely many fixed integer matrices, established by
+exact computation (Section~\ref{sec:crossed} and the
+supplement~\cite{supp}). Part~\textup{(i)} avoids the padding with blocks
+of dimension two; its seed determinants have odd prime factors, which is
+why it is stated in characteristic zero. The bound $L(n)$ is smaller than
+the classical estimate~\eqref{eq:classical} for every $n\ge18$, and
+smaller than the finite bound $B(n)$ of~\cite[Lemma~5.1]{BM} for every
+$n\ge21$; see Table~\ref{tab:compare}. Parts~\textup{(ii)}
+and~\textup{(iii)} use a different local model, with the first and second
+factors of the ordinary terms in two-dimensional subspaces from two
+families of groups, crossed by the labels; the local matrices have order
+up to $3\,456$ for $d=12$ and $91\,125$ for $d=45$. Part~\textup{(ii)}
+improves on $L(n)$ for every multiple of $12$ and every $n\ge1\,109$.
+Part~\textup{(iii)} has the smallest linear coefficient we know,
+$104/45\approx2.311$, but a large additive constant; it improves on $L(n)$
+for $n\ge11\,746$. Larger members of the model can be found by numerical
+search and certified by exact computation, so the coefficient can keep
+improving, down to the limit of the model discussed in
+Problem~\ref{prob:coefficient}. Theorems~\ref{thm:main}
+and~\ref{thm:crossed} concern cubic formats only. The theorem of~\cite{BM}
+also covers formats $\lfloor an\rfloor\times\lfloor bn\rfloor
+\times\lfloor cn\rfloor$ with fixed $a,b,c>0$ and algebraically closed
+fields of characteristic two, which we do not treat.
+
+\begin{table}[t]
+\centering
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $\lceil n^3/(3n-2)\rceil$ & $n+\lceil n^3/(3n-2)\rceil$
+  & $L(n)$ & $M(n)$ & $B(n)$ & $n(n+1)/2$\\
+\midrule
+$30$ & $307$ & $337$ & $400$ & $632$ & $420$ & $465$\\
+$48$ & $779$ & $827$ & $928$ & $880$ & $1\,008$ & $1\,176$\\
+$99$ & $3\,290$ & $3\,389$ & $3\,597$ & $3\,614$ & $3\,870$ & $4\,950$\\
+$150$ & $7\,534$ & $7\,684$ & $8\,000$ & $8\,112$ & $8\,640$ & $11\,325$\\
+$300$ & $30\,067$ & $30\,367$ & $31\,000$ & $30\,700$ & $33\,120$ & $45\,150$\\
+$1\,000$ & $333\,556$ & $334\,556$ & $336\,672$ & $336\,792$ & $351\,900$ & $500\,500$\\
+\bottomrule
+\end{tabular}
+\caption{Bounds on $\MaxR(n,n,n)$. The second column
+is the lower bound~\eqref{eq:count}. The third is the least possible length
+of a regular decomposition of zero (Theorem~\ref{thm:lower}), a lower bound for every
+upper bound obtained by that method. The fourth is
+Theorem~\ref{thm:crossed}\textup{(i)}; for $n=1000$
+Theorem~\ref{thm:main} gives $338\,008$. The fifth is the length of the
+construction behind Theorem~\ref{thm:crossed}\textup{(ii)}~\cite{supp}. The sixth is the finite bound
+of~\cite[Lemma~5.1]{BM}, and the last the classical
+estimate~\eqref{eq:classical}. The entries are derived arithmetic.}
+\label{tab:compare}
+\end{table}
+
+\paragraph{Regular decompositions of zero.}
+The upper bound uses the criterion of~\cite{BM}. Write
+\[
+  \Phi_r(x)=\sum_{t=1}^r a_t\ot b_t\ot c_t,\qquad
+  x=(a_t,b_t,c_t)_{t=1}^r\in(K^n\times K^n\times K^n)^r .
+\]
+A point $x$ with $\Phi_r(x)=0$ at which the differential of $\Phi_r$ is
+surjective is a \emph{regular decomposition of zero} of length $r$. If one
+exists over $\RR$ or over an algebraically closed field $K$, then the
+image of $\Phi_r$ contains a neighbourhood of zero, every tensor has a
+nonzero multiple in it, and $\MaxR_K(n,n,n)\le r$~\cite[Corollary~2.2]{BM}.
+A regular decomposition of zero has at least
+$n+\lceil n^3/(3n-2)\rceil=n^2/3+\tfrac{11}{9}n+O(1)$ terms
+(Theorem~\ref{thm:lower}), so the method cannot give a linear coefficient
+below $11/9$.
+
+The regular decompositions of zero of~\cite{BM} are Kronecker products of
+a tangent-spanning family in a small format with a cancellation in a split
+algebra, and this amplification produces the error term $O(n^{3/2})$. A
+family built from disjoint blocks of this kind cannot do better: unions
+of blocks need $n^2/3+\tfrac{2\sqrt6}{9}n^{3/2}+O(n)$
+terms (Theorem~\ref{thm:block}). The other natural route is to start from
+a family of $n^2/3+O(n)$ decomposable tensors whose sum has rank $O(n)$,
+and to append a decomposition of the negative of the sum. We follow this
+route, with one change: the appended terms are not only used
+to cancel the sum, they also take part in the regularity argument.
+
+\begin{theorem}[A regular decomposition of zero of length $3m^2+10m$]\label{thm:family}
+Let $K$ be an infinite field of characteristic different from~$2$, and let
+$m\ge1$. There is a family of $3m^2$ decomposable tensors in
+$K^{3m}\ot K^{3m}\ot K^{3m}$ whose sum is a sum of $10m$ decomposable
+tensors, such that the family together with the negatives of these $10m$
+tensors is a regular decomposition of zero of length $3m^2+10m$. If $K$
+has characteristic zero, it can be taken with integer coordinates.
+\end{theorem}
+
+Theorem~\ref{thm:main} follows from
+Theorem~\ref{thm:family} and the criterion of~\cite{BM} by restricting
+from format $(3m,3m,3m)$ to $(n,n,n)$.
+
+\paragraph{The construction.}
+Split each factor into $m$ blocks of dimension three,
+$K^{3m}=\bigoplus_{i=0}^{m-1}K^3$. The family consists of $3m^2$
+\emph{ordinary} terms, indexed by a pair of blocks $(i,j)$ and a label
+$s\in\{0,1,2\}$. The ordinary term $(i,j,s)$ has its first factor in block
+$i$, depending linearly on a scalar $\lambda_j$, and its second factor in
+block $j$, depending linearly on a scalar $\mu_i$. Its third factor is the
+sum of a vector depending on $(s,j)$ and a vector depending on $(s,i)$, and
+the labels $0$ and $1$ share the first vector, the labels $1$ and $2$ the
+second. Summing over $i$ with $j$ fixed, or over $j$ with $i$ fixed,
+collapses the $3m^2$ terms into five decomposable tensors for each block
+$j$ and five for each block $i$ (Proposition~\ref{prop:residual}).
+
+For surjectivity, the target $K^{3m}\ot K^{3m}\ot K^{3m}$ splits into the
+$m^2$ \emph{cells} $A_{i_0}\ot B_{j_0}\ot C$, where $A_{i_0}$ and $B_{j_0}$
+are blocks of the first two factors. Many variations of the terms map into
+a single cell, among them some variations of the cancelling terms, and it
+suffices that those of each cell span it (Lemma~\ref{lem:cells}). For a
+fixed cell we specialize the parameters so that a $27m\times27m$ minor is
+block upper triangular, with one special block of size $27$, $54$ or $81$
+and copies of a fixed $54\times54$ integer matrix with determinant $-256$
+(Proposition~\ref{prop:cell}, Figure~\ref{fig:triangular}). Each of the
+$m^2$ minors is a polynomial in the parameters, nonzero by its own
+specialization, and a point avoiding the zero set of their product makes
+all cells surjective at once.
+
+The argument is uniform in $m$: no step is checked by computation for
+individual values of $m$. The only finite computations are the
+determinants of five fixed integer matrices of sizes $27$, $54$, $54$,
+$81$ and $54$ (Lemma~\ref{lem:seeds}).
+
+\paragraph{Formal verification.}
+Theorem~\ref{thm:main}, part~\textup{(i)} of Theorem~\ref{thm:crossed},
+Theorem~\ref{thm:lower} and the inequality of Theorem~\ref{thm:block} are
+verified in Lean~4 with Mathlib~\cite{Lean4,Mathlib}, using only the
+standard axioms (propositional extensionality, classical choice and
+quotient soundness), with no unproved placeholders and no trusted external
+evaluation.\footnote{Companion Lean~4 formalization, built on the shared
+core library
+\href{https://github.com/kejace/tensor-rank-core}{kejace/tensor-rank-core}.
+Theorems~\ref{thm:main} and~\ref{thm:crossed}\textup{(i)} are in
+\href{https://github.com/kejace/tensor-rank/tree/palomar/linear-error/maxrank-linear-error}{kejace/tensor-rank}
+(branch palomar/linear-error, folder maxrank-linear-error), and
+Theorem~\ref{thm:block} in the same repository on the branch
+wip/p1-p2-p3.}
+The lower bound of Theorem~\ref{thm:main} is formalized over real closed
+fields and over algebraically closed fields of characteristic zero, and parts~\textup{(ii)} and~\textup{(iii)} of
+Theorem~\ref{thm:crossed} rest on computations that are not formalized.
+
+\paragraph{Organization.}
+Section~\ref{sec:prelim} recalls the criterion of~\cite{BM}, the transfer
+to real closed fields, and the monotonicity in the format.
+Section~\ref{sec:family} defines the family and the cancelling terms.
+Section~\ref{sec:cells} splits the differential into cells.
+Section~\ref{sec:special} gives the specialization for one cell and the
+five integer matrices. Section~\ref{sec:proof} proves
+Theorems~\ref{thm:family} and~\ref{thm:main}.
+Section~\ref{sec:crossed} explains the ideas behind
+Theorem~\ref{thm:crossed}, whose proof is in the supplement~\cite{supp},
+Section~\ref{sec:limits} proves the two limits of the method quoted
+above, and Section~\ref{sec:open} collects open problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $V_1,V_2,V_3$ are finite-dimensional vector spaces over a field
+$K$ and
+\[
+  \Phi_r\colon(V_1\times V_2\times V_3)^r\to V_1\ot V_2\ot V_3,\qquad
+  \Phi_r\bigl((a_t,b_t,c_t)_t\bigr)=\sum_{t=1}^r a_t\ot b_t\ot c_t .
+\]
+Its differential at $x=(a_t,b_t,c_t)_t$ is the linear map
+\begin{equation}\label{eq:differential}
+  d\Phi_r|_x\bigl((\dot a_t,\dot b_t,\dot c_t)_t\bigr)
+  =\sum_{t=1}^r\bigl(\dot a_t\ot b_t\ot c_t+a_t\ot\dot b_t\ot c_t
+  +a_t\ot b_t\ot\dot c_t\bigr),
+\end{equation}
+whose image is $\sum_t\bigl(V_1\ot b_t\ot c_t+a_t\ot V_2\ot c_t+
+a_t\ot b_t\ot V_3\bigr)$. The entries of a matrix of $d\Phi_r|_x$ in
+coordinate bases are coordinates of the $a_t,b_t,c_t$, with integer
+coefficients.
+
+\begin{definition}[Regular points and regular decompositions of zero~\cite{BM}]\label{def:rdz}
+A point $x\in(V_1\times V_2\times V_3)^r$ is \emph{regular} if
+$d\Phi_r|_x$ is surjective. A regular point with $\Phi_r(x)=0$ is a
+\emph{regular decomposition of zero} of length $r$.
+\end{definition}
+
+\begin{theorem}[Regular-cancellation criterion {\cite[Lemma~2.1 and Corollary~2.2]{BM}}]\label{thm:bm}
+Let $K=\RR$ or let $K$ be algebraically closed. If
+$V_1\ot V_2\ot V_3$ has a regular decomposition of zero of length $r$ over
+$K$, then every tensor in $V_1\ot V_2\ot V_3$ has rank at most $r$, that is,
+$\MaxR_K(\dim V_1,\dim V_2,\dim V_3)\le r$.
+\end{theorem}
+
+Over $\RR$ the proof is the submersion theorem: $\Phi_r$ maps a
+neighbourhood of the given point onto a neighbourhood $O$ of $0$; for
+$T\ne0$ choose $\lambda>0$ with $\lambda T\in O$, write
+$\lambda T=\sum_t a_t\ot b_t\ot c_t$ and replace $a_t$ by
+$\lambda^{-1}a_t$. Over an algebraically closed field the same argument
+uses openness of smooth morphisms~\cite{BM}.
+
+\begin{remark}[Where the hypotheses on $K$ enter]\label{rem:fields}
+Each hypothesis on $K$ in Theorem~\ref{thm:main} is used at exactly one
+place. That $K$ is infinite is used only to choose the generic point in
+the proof of Theorem~\ref{thm:family}. That the characteristic is not two
+is used only because the seed determinants are $\pm2^e$
+(Lemma~\ref{lem:seeds}). That $K$ is $\RR$, real closed or algebraically
+closed is used only in Theorem~\ref{thm:bm} and
+Proposition~\ref{prop:transfer}: a regular decomposition of zero exists
+over every infinite field of characteristic different from two, but we
+use the criterion that turns it into a rank bound only over these fields.
+
+Over an algebraically closed field $K$ of any characteristic,
+Theorem~\ref{thm:bm} is proved as follows. View $\Phi_r$ as a morphism of
+affine spaces $\mathbb A^N_K\to\mathbb A^M_K$ with $M=\dim(V_1\ot V_2\ot
+V_3)$. Surjectivity of $d\Phi_r$ at $x$ means that some $M\times M$ minor
+$\Delta$ of the Jacobian matrix of $\Phi_r$ is nonzero at $x$. Over the
+open set $D(\Delta)$ the coordinate ring of $\mathbb A^N_K$ is a standard
+smooth algebra over that of $\mathbb A^M_K$, so $\Phi_r$ is smooth on
+$D(\Delta)$~\cite[Tag~00T7]{Stacks}, hence flat and of finite
+presentation~\cite[Tag~01VF]{Stacks}, hence open~\cite[Tag~01UA]{Stacks}.
+Thus $\Phi_r(D(\Delta))$ contains a Zariski open set $U\ni0$, and for
+$T\ne0$ the line $\{\lambda T\}$ meets $U$ in a nonempty open subset of the
+line. Such a subset is cofinite and $K$ is infinite, so $\lambda T\in U$
+for some $\lambda\ne0$. The fibre of $\Phi_r$ over the closed point
+$\lambda T$ of $U$ is a nonempty variety, so it has a $K$-point by the
+Nullstellensatz, and rescaling the first factors by $\lambda^{-1}$ writes
+$T$ as a sum of $r$ decomposable tensors. Nothing in this argument
+depends on the characteristic.
+\end{remark}
+
+\begin{proposition}[Transfer to real closed fields]\label{prop:transfer}
+Let $n,r\ge1$. If $\MaxR_\RR(n,n,n)\le r$, then $\MaxR_R(n,n,n)\le r$ for
+every real closed field $R$, and if $\MaxR_\RR(n,n,n)>r$, then
+$\MaxR_R(n,n,n)>r$.
+\end{proposition}
+
+\begin{proof}
+The statement $\MaxR_F(n,n,n)\le r$ is expressed in the language of
+ordered fields by the sentence
+\[
+  \forall\,T\in F^{n^3}\ \exists\,(a_t,b_t,c_t)_{t=1}^r\in F^{3rn}:\;
+  \sum_{t=1}^r a_t\ot b_t\ot c_t=T,
+\]
+a finite conjunction of polynomial equations with integer coefficients
+under the quantifiers. The theory of real closed fields is complete
+by the Tarski--Seidenberg theorem~\cite{Tarski,BCR}, so this sentence
+holds in $R$ if and only if it holds in $\RR$.
+\end{proof}
+
+\begin{lemma}[Monotonicity in the format]\label{lem:monotone}
+Let $K$ be a field and $n\le N$. Then
+$\MaxR_K(n,n,n)\le\MaxR_K(N,N,N)$.
+\end{lemma}
+
+\begin{proof}
+Let $\iota\colon K^n\to K^N$ be the inclusion as the first $n$
+coordinates and $\pi\colon K^N\to K^n$ the projection onto them. For
+$T\in(K^n)^{\ot3}$, write $(\iota\ot\iota\ot\iota)(T)=\sum_{t=1}^r a_t\ot
+b_t\ot c_t$ with $r\le\MaxR_K(N,N,N)$; applying $\pi\ot\pi\ot\pi$ gives
+$T=\sum_t\pi a_t\ot\pi b_t\ot\pi c_t$.
+\end{proof}
+
+\section{The bilinear block family and its cancellation}\label{sec:family}
+
+Fix $m\ge1$ and put
+\[
+  A=B=C=K^{3m}=\bigoplus_{i=0}^{m-1}K^3 .
+\]
+We write $A_i$, $B_i$, $C_i$ for the $i$-th summand and
+$\iota_i\colon K^3\to K^{3m}$ for its inclusion; in each factor the
+standard basis of $K^3$ is $e_0,e_1,e_2$. Indices $i,j,k$ run over
+$\{0,\dots,m-1\}$, the label $s$ over $\{0,1,2\}$, and $a,b,e$ over
+$\{0,1,2\}$.
+
+\begin{definition}[Bilinear block family]\label{def:family}
+The \emph{parameters} $\bp$ are
+\begin{itemize}
+\item scalars $\lambda_j,\mu_i\in K$;
+\item vectors $f_{i,s},f'_{i,s},g_{j,s},g'_{j,s}\in K^3$;
+\item vectors $p_{0,j},p_{2,j},q_{0,i},q_{1,i}\in C$.
+\end{itemize}
+Put $p_{1,j}=p_{0,j}$ and $q_{2,i}=q_{1,i}$. The \emph{bilinear block
+family} consists of the $3m^2$ \emph{ordinary terms}
+\begin{equation}\label{eq:ordinary}
+  a_{ijs}=\iota_i\bigl(f_{i,s}+\lambda_jf'_{i,s}\bigr),\qquad
+  b_{ijs}=\iota_j\bigl(g_{j,s}+\mu_ig'_{j,s}\bigr),\qquad
+  c_{ijs}=p_{s,j}+q_{s,i}.
+\end{equation}
+\end{definition}
+
+There are $N(m)=12m^2+38m$ scalar parameters, and the coordinates of the
+ordinary terms are polynomials in them with integer coefficients. The
+first factor of the term $(i,j,s)$ lies in $A_i$ and depends on $j$ only
+through $\lambda_j$; the second lies in $B_j$ and depends on $i$ only
+through $\mu_i$. The third factor separates into a part that depends on
+$(s,j)$ and a part that depends on $(s,i)$, and the two labels $s=0,1$
+share the first part while $s=1,2$ share the second. For a vector
+$v\in K^{3m}$ write $v^{(j)}_e$ for its coordinate along $\iota_j(e_e)$.
+
+\begin{definition}[Cancellation terms]\label{def:cancel}
+For each block $j$ put
+\[
+  x_{j,e}=\sum_i\sum_{s\in\{0,1\}}b^{(j)}_{ijs,e}\,a_{ijs},\qquad
+  X_j=\sum_i a_{ij2},\qquad Y_j=\sum_i\mu_i\,a_{ij2},
+\]
+where $b^{(j)}_{ijs,e}$ is the $e$-th coordinate of $b_{ijs}$ in $B_j$, and
+for each block $i$ put
+\[
+  y_{i,e}=\sum_j\sum_{s\in\{1,2\}}a^{(i)}_{ijs,e}\,b_{ijs},\qquad
+  U_i=\sum_j b_{ij0},\qquad W_i=\sum_j\lambda_j\,b_{ij0}.
+\]
+The $10m$ \emph{cancellation terms} are
+\begin{align*}
+  &\bigl(-x_{j,e},\ \iota_j(e_e),\ p_{0,j}\bigr),\quad
+  \bigl(-X_j,\ \iota_j(g_{j,2}),\ p_{2,j}\bigr),\quad
+  \bigl(-Y_j,\ \iota_j(g'_{j,2}),\ p_{2,j}\bigr)
+  &&\text{(the $p$-side, $5$ per block $j$),}\\
+  &\bigl(-\iota_i(e_e),\ y_{i,e},\ q_{1,i}\bigr),\quad
+  \bigl(-\iota_i(f_{i,0}),\ U_i,\ q_{0,i}\bigr),\quad
+  \bigl(-\iota_i(f'_{i,0}),\ W_i,\ q_{0,i}\bigr)
+  &&\text{(the $q$-side, $5$ per block $i$).}
+\end{align*}
+We write $x(\bp)\in(A\times B\times C)^{3m^2+10m}$ for the ordinary terms
+followed by the cancellation terms.
+\end{definition}
+
+\begin{proposition}[The sum vanishes]\label{prop:residual}
+Let $R$ be a commutative ring and let $\bp$ take values in $R$. Then
+$\Phi_{3m^2+10m}\bigl(x(\bp)\bigr)=0$.
+\end{proposition}
+
+\begin{proof}
+Split the third factor of the ordinary terms by trilinearity:
+\[
+  \sum_{i,j,s}a_{ijs}\ot b_{ijs}\ot c_{ijs}
+  =\sum_{j}\sum_{s}\Bigl(\sum_i a_{ijs}\ot b_{ijs}\Bigr)\ot p_{s,j}
+  +\sum_{i}\sum_{s}\Bigl(\sum_j a_{ijs}\ot b_{ijs}\Bigr)\ot q_{s,i}.
+\]
+In the first sum fix $j$. The labels $s=0,1$ have the same third factor
+$p_{0,j}$, and $\sum_i\sum_{s\in\{0,1\}}a_{ijs}\ot b_{ijs}$ lies in
+$A\ot B_j$; expanding its second factor in the basis $\iota_j(e_e)$ gives
+$\sum_e x_{j,e}\ot\iota_j(e_e)$. For $s=2$ expand
+$b_{ij2}=\iota_j(g_{j,2})+\mu_i\,\iota_j(g'_{j,2})$, whose parts do not
+depend on $i$ apart from the scalar $\mu_i$:
+\[
+  \sum_i a_{ij2}\ot b_{ij2}=X_j\ot\iota_j(g_{j,2})+Y_j\ot\iota_j(g'_{j,2}).
+\]
+In the second sum fix $i$. The labels $s=1,2$ share $q_{1,i}$, and
+$\sum_j\sum_{s\in\{1,2\}}a_{ijs}\ot b_{ijs}\in A_i\ot B$ equals
+$\sum_e\iota_i(e_e)\ot y_{i,e}$. For $s=0$ expand
+$a_{ij0}=\iota_i(f_{i,0})+\lambda_j\,\iota_i(f'_{i,0})$:
+\[
+  \sum_j a_{ij0}\ot b_{ij0}=\iota_i(f_{i,0})\ot U_i
+  +\iota_i(f'_{i,0})\ot W_i.
+\]
+These are exactly the negatives of the cancellation terms. Only ring
+operations are used.
+\end{proof}
+
+It remains to find parameters at which $x(\bp)$ is regular. Unlike the
+approach of appending a decomposition to a regular family, we do not ask
+the ordinary terms alone to be regular: some variations of the
+cancellation terms are needed.
+
+\section{Splitting the differential into cells}\label{sec:cells}
+
+For $i_0,j_0\in\{0,\dots,m-1\}$ call
+\[
+  \cell_{i_0j_0}=A_{i_0}\ot B_{j_0}\ot C\;\cong\;K^{27m}
+\]
+a \emph{cell}. The tensor space is the direct sum of the $m^2$ cells.
+The ordinary term $(i,j,s)$ has \emph{position} $(i,j)$: its first factor
+lies in $A_i$ and its second in $B_j$, whatever the values of the
+parameters. The $p$-side cancellation terms of block $j$ have their second
+factor in $B_j$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.62cm,y=0.62cm]
+  \def\io{2} \def\jo{4}
+  \foreach \i in {0,...,5} \foreach \j in {0,...,5}
+    \draw[slate!35, line width=0.4pt] (\j,-\i) rectangle (\j+1,-\i-1);
+  \foreach \j in {0,...,5}
+    \fill[sage!35] (\j,-\io) rectangle (\j+1,-\io-1);
+  \foreach \i in {0,...,5}
+    \fill[slate!25] (\jo,-\i) rectangle (\jo+1,-\i-1);
+  \fill[copper!70] (\jo,-\io) rectangle (\jo+1,-\io-1);
+  \fill[crimson!30] (\jo,-6.25) rectangle (\jo+1,-6.85);
+  \foreach \i in {0,...,5} \foreach \j in {0,...,5}
+    \draw[slate!60, line width=0.4pt] (\j,-\i) rectangle (\j+1,-\i-1);
+  \draw[slate!60, line width=0.4pt] (\jo,-6.25) rectangle (\jo+1,-6.85);
+  \foreach \j in {0,...,5}
+    \node[font=\scriptsize, text=slate] at (\j+0.5,0.45) {$\j$};
+  \foreach \i in {0,...,5}
+    \node[font=\scriptsize, text=slate] at (-0.45,-\i-0.5) {$\i$};
+  \node[font=\footnotesize, text=slate] at (3,1.25) {block $j$ of $B$};
+  \node[font=\footnotesize, text=slate, rotate=90] at (-1.25,-3) {block $i$ of $A$};
+  \begin{scope}[font=\footnotesize, anchor=west, shift={(7.2,0)}]
+    \fill[copper!70] (0,-0.75) rectangle (0.5,-0.25);
+    \node at (0.65,-0.5) {position $(i_0,j_0)$: mode $3$};
+    \fill[sage!35] (0,-1.75) rectangle (0.5,-1.25);
+    \node at (0.65,-1.5) {row $i_0$: mode $2$, $\dot b\in B_{j_0}$};
+    \fill[slate!25] (0,-2.75) rectangle (0.5,-2.25);
+    \node at (0.65,-2.5) {column $j_0$: mode $1$, $\dot a\in A_{i_0}$};
+    \fill[crimson!30] (0,-3.75) rectangle (0.5,-3.25);
+    \node at (0.65,-3.5) {$p$-side cancellation terms of $j_0$: mode $1$};
+    \node[text width=6.4cm, anchor=north west] at (0,-4.3)
+      {Each square is a position $(i,j)$, carrying the ordinary terms
+       $(i,j,s)$. The strip below column $j_0$ stands for the five
+       cancellation terms with second factor in $B_{j_0}$.};
+  \end{scope}
+\end{tikzpicture}
+\caption{The terms whose variations are used in the cell
+$\cell_{i_0j_0}=A_{i_0}\ot B_{j_0}\ot C$, here for $m=6$ and
+$(i_0,j_0)=(2,4)$ (Lemma~\ref{lem:cells}). Third-factor variations come
+from the terms at position $(i_0,j_0)$, first-factor variations from the
+terms in column $j_0$ and from the $p$-side cancellation terms of block
+$j_0$, second-factor variations from the terms in row $i_0$.}
+\label{fig:cells}
+\end{figure}
+
+\begin{lemma}[Cell decomposition]\label{lem:cells}
+Let $\bp$ be parameters over a field $K$. For each cell let
+$J_{i_0j_0}(\bp)$ be the matrix, with rows indexed by a basis of
+$\cell_{i_0j_0}$, whose columns are the following vectors:
+\begin{enumerate}
+\item \emph{third factor}: $a_{i_0j_0s}\ot b_{i_0j_0s}\ot\iota_k(e_c)$ for
+  every $s$, $k$ and $c$;
+\item \emph{first factor}: $\iota_{i_0}(e_a)\ot b_{kj_0s}\ot c_{kj_0s}$ for
+  every $k$, $s$ and $a$;
+\item \emph{second factor}: $a_{i_0ks}\ot\iota_{j_0}(e_b)\ot c_{i_0ks}$
+  for every $k$, $s$ and $b$;
+\item \emph{cancellation terms}: $\iota_{i_0}(e_a)\ot\iota_{j_0}(e_e)\ot
+  p_{0,j_0}$, $\iota_{i_0}(e_a)\ot\iota_{j_0}(g_{j_0,2})\ot p_{2,j_0}$ and
+  $\iota_{i_0}(e_a)\ot\iota_{j_0}(g'_{j_0,2})\ot p_{2,j_0}$ for every $a$
+  and $e$.
+\end{enumerate}
+If every $J_{i_0j_0}(\bp)$ has rank $27m$, then $x(\bp)$ is a regular
+decomposition of zero of length $3m^2+10m$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:residual} the sum is zero. Each listed vector is
+the image under~\eqref{eq:differential} of an \emph{elementary variation}:
+one term of $x(\bp)$ is varied in one factor in the direction of one basis
+vector, and all other variations are zero. In \textup{(i)} the ordinary
+term $(i_0,j_0,s)$ is varied in its third factor; in \textup{(ii)} the
+term $(k,j_0,s)$ in its first factor in the direction $\iota_{i_0}(e_a)$;
+in \textup{(iii)} the term $(i_0,k,s)$ in its second factor; and in
+\textup{(iv)} the $p$-side cancellation terms of block $j_0$ in their
+first factor in the direction $\iota_{i_0}(e_a)$. Each vector lies in
+$\cell_{i_0j_0}$, since $b_{kj_0s}$ and the second factors of the
+$p$-side cancellation terms of block $j_0$ lie in $B_{j_0}$, and $a_{i_0ks}$
+lies in $A_{i_0}$. So the image of $d\Phi|_{x(\bp)}$ contains the column
+span of $J_{i_0j_0}(\bp)$, which is all of $\cell_{i_0j_0}$ when the
+rank is $27m$. The cells span the tensor space.
+\end{proof}
+
+The other variations of the cancellation terms do not lie in a single
+cell in general, and we do not use them.
+
+\section{Specialization for one cell}\label{sec:special}
+
+Fix a cell $(i_0,j_0)$ and let $S=\{i_0,j_0\}$, so $|S|\in\{1,2\}$. The
+$m-|S|$ blocks outside $S$ are grouped as follows. If $m-|S|$ is odd, let
+$k^\ast$ be the least index outside $S$ and $S^+=S\cup\{k^\ast\}$;
+otherwise $S^+=S$. The blocks outside $S^+$, in increasing order, are
+split into consecutive \emph{pairs} $\{k_1,k_2\}$ with $k_1<k_2$. For a
+set $T$ of blocks put $C_T=\bigoplus_{k\in T}C_k$, identified with
+$K^{3|T|}$ by listing the blocks of $T$ in the order $i_0,j_0,k^\ast$ for
+$T=S^+$ and $k_1,k_2$ for a pair. There are four \emph{cases}, according to
+whether $i_0=j_0$ and whether $S^+\ne S$:
+\[
+  D:\ S^+=\{i_0\},\qquad B:\ S^+=\{i_0,j_0\},\qquad
+  D^+:\ S^+=\{i_0,k^\ast\},\qquad B^+:\ S^+=\{i_0,j_0,k^\ast\}.
+\]
+The constant data are the integer matrices
+\begin{equation}\label{eq:constants}
+  F'=\begin{pmatrix}1&1&1\\1&0&0\\1&1&0\end{pmatrix},\qquad
+  G'=\begin{pmatrix}0&1&1\\1&0&0\\1&0&0\end{pmatrix},
+\end{equation}
+with rows $f'_s$ and $g'_s$, counted from $0$, and a few fixed
+$\{0,1\}$-vectors, one set for each case and one for pairs. These vectors
+are listed in the companion data file seeds10b.json, from which
+the formalization generates the same seeds.
+
+We define parameters $\bp^{(i_0j_0)}$ with integer values. Parameters not
+mentioned are zero.
+\begin{enumerate}
+\item $\lambda_{j_0}=\mu_{i_0}=0$. If $i_0\ne j_0$, then
+  $\lambda_{i_0}=\mu_{j_0}=1$. In case $D^+$, $\lambda_{k^\ast}=\mu_{k^\ast}=1$,
+  and in case $B^+$, $\lambda_{k^\ast}=\mu_{k^\ast}=-1$. For each pair,
+  $\lambda_{k_1}=\mu_{k_1}=1$ and $\lambda_{k_2}=\mu_{k_2}=2$.
+\item $f_{i_0,s}=e_s$, $f'_{i_0,s}=f'_s$, $g_{j_0,s}=e_s$ and
+  $g'_{j_0,s}=g'_s$ for every $s$.
+\item For $k\in S^+$ the vectors $p_{0,k},p_{2,k},q_{0,k},q_{1,k}$ lie in
+  $C_{S^+}$ and are the fixed vectors of the case at hand.
+  For $k$ in a pair $\{k_1,k_2\}$ they lie in $C_{\{k_1,k_2\}}$ and are
+  the fixed vectors for pairs.
+\end{enumerate}
+With these values the ordinary terms that enter the columns used below
+are
+\begin{equation}\label{eq:specialized}
+\begin{gathered}
+  a_{i_0j_0s}=\iota_{i_0}(e_s),\qquad b_{i_0j_0s}=\iota_{j_0}(e_s),\\
+  b_{kj_0s}=\iota_{j_0}(e_s+\mu_kg'_s),\qquad
+  a_{i_0ks}=\iota_{i_0}(e_s+\lambda_kf'_s),
+\end{gathered}
+\end{equation}
+because $\lambda_{j_0}=\mu_{i_0}=0$. Moreover $g_{j_0,2}=e_2$ and
+$g'_{j_0,2}=g'_2=e_0$, and every vector $p_{s,k}$ and $q_{s,k}$ with
+$k\in S^+$ lies in $C_{S^+}$, while for $k$ in a pair $U$ it lies in $C_U$.
+
+\paragraph{The selected columns.}
+We choose $27m$ columns of $J_{i_0j_0}$ in groups, naming each column by
+the term, the factor and the basis vector varied, so that the choice does
+not depend on the parameters.
+
+The \emph{special group} consists of $27|S^+|$ columns of four kinds:
+\textup{(a)} third-factor variations $a_{i_0j_0s}\ot b_{i_0j_0s}\ot
+\iota_k(e_c)$ with $k\in S^+$; \textup{(b)} first-factor variations
+$\iota_{i_0}(e_a)\ot b_{kj_0s}\ot c_{kj_0s}$ with $k\in S^+$;
+\textup{(c)} second-factor variations $a_{i_0ks}\ot\iota_{j_0}(e_b)\ot
+c_{i_0ks}$ with $k\in S^+$; and \textup{(d)} six cancellation-term columns
+of Lemma~\ref{lem:cells}\textup{(iv)}, with third factor $p_{0,j_0}$ or
+$p_{2,j_0}$. The choice depends only on the case; it omits the six
+variations of (b) and (c) that are redundant because $e_s\ot e_s\ot c$
+varies inside its own third-factor variations, and it is listed with the
+data.
+
+For each pair $U=\{k_1,k_2\}$ the \emph{pair group} has $54$ columns:
+\begin{enumerate}
+\item[(a)] the third-factor variations $a_{i_0j_0s}\ot b_{i_0j_0s}\ot
+  \iota_k(e_c)$ for all $s,c$ and $k\in U$;
+\item[(b)] the first-factor variations $\iota_{i_0}(e_a)\ot b_{kj_0s}\ot
+  c_{kj_0s}$ for $k\in U$ and all $s,a$;
+\item[(c)] the second-factor variations $a_{i_0ks}\ot\iota_{j_0}(e_b)\ot
+  c_{i_0ks}$ for $k\in U$ and all $s,b$.
+\end{enumerate}
+The groups use distinct columns of $J_{i_0j_0}$: they vary different
+terms, or the same term $(i_0,j_0,s)$ in the third factor along different
+blocks of $C$. Together they have $27|S^+|+54\cdot(m-|S^+|)/2=27m$
+columns. Call this set $\Sigma_{i_0j_0}$.
+
+\begin{definition}[The five seed matrices]\label{def:seeds}
+\begin{enumerate}
+\item The \emph{pair seed} $M_2$ is the $54\times54$ matrix whose columns
+  are the coordinate vectors in $K^3\ot K^3\ot K^6$ of
+  \[
+    e_s\ot e_s\ot e_c,\qquad
+    e_a\ot(e_s+\mu_{k}g'_s)\ot q_{s,k},\qquad
+    (e_s+\lambda_{k}f'_s)\ot e_b\ot p_{s,k},
+  \]
+  for $s,a,b\in\{0,1,2\}$, $c\in\{0,\dots,5\}$ and $k\in\{k_1,k_2\}$, with
+  $\lambda,\mu$ and the vectors $p_{s,k},q_{s,k}\in K^6$ of the pair data.
+\item For each of the cases $D,B,D^+,B^+$, the \emph{special seed}
+  $M_D,M_B,M_{D^+},M_{B^+}$ is the matrix of the columns of the special
+  group, at the parameters $\bp^{(i_0j_0)}$, restricted to the rows of
+  $A_{i_0}\ot B_{j_0}\ot C_{S^+}\cong K^3\ot K^3\ot K^{3|S^+|}$. Its size is
+  $27|S^+|$, that is $27$, $54$, $54$ and $81$.
+\end{enumerate}
+\end{definition}
+
+By~\eqref{eq:specialized}, the entries of a special seed are determined by
+$F'$, $G'$, the values of $\lambda_k,\mu_k$ for $k\in S^+$ and the vectors
+of its case. They do not depend on $m$ or on the
+positions of $i_0,j_0,k^\ast$, so each special seed is one fixed integer
+matrix.
+
+\begin{lemma}[Seeds]\label{lem:seeds}
+Up to sign,
+\[
+  \det M_D=1,\quad \det M_B=1,\quad \det M_{D^+}=32,\quad
+  \det M_{B^+}=128,\quad \det M_2=256 .
+\]
+In particular all five are nonsingular over every field of characteristic
+different from~$2$.
+\end{lemma}
+
+\begin{proof}
+A finite computation of five integer determinants. The formalization
+checks the same matrices independently, as eliminations over~$\ZZ$.
+\end{proof}
+
+\begin{proposition}[A nonsingular minor for every cell]\label{prop:cell}
+For every $m\ge1$ and every cell $(i_0,j_0)$,
+\[
+  \det J_{i_0j_0}\bigl(\bp^{(i_0j_0)}\bigr)_{\Sigma_{i_0j_0}}
+  =\pm\det(M_{S^+})\cdot(\det M_2)^{(m-|S^+|)/2},
+\]
+where $M_{S^+}$ is the special seed of the case of $(i_0,j_0)$. In
+particular this determinant is $\pm2^e$ for some $e\ge0$.
+\end{proposition}
+
+\begin{proof}
+Order the rows of $J_{i_0j_0}$, which are indexed by a basis of
+$A_{i_0}\ot B_{j_0}\ot C$, by the decomposition
+\[
+  \cell_{i_0j_0}=\bigl(A_{i_0}\ot B_{j_0}\ot C_{S^+}\bigr)\oplus
+  \bigoplus_{U}\bigl(A_{i_0}\ot B_{j_0}\ot C_U\bigr),
+\]
+with the $27|S^+|$ rows of $C_{S^+}$ first and the pairs $U$ after them.
+Order the columns as the special group followed by the pair groups.
+
+\emph{Special group.} Every third factor that occurs in its columns lies
+in $C_{S^+}$: in (a) it is $\iota_k(e_c)$ with $k\in S^+$; in (b) it is
+$c_{kj_0s}=p_{s,j_0}+q_{s,k}$ and in (c) it is $c_{i_0ks}=p_{s,k}+q_{s,i_0}$,
+with $j_0,k,i_0\in S^+$; and in (d) it is $p_{0,j_0}$ or $p_{2,j_0}$.
+Hence these columns vanish on the rows of $C_U$ for every pair $U$, and on
+the rows of $C_{S^+}$ they form $M_{S^+}$ by definition.
+
+\emph{Pair group $U$.} In (a) the third factor is $\iota_k(e_c)$ with
+$k\in U$. In (b) it is $p_{s,j_0}+q_{s,k}$ with $p_{s,j_0}\in C_{S^+}$ and
+$q_{s,k}\in C_U$, and by~\eqref{eq:specialized} the second factor is
+$\iota_{j_0}(e_s+\mu_kg'_s)$. In (c) it is $p_{s,k}+q_{s,i_0}$ with
+$p_{s,k}\in C_U$ and $q_{s,i_0}\in C_{S^+}$, and the first factor is
+$\iota_{i_0}(e_s+\lambda_kf'_s)$. So the columns of group $U$ vanish on
+the rows of $C_{U'}$ for every pair $U'\ne U$, and on the rows of $C_U$
+they are, in the identification $A_{i_0}\ot B_{j_0}\ot C_U\cong
+K^3\ot K^3\ot K^6$, exactly the columns of $M_2$ in
+Definition~\ref{def:seeds}\textup{(i)}. Their entries on the rows of
+$C_{S^+}$ are not needed.
+
+With rows and columns ordered in this way, the selected submatrix is
+\[
+  \begin{pmatrix}
+    M_{S^+} & \ast & \ast & \cdots & \ast\\
+    0 & M_2 & 0 & \cdots & 0\\
+    0 & 0 & M_2 & \cdots & 0\\
+    \vdots & \vdots & \vdots & \ddots & \vdots\\
+    0 & 0 & 0 & \cdots & M_2
+  \end{pmatrix},
+\]
+which is block upper triangular. Its determinant is
+$\det M_{S^+}\cdot(\det M_2)^{(m-|S^+|)/2}$, and reordering rows and
+columns changes only the sign. The last assertion follows from
+Lemma~\ref{lem:seeds}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+  \def\s{2}
+  \fill[copper!55] (0,0) rectangle (2*\s,-2*\s);
+  \fill[slate!15] (2*\s,0) rectangle (10,-2*\s);
+  \foreach \k in {0,1,2} {
+    \fill[sage!45] (2*\s+2*\k,-2*\s-2*\k) rectangle (2*\s+2*\k+2,-2*\s-2*\k-2);
+  }
+  \draw[slate, line width=0.6pt] (0,0) rectangle (10,-10);
+  \node[font=\small] at (\s,-\s) {$M_{S^+}$};
+  \node[font=\small, text=slate] at (7,-\s) {$\ast$};
+  \foreach \k in {0,1,2}
+    \node[font=\small] at (2*\s+2*\k+1,-2*\s-2*\k-1) {$M_2$};
+  \node[font=\large, text=slate!70] at (5.2,-8.3) {$0$};
+  \draw[decorate, decoration={brace, amplitude=4pt}, slate]
+    (-0.3,-2*\s) -- (-0.3,0) node[midway, left=5pt, font=\footnotesize] {$C_{S^+}$};
+  \foreach \k/\l in {0/U_1,1/U_2,2/U_3}
+    \node[font=\footnotesize, text=slate, anchor=east] at (-0.2,-2*\s-2*\k-1) {$C_{\l}$};
+  \node[font=\footnotesize, text=slate, anchor=south] at (\s,0.1) {special};
+  \foreach \k/\l in {0/U_1,1/U_2,2/U_3}
+    \node[font=\footnotesize, text=slate, anchor=south] at (2*\s+2*\k+1,0.1) {$\l$};
+\end{tikzpicture}
+\caption{The selected minor of $J_{i_0j_0}$ at the specialization of
+Proposition~\ref{prop:cell}, for three pairs $U_1,U_2,U_3$ of blocks
+outside $S^+$. The special columns live on $C_{S^+}$ alone. The columns of
+pair group $U$ reach $C_{S^+}$, through $p_{s,j_0}$ and $q_{s,i_0}$, and
+$C_U$, where they form the pair seed $M_2$; they vanish on every other
+$C_{U'}$.}
+\label{fig:triangular}
+\end{figure}
+
+For $m=1$ the only cell is in case $D$, and for $m=2$ the diagonal cells
+are in case $D^+$ and the others in case $B$; there are no pairs, and the
+empty products equal $1$. For $m=3$ the off-diagonal cells are in case
+$B^+$. In general the diagonal cells are in case $D$ or $D^+$ as $m$ is
+odd or even, and the off-diagonal cells in case $B$ or $B^+$ as $m$ is
+even or odd.
+
+\section{Proof of the main theorems}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}]
+Let $\ZZ[\bp]$ be the polynomial ring in the $N(m)$ parameters. For each
+cell let
+\[
+  P_{i_0j_0}=\det J_{i_0j_0}(\bp)_{\Sigma_{i_0j_0}}\in\ZZ[\bp],
+\]
+which makes sense because the entries of $J_{i_0j_0}(\bp)$ are integer
+polynomials in $\bp$ and $\Sigma_{i_0j_0}$ does not depend on $\bp$. Let
+$P=\prod_{i_0,j_0}P_{i_0j_0}$.
+
+Let $\FF$ be the prime field of $K$, of characteristic $0$ or an odd
+prime $\ell$. Reduction $\ZZ\to\FF$ commutes with evaluation at the
+integer point $\bp^{(i_0j_0)}$, so by Proposition~\ref{prop:cell} the image
+of $P_{i_0j_0}$ in $\FF[\bp]$ takes the value $\pm2^{e}$ at that point, which
+is nonzero in $\FF$ because $\ell\ne2$. Hence every $P_{i_0j_0}$ is nonzero
+in $\FF[\bp]$, and so is $P$, as $\FF[\bp]$ is an integral domain.
+A nonzero polynomial over an infinite field does not vanish identically on
+the field~\cite[Lemma~2.1]{Alon}, so there is $\bp^\ast\in K^{N(m)}$ with
+$P(\bp^\ast)\ne0$; in characteristic zero $\bp^\ast$ can be taken in
+$\ZZ^{N(m)}$, since $\ZZ$ is infinite. At $\bp^\ast$ every $J_{i_0j_0}$ has a
+nonzero $27m\times27m$ minor, so $x(\bp^\ast)$ is a regular decomposition
+of zero of length $3m^2+10m$ by Lemma~\ref{lem:cells}. Its first $3m^2$
+terms are the ordinary terms, and by Proposition~\ref{prop:residual} their
+sum is the sum of the negatives of the $10m$ cancellation terms.
+\end{proof}
+
+The separate specializations $\bp^{(i_0j_0)}$ do not need to agree: each
+only shows that one polynomial is nonzero, and a single generic point
+serves all $m^2$ cells.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Upper bound.} Let $n\ge1$ and $m=\lceil n/3\rceil$,
+so $n\le3m\le n+2$. If $K$ is $\RR$ or algebraically closed of
+characteristic different from~$2$, Theorem~\ref{thm:family} gives a regular
+decomposition of zero of length $3m^2+10m$ in $K^{3m}\ot K^{3m}\ot K^{3m}$,
+and Theorem~\ref{thm:bm} gives $\MaxR_K(3m,3m,3m)\le3m^2+10m$. If $K$ is
+real closed, Proposition~\ref{prop:transfer} transfers this bound from
+$\RR$. Lemma~\ref{lem:monotone} gives $\MaxR_K(n,n,n)\le3m^2+10m$, and
+\[
+  3m^2+10m=\frac{(3m)^2}{3}+\frac{10}{3}(3m)
+  \le\frac{(n+2)^2}{3}+\frac{10(n+2)}{3}
+  =\frac{n^2}{3}+\frac{14}{3}n+8 .
+\]
+
+\emph{Lower bound.} For $K=\RR$ and $K$ algebraically closed this
+is~\eqref{eq:count}: the sums of $r$ decomposable tensors form the image of
+finitely many polynomial maps from $K^{r(3n-2)}$, normalizing one nonzero
+coordinate of the first two factors of each term, so they cannot exhaust
+$K^{n^3}$ when $r(3n-2)<n^3$~\cite[(4.1)]{BM}. Proposition~\ref{prop:transfer}
+transfers it to real closed fields. Finally
+\[
+  \frac{n^3}{3n-2}=\frac{n^2}{3}+\frac{2n}{9}+\frac{4}{27}
+  +\frac{8}{27(3n-2)}>\frac{n^2}{3}+\frac{2n}{9},
+\]
+which gives the two-sided estimate.
+\end{proof}
+
+\begin{remark}[Variants]\label{rem:variants}
+Without the shared vectors, that is with independent $p_{s,j}$ and
+$q_{s,i}$ for all three labels, the same collapse gives $12m$ cancellation
+terms. In that version the ordinary terms are not regular by themselves
+near the diagonal cells, and the first construction we found adds $2m$
+\emph{diagonal terms} $\bigl(\iota_i(u_{i,t}),\iota_i(v_{i,t}),w_{i,t}\bigr)$,
+$t\in\{0,1\}$, kept as their own cancellation terms. The resulting family
+of $3m^2+2m$ terms is regular by itself, with special seeds of
+determinants $\pm1$ and $\pm256$ and a single-block seed of determinant
+$\pm8$ in place of $M_2$, and its sum is a sum of $14m$ decomposable
+tensors. This gives $3m^2+16m\le n^2/3+20n/3+12$ in the same generality
+as Theorem~\ref{thm:main}. With
+the shared vectors of Definition~\ref{def:family} a single block outside
+$S$ never gives a nonsingular seed, which is why the blocks are grouped
+into pairs with distinct values of $\lambda$ and of $\mu$.
+\end{remark}
+
+\begin{remark}[Fields of characteristic two]\label{rem:char2}
+The proof uses characteristic different from two only through the
+determinants $32$, $128$ and $256$. Computations accompanying this work
+indicate a variant with one diagonal term per block, of length
+$3m^2+13m$ for $m\ge2$, whose seeds all have determinant $\pm1$; it would
+extend the linear bound to characteristic two. We do not give it here.
+\end{remark}
+
+\section{Sharper coefficients by calculation}\label{sec:crossed}
+
+Theorem~\ref{thm:crossed} is proved in the supplement~\cite{supp}. Here we
+explain the two ideas behind it. In both, the cell argument of
+Sections~\ref{sec:cells}--\ref{sec:proof} applies unchanged; what changes
+is the local data, and with it the finite set of integer matrices whose
+nonsingularity has to be checked.
+
+\paragraph{Blocks of dimension two.}
+For $n=3m+1$ and $n=3m+2$, Theorem~\ref{thm:main} pads the format to
+$3\lceil n/3\rceil$, which costs about $4n/3$ terms. Part~\textup{(i)} of
+Theorem~\ref{thm:crossed} instead writes $n=3m+2t$ with $t\in\{0,1,2\}$ and
+splits each factor into $m$ blocks of dimension three and $t$ blocks of
+dimension two. A position that involves a block of dimension two carries
+only the labels $0$ and $2$, which lie in different sharing groups on both
+sides. Such a block costs $2+2=4$ cancellation terms on each side instead
+of five, and the length is $3m^2+2\bigl((m+t)^2-m^2\bigr)+2(5m+4t)=L(n)$.
+The cells now come in six types, and the triangular argument of
+Proposition~\ref{prop:cell} needs $28$ seeds, six unit seeds and $22$
+special seeds of sizes $8$ to $117$, given in the companion file
+seeds\_mixed.json. Their determinants are nonzero integers whose
+prime factors are $2$, $3$, $5$, $7$, $23$, $29$, $71$, $4561$, $12451$ and
+$314693$; this is a finite computation, which the formalization repeats.
+
+\paragraph{Crossed subspaces.}
+The coefficient $10/3$ comes from the cost of the cancellation: in the
+family of Section~\ref{sec:family} each block pays five terms on each side.
+Parts~\textup{(ii)} and~\textup{(iii)} of Theorem~\ref{thm:crossed} lower
+this cost by sharing more.
+
+Split each factor into blocks of dimension $d$. In each block $A_i$ choose
+$g$ two-dimensional subspaces $A_{i,q}$, $1\le q\le g$, and in each block
+$B_j$ two-dimensional subspaces $B_{j,p}$, $1\le p\le g$. The labels are
+a set $E$ of pairs $(p,q)$. The ordinary term $(i,j,s)$ with $s=(p,q)\in E$
+has
+\[
+  a_{ijs}\in A_{i,q},\qquad b_{ijs}\in B_{j,p},\qquad
+  c_{ijs}=y_{j,p}+z_{i,q},
+\]
+with shared vectors $y_{j,p},z_{i,q}\in C$ and free coordinates of
+$a_{ijs}$ and $b_{ijs}$ in the two-dimensional subspaces. As in
+Proposition~\ref{prop:residual}, the part of the sum along $y_{j,p}$
+collapses to two decomposable terms, one for each basis vector of
+$B_{j,p}$, and the part along $z_{i,q}$ to two terms. So the cancellation
+costs $4g$ terms per block, and for $n=dm$ the length is
+$|E|\,m^2+4g\,m$. The leading term is $n^2/3$ when $|E|=d^2/3$.
+
+\paragraph{The counting.}
+The cell argument of Sections~\ref{sec:cells}--\ref{sec:proof} applies
+unchanged, but the local matrices become large: an interior matrix has
+order $d^3$. Rank computations indicate that a pair $(p,q)$ can carry at
+most one label before the interior matrix becomes singular, so
+$d^2/3=|E|\le g^2$, and the coefficient $4g/d$ is at least $4/\sqrt3\approx
+2.309$. Two choices come close:
+\begin{itemize}
+\item $d=12$, $g=7$: $48$ of the $49$ pairs, cost $28$ per block, coefficient
+  $28/12=7/3$;
+\item $d=45$, $g=26$: $675$ of the $676$ pairs, cost $104$ per block,
+  coefficient $104/45\approx2.311$.
+\end{itemize}
+For $d=12$ the local matrices have order $1\,728$ and $3\,456$, for $d=45$
+order $91\,125$. Their nonsingularity at integer points found by computer
+search was established by exact computation, for $d=45$ independently
+modulo two primes. Boundary blocks of dimensions $3$, $5$ and $7$ handle
+$n$ not divisible by $d$, at the cost of the additive constants in
+Theorem~\ref{thm:crossed}.
+
+
+\section{Limits of the method}\label{sec:limits}
+
+This section proves two limits on regular decompositions of zero. The first
+holds for every family and shows that the method cannot give a linear
+coefficient below $11/9$. The second concerns unions of blocks, the shape of
+the constructions of~\cite{BM}, and shows that they cannot give an error
+term below the order $n^{3/2}$; this is why a new construction is needed.
+Both hold over every field.
+
+Throughout this section a \emph{family} of length $r$ in format $(a,b,c)$ is
+a point $x=(u_t,v_t,w_t)_{t=1}^r$ of $(K^a\times K^b\times K^c)^r$; factors
+may be zero. Its \emph{tangent space} is the image of the differential of
+$\Phi_r$ at $x$,
+\[
+  \mathcal T(x)=\mathcal T_1(x)+\mathcal T_2(x)+\mathcal T_3(x),\qquad
+  \mathcal T_1(x)=\sum_tK^a\ot v_t\ot w_t,
+\]
+with $\mathcal T_2,\mathcal T_3$ defined in the same way. The \emph{pair spans}
+are $\mathcal S_1(x)=\langle v_t\ot w_t\rangle\subseteq K^b\ot K^c$,
+$\mathcal S_2(x)=\langle u_t\ot w_t\rangle$ and
+$\mathcal S_3(x)=\langle u_t\ot v_t\rangle$, with dimensions $s_i(x)$, and
+the \emph{term span} is $\mathcal Z(x)=\langle u_t\ot v_t\ot w_t\rangle$.
+Thus $\dim\mathcal T_1(x)=a\,s_1(x)$, $\dim\mathcal T_2(x)=b\,s_2(x)$ and
+$\dim\mathcal T_3(x)=c\,s_3(x)$.
+
+\begin{lemma}[Three counts]\label{lem:counts}
+Let $x=(u_t,v_t,w_t)_{t=1}^r$ be a family in format $(a,b,c)$.
+\begin{enumerate}
+\item If $\mathcal T(x)=K^a\ot K^b\ot K^c$, then
+  $abc+2\dim\mathcal Z(x)\le a\,s_1(x)+b\,s_2(x)+c\,s_3(x)$.
+\item If $\Phi_r(x)=0$, then
+  $s_1(x)+\dim\langle u_1,\dots,u_r\rangle\le r$, and likewise for the
+  other two modes.
+\item If no factor of $x$ is zero, then
+  $\dim\mathcal Z(x)\ge\max\{s_1(x),s_2(x),s_3(x)\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Every term lies in $\mathcal T_1(x)\cap\mathcal T_2(x)\cap\mathcal T_3(x)$.
+By the dimension formula for sums of subspaces,
+\[
+  \dim\mathcal T(x)=\sum_i\dim\mathcal T_i(x)
+  -\dim\bigl(\mathcal T_1\cap\mathcal T_2\bigr)
+  -\dim\bigl((\mathcal T_1+\mathcal T_2)\cap\mathcal T_3\bigr),
+\]
+and both intersections contain $\mathcal Z(x)$.
+
+(ii) Let $M$ be the $r\times a$ matrix with rows $u_t$ and $N$ the
+$r\times bc$ matrix with rows $v_t\ot w_t$. Then $\Phi_r(x)=0$ says
+$M^{\mathsf T}N=0$, so the columns of $N$ lie in the kernel of
+$M^{\mathsf T}$ and $s_1(x)=\operatorname{rk}N\le r-\operatorname{rk}M$.
+
+(iii) Choose $t_1,\dots,t_s$, $s=s_1(x)$, with $v_{t_j}\ot w_{t_j}$
+independent. If $\sum_j\gamma_ju_{t_j}\ot v_{t_j}\ot w_{t_j}=0$, this
+independence gives $\gamma_ju_{t_j}=0$, so $\gamma_j=0$ as $u_{t_j}\ne0$.
+\end{proof}
+
+\begin{theorem}[Lower bound for regular decompositions of zero]\label{thm:lower}
+Let $K$ be a field and $2\le a\le b\le c$. Every regular decomposition of
+zero of length $r$ in $K^a\ot K^b\ot K^c$ satisfies
+\begin{equation}\label{eq:lower}
+  r\ge ab\qquad\text{or}\qquad
+  (a+b+c-2)\,r\;\ge\;abc+a^2+b^2+c^2-2a .
+\end{equation}
+In particular every regular decomposition of zero in $K^n\ot K^n\ot K^n$,
+$n\ge2$, has length at least
+\begin{equation}\label{eq:floor}
+  \lb(n):=n+\Bigl\lceil\frac{n^3}{3n-2}\Bigr\rceil
+  =\frac{n^2}{3}+\frac{11}{9}\,n+O(1).
+\end{equation}
+\end{theorem}
+
+The alternative $r\ge ab$ cannot be omitted: the $ab$ terms
+$(e_i,e_j,0)$ are a regular decomposition of zero, since each term is zero
+and $\sum_{i,j}e_i\ot e_j\ot K^c$ is the whole space.
+
+\begin{proof}
+Let $x$ be a regular decomposition of zero with $r<ab$. Split the indices
+into
+\begin{align*}
+  I&=\{t:u_t,v_t,w_t\ne0\}, & J_1&=\{t:u_t=0\},\\
+  J_2&=\{t:u_t\ne0,\,v_t=0\}, & J_3&=\{t:u_t,v_t\ne0,\,w_t=0\},
+\end{align*}
+of sizes $q,r_1,r_2,r_3$, and let $y$ be the family of the terms in $I$.
+Then $\Phi(y)=0$ and $\mathcal Z(y)=\mathcal Z(x)$. Let $A,B,C$ be the
+dimensions of the spans of the first, second and third factors of $y$, and
+put $s_i=s_i(y)$, $z=\dim\mathcal Z(y)$.
+
+\emph{Step 1.} Lemma~\ref{lem:counts}\,(ii) and (iii) for $y$ give
+\begin{equation}\label{eq:step1}
+  s_1+A\le q,\qquad s_2+B\le q,\qquad s_3+C\le q,\qquad s_1\le z .
+\end{equation}
+
+\emph{Step 2.} A product $v_t\ot w_t$ with $t\notin I$ is nonzero only for
+$t\in J_1$, a product $u_t\ot w_t$ only for $t\in J_2$, and $u_t\ot v_t$
+only for $t\in J_3$. So $s_i(x)\le s_i+r_i$, and
+Lemma~\ref{lem:counts}\,(i) gives
+\begin{equation}\label{eq:step2}
+  abc+2z\le a(s_1+r_1)+b(s_2+r_2)+c(s_3+r_3).
+\end{equation}
+If $I$ were empty, this would give $abc\le cr<abc$; so $A,B,C\ge1$.
+
+\emph{Step 3.} We claim
+\begin{equation}\label{eq:step3}
+  a(a-A)\le(a-1)(r_2+r_3),\qquad
+  b(b-B)\le(b-1)(r_1+r_3),\qquad
+  c(c-C)\le(c-1)(r_1+r_2).
+\end{equation}
+For the first, let $d=a-A\ge1$ (otherwise there is nothing to prove), so
+$d\le a-1$. Let $\pi\colon K^a\to K^d$ be a surjection whose kernel is the
+span of the first factors of $y$, and $x'=(\pi u_t,v_t,w_t)_t$. Its tangent
+space is $(\pi\ot1\ot1)\mathcal T(x)$, so $x'$ is regular. Since $\pi u_t=0$
+for $t\in I\cup J_1$, we have $s_2(x')\le r_2$, $s_3(x')\le r_3$ and
+$s_1(x')=s_1(x)\le s_1+r_1$. Lemma~\ref{lem:counts}\,(i) for $x'$, without
+the term span, and $b\le c$ give $dbc\le d(s_1+r_1)+cP$ with $P=r_2+r_3$.
+By~\eqref{eq:step1}, $s_1+r_1\le q-A+r_1=r-a+d-P$, hence
+\[
+  d\,g\le(c-d)P,\qquad g:=bc-r+a-d\ge b(c-a)+a-d+1>0,
+\]
+using $r\le ab-1$. Moreover
+$(a-1)g-a(c-d)\ge(ab-a-b)(c-a)+d-1\ge0$, as $ab-a-b=(a-1)(b-1)-1\ge0$.
+Thus $adg\le a(c-d)P\le(a-1)gP$, and dividing by $g$ gives the claim. For
+the second inequality the same argument with the first two modes exchanged
+gives $dg\le(c-d)P$ with $d=b-B$, $P=r_1+r_3$, $g=ac-r+b-d\ge a(c-b)+b-d+1$,
+and $(b-1)g-b(c-d)\ge(ab-a-b)(c-b)+d-1\ge0$. For the third, $d=c-C$ gives
+$dg\le(b-d)P$ with $P=r_1+r_2$ and $g=ab-r+c-d\ge c-d+1$; then $b>d$, and
+$(c-1)g-c(b-d)\ge c(c-b)+d-1\ge0$.
+
+\emph{Step 4.} Adding the three inequalities~\eqref{eq:step3} gives
+\[
+  a(a-A)+b(b-B)+c(c-C)+ar_1+br_2+cr_3\le(a+b+c-2)(r-q).
+\]
+By~\eqref{eq:step2}, $z\ge s_1$ and~\eqref{eq:step1},
+\begin{align*}
+  abc&\le(a-2)s_1+bs_2+cs_3+ar_1+br_2+cr_3\\
+     &\le(a-2)(q-A)+b(q-B)+c(q-C)+ar_1+br_2+cr_3\\
+     &\le(a+b+c-2)\,q-a^2-b^2-c^2+2a
+        +a(a-A)+b(b-B)+c(c-C)+ar_1+br_2+cr_3 ,
+\end{align*}
+using $(a-2)(q-A)=(a-2)q-a^2+2a+(a-2)(a-A)$ and $(a-2)(a-A)\le a(a-A)$.
+With the previous inequality this is the second alternative
+of~\eqref{eq:lower}.
+
+For $a=b=c=n$ the second alternative reads $r\ge n+n^3/(3n-2)$, and the
+first, $r\ge n^2$, implies it because
+$(n^2-n)(3n-2)-n^3=n(2n-1)(n-2)\ge0$.
+\end{proof}
+
+Since $n^3/(3n-2)=n^2/3+2n/9+O(1)$, the bound~\eqref{eq:floor} is $n$ above
+the count of parameters~\eqref{eq:count}, and no regular decomposition of
+zero gives a linear coefficient below $11/9$.
+
+\paragraph{Unions of blocks.}
+A \emph{block} is a family $x$ in $K^n\ot K^n\ot K^n$ with $\Phi(x)=0$ whose
+factors lie in nonzero subspaces $U,V,W$, of dimensions $\xi,\eta,\omega$,
+and whose pair spans are $\mathcal S_1(x)=V\ot W$, $\mathcal S_2(x)=U\ot W$
+and $\mathcal S_3(x)=U\ot V$.
+
+\begin{lemma}[Cost and yield of a block]\label{lem:block}
+A block of length $r$ satisfies
+\[
+  r\ge\max\{\eta\omega+\xi,\ \xi\omega+\eta,\ \xi\eta+\omega\}
+  \qquad\text{and}\qquad
+  \dim\mathcal T(x)\le n(\xi\eta+\xi\omega+\eta\omega)-2\xi\eta\omega .
+\]
+\end{lemma}
+
+\begin{proof}
+The products $u_t\ot w_t$ span $U\ot W$ and $W\ne0$, so the $u_t$ span $U$,
+and Lemma~\ref{lem:counts}\,(ii) gives $\eta\omega+\xi\le r$; the other
+two bounds follow by symmetry. The tangent space lies in $P_1+P_2+P_3$ with
+$P_1=K^n\ot V\ot W$, $P_2=U\ot K^n\ot W$, $P_3=U\ot V\ot K^n$, all
+containing $P_0=U\ot V\ot W$. Hence
+$\dim(P_1+P_2+P_3)\le\dim P_0+\sum_i\dim(P_i/P_0)
+=n(\xi\eta+\xi\omega+\eta\omega)-2\xi\eta\omega$.
+\end{proof}
+
+\begin{lemma}[Efficiency]\label{lem:efficiency}
+Let $n\ge8$ and $1\le\xi\le\eta\le\omega\le n$ be integers. Then
+\[
+  E(\xi,\eta,\omega):=\frac{n(\xi\eta+\xi\omega+\eta\omega)-2\xi\eta\omega}{\eta\omega+\xi}
+  \;\le\;\max_{1\le s\le n}\frac{s(3n-2s)}{s+1}
+  \;\le\;3n+4-2\sqrt{6n+4}.
+\]
+\end{lemma}
+
+\begin{proof}
+Note $E(s,s,s)=s(3n-2s)/(s+1)$. If $\eta\ge2$, then
+\[
+  E(\xi,\eta,\eta)-E(\xi,\eta,\omega)
+  =\frac{(\omega-\eta)\,\xi\,\bigl(n(\eta^2-\xi-\eta)+2\xi\eta\bigr)}
+        {(\eta\omega+\xi)(\eta^2+\xi)}\;\ge\;0,
+\]
+and if moreover $\eta\le n-1$, then
+\[
+  E(\eta,\eta,\eta)-E(\xi,\eta,\eta)
+  =\frac{(\eta-\xi)\,\eta\,\bigl(2\eta(n-\eta)-n\bigr)}
+        {(\eta^2+\xi)(\eta+1)}\;\ge\;0,
+\]
+which gives the first inequality with $s=\eta$. Otherwise compare with
+$E(2,2,2)=2n-8/3$. If $\eta=1$, then $\xi=1$ and
+$E(1,1,\omega)=2n-2-(n-2)/(\omega+1)\le2n-2-(n-2)/(n+1)\le2n-8/3$, the last
+step because $n\ge8$. If $\eta=n$, then $\omega=n$ and
+$E(\xi,n,n)=n^3/(n^2+\xi)<n\le2n-8/3$. For the second inequality put
+$\tau=s+1$; then $s(3n-2s)/(s+1)=3n+4-2\tau-(3n+2)/\tau\le3n+4-2\sqrt{2(3n+2)}$.
+\end{proof}
+
+\begin{theorem}[Block obstruction]\label{thm:block}
+Let $K$ be a field, $n\ge8$, and let $x_1,\dots,x_N$ be blocks in
+$K^n\ot K^n\ot K^n$, of lengths $r_1,\dots,r_N$, whose tangent spaces
+together span $K^n\ot K^n\ot K^n$. Then
+\[
+  \sum_{i=1}^Nr_i\;\ge\;\frac{n^3}{3n+4-2\sqrt{6n+4}}
+  \;=\;\frac{n^2}{3}+\frac{2\sqrt6}{9}\,n^{3/2}+O(n).
+\]
+\end{theorem}
+
+\begin{proof}
+Order the three modes of each block so that $\xi_i\le\eta_i\le\omega_i$;
+then $r_i\ge\eta_i\omega_i+\xi_i$, which is the largest of the three bounds
+of Lemma~\ref{lem:block}. That lemma and Lemma~\ref{lem:efficiency} give
+$\dim\mathcal T(x_i)\le E_nr_i$ with $E_n=3n+4-2\sqrt{6n+4}
+=\tfrac12(\sqrt{6n+4}-2)^2>0$, and $n^3\le\sum_i\dim\mathcal T(x_i)$. The
+expansion follows from $\sqrt{6n+4}=\sqrt{6n}+O(n^{-1/2})$.
+\end{proof}
+
+The coefficient $2\sqrt6/9$ is the one in the bound $B(n)$
+of~\cite[Lemma~5.1]{BM}, so no choice of block shapes improves the
+second-order term of that bound. The families of
+Sections~\ref{sec:family}--\ref{sec:crossed} have length $n^2/3+O(n)$, so by
+Theorem~\ref{thm:block} they are not unions of blocks once $n$ is large: in
+them a cancellation term serves many ordinary terms at once.
+
+\section{Open problems}\label{sec:open}
+
+The assertions inside the following problems are not formalized.
+
+\begin{problem}[The linear coefficient]\label{prob:coefficient}
+Determine
+\[
+  \limsup_{n\to\infty}\frac{\MaxR_K(n,n,n)-n^2/3}{n}\in\Bigl[\frac29,\frac{104}{45}\Bigr].
+\]
+By Theorem~\ref{thm:lower} every upper bound obtained from a regular
+decomposition of zero has linear coefficient at least $11/9$. Within the bilinear block
+family, rank computations at random points indicate that sharing more
+vectors makes the corank of a cell grow with $m$, so that $10/3$ may be the
+limit of this family. In the crossed model of Section~\ref{sec:crossed},
+also with groups of dimensions $r_p,s_q$ other than two, a pair $(p,q)$
+appears to carry at most $\min(r_p,s_q)-1$ labels, which forces a
+coefficient of at least $4/\sqrt3$; the member $d=45$ is within $0.002$ of
+it. A smaller
+coefficient seems to need a different local model, or a family whose sum
+is close to the unit tensor.
+\end{problem}
+
+\begin{problem}[Positive characteristic]\label{prob:padding}
+Are there seeds for blocks of dimension two whose determinants are powers
+of two, so that part~\textup{(i)} of Theorem~\ref{thm:crossed} holds over
+every algebraically closed field of characteristic different from two? In
+characteristic two, is $\MaxR_K(n,n,n)=n^2/3+O(n)$?
+\end{problem}
+
+\begin{problem}[Unbalanced formats]
+Does the bilinear block family generalize to formats
+$\lfloor an\rfloor\times\lfloor bn\rfloor\times\lfloor cn\rfloor$, giving
+$\MaxR=\frac{abc}{a+b+c}n^2+O(n)$ as in~\cite[Theorem~1.1]{BM} with a
+linear error term?
+\end{problem}
+
+\begin{thebibliography}{99}
+\bibitem{Alon} N. Alon,
+Combinatorial Nullstellensatz,
+\emph{Combin. Probab. Comput.} \textbf{8} (1999), 7--29.
+\bibitem{AL} M. D. Atkinson and S. Lloyd,
+Bounds on the ranks of some 3-tensors,
+\emph{Linear Algebra Appl.} \textbf{31} (1980), 19--31.
+\bibitem{AS} M. D. Atkinson and N. M. Stephens,
+On the maximal multiplicative complexity of a family of bilinear forms,
+\emph{Linear Algebra Appl.} \textbf{27} (1979), 1--8.
+\bibitem{BCR} J. Bochnak, M. Coste and M.-F. Roy,
+\emph{Real Algebraic Geometry},
+Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{36},
+Springer, Berlin, 1998.
+\bibitem{BM} J. Buczy\'nski and M. Micha{\l}ek,
+The asymptotics of maximal rank of three-way tensors,
+preprint, version~1 (November 2026),
+\href{https://arxiv.org/abs/2611.34052v1}{arXiv:2611.34052v1}.
+\bibitem{supp} K. Josefsson, Supplement to this paper: proof of
+Theorem~\ref{thm:crossed}, companion file to this paper,
+December 2026.
+\bibitem{Lick} T. Lickteig,
+Typical tensorial rank,
+\emph{Linear Algebra Appl.} \textbf{69} (1985), 95--120.
+\bibitem{Mathlib} The mathlib Community,
+The Lean mathematical library,
+in: \emph{Proceedings of the 9th ACM SIGPLAN International Conference on
+Certified Programs and Proofs (CPP 2020)}, ACM, 2020, pp.~367--381.
+\bibitem{Lean4} L. de Moura and S. Ullrich,
+The Lean 4 theorem prover and programming language,
+in: \emph{Automated Deduction -- CADE 28},
+Lecture Notes in Computer Science \textbf{12699}, Springer, Cham, 2021,
+pp.~625--635.
+\bibitem{Stacks} The Stacks project authors,
+\emph{The Stacks project},
+\href{https://stacks.math.columbia.edu}{stacks.math.columbia.edu}, 2026.
+
+\bibitem{Strassen1983} V. Strassen,
+Rank and optimal computation of generic tensors,
+\emph{Linear Algebra Appl.} \textbf{52/53} (1983), 645--685.
+\bibitem{SMS} T. Sumi, M. Miyazaki and T. Sakata,
+About the maximal rank of 3-tensors over the real and the complex number
+field,
+\emph{Ann. Inst. Statist. Math.} \textbf{62} (2010), 807--822,
+\href{https://arxiv.org/abs/0806.4048}{arXiv:0806.4048}.
+\bibitem{Tarski} A. Tarski,
+\emph{A Decision Method for Elementary Algebra and Geometry},
+2nd ed., University of California Press, Berkeley and Los Angeles, 1951.
+\end{thebibliography}
+\end{document}

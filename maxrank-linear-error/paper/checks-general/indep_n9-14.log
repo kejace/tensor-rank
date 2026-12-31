@@ -1,0 +1,6 @@
+n=9 sizes=[3, 3, 3] length=57 formula=57 zero_sum=True jac_rank=729/729 -> OK
+n=10 sizes=[3, 3, 2, 2] length=72 formula=72 zero_sum=True jac_rank=1000/1000 -> OK
+n=11 sizes=[3, 3, 3, 2] length=79 formula=79 zero_sum=True jac_rank=1331/1331 -> OK
+n=12 sizes=[3, 3, 3, 3] length=88 formula=88 zero_sum=True jac_rank=1728/1728 -> OK
+n=13 sizes=[3, 3, 3, 2, 2] length=105 formula=105 zero_sum=True jac_rank=2197/2197 -> OK
+n=14 sizes=[3, 3, 3, 3, 2] length=114 formula=114 zero_sum=True jac_rank=2744/2744 -> OK

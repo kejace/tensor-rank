@@ -1,0 +1,295 @@
+version: v0.4
+project:
+  name: The maximal rank of an n x n x n tensor is n^2/3 + O(n)
+  description: 'The maximal rank MaxR_K(n,n,n) is the largest tensor rank of a tensor in K^n (x) K^n (x)
+    K^n. A parameter count gives MaxR_K(n,n,n) >= n^3/(3n-2), which is n^2/3 + 2n/9 + O(1), and Buczynski
+    and Michalek proved in 2026 that MaxR_K(n,n,n) = n^2/3 + O(n^(3/2)). This project proves in Lean 4
+    that the error term is linear: MaxR(n,n,n) = n^2/3 + O(n) over the real and the complex numbers. Explicitly,
+    with m = ceil(n/3), MaxR_K(n,n,n) <= 3m^2 + 10m <= n^2/3 + 14n/3 + 8 for every n, over every real
+    closed field and over every algebraically closed field of characteristic different from two. Together
+    with the lower bound, also formalized over real closed fields and over algebraically closed fields
+    of characteristic zero, this gives 2n/9 <= MaxR_K(n,n,n) - n^2/3 <= 14n/3 + 8 for every n over those
+    fields. The proof constructs, for every m, a regular decomposition of zero of length 3m^2 + 10m in
+    format (3m,3m,3m): a family of decomposable tensors with sum zero at which the differential of the
+    sum map is surjective.'
+  license: Apache-2.0
+  authors:
+  - Kristoffer Josefsson
+  responsible_maintainers:
+  - Kristoffer Josefsson
+classification:
+  arxiv:
+  - math.AG
+  - math.RA
+  - cs.CC
+  msc2020:
+  - 15A69
+  - 14N07
+sources:
+- title: The maximal rank of an n x n x n tensor is n^2/3 + O(n)
+  authors:
+  - Kristoffer Josefsson
+  id: paper/maxrank-linear-error.tex (this repository)
+  type: paper
+  location: Theorem 1.1; proof in Sections 2 to 6
+  relationship: formalizes
+  license: Apache-2.0
+  author_endorsement: participated
+  note: Unpublished companion manuscript, first made public in this repository. The compared declarations
+    formalize Theorem 1.1. Theorem 1.2 (sharper linear coefficients 10/3, 7/3 and 104/45 in characteristic
+    zero), its supplement, and Section 8 (limits of the method) are not part of the compared statements.
+    The library here also proves Theorem 1.2(i) (MaxrankLinearErrorFull/MixFinal.lean). Theorem 1.2(ii)
+    and (iii) rest on computations that are not formalized.
+- title: The asymptotics of maximal rank of three-way tensors
+  authors:
+  - Jaroslaw Buczynski
+  - Mateusz Michalek
+  id: arXiv:2611.34052v1
+  type: paper
+  location: Lemma 2.1 and Corollary 2.2 (criterion); Theorem 1.1 (error term n^(3/2)); (4.1) (lower bound)
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Source of the criterion that a decomposition of zero with surjective differential bounds every
+    rank, and of the previous error term O(n^(3/2)). The criterion is formalized here over algebraically
+    closed fields and in TensorRankCore over the real numbers. The block family that gives the linear
+    error term is not from this paper. The paper also treats formats with other fixed proportions and
+    algebraically closed fields of characteristic two, which are not covered here.
+- title: Typical tensorial rank
+  authors:
+  - Thomas Lickteig
+  id: Linear Algebra Appl. 69 (1985), 95-120
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+  note: Rank of a general complex n x n x n tensor, which equals the parameter count for n different from
+    3. Context only.
+- title: Bounds on the ranks of some 3-tensors
+  authors:
+  - M. D. Atkinson
+  - S. Lloyd
+  id: Linear Algebra Appl. 31 (1980), 19-31
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+  note: Classical upper bounds for the maximal rank, of order n^2/2. Context only.
+- title: On the maximal multiplicative complexity of a family of bilinear forms
+  authors:
+  - M. D. Atkinson
+  - N. M. Stephens
+  id: Linear Algebra Appl. 27 (1979), 1-8
+  type: paper
+  relationship: background
+  author_endorsement: not-contacted
+  note: Classical upper bounds for the maximal rank, of order n^2/2. Context only.
+related_formalizations:
+- id: https://github.com/kejace/tensor-rank-core
+  relationship: builds-on
+  note: Shared library by the same author, pinned at 9cef460d88a906d7e70cb154478abf2ff678fc24. It supplies
+    the tensor-rank definitions, the real criterion for regular decompositions of zero, and the first-order
+    transfer between real closed fields.
+- id: https://github.com/kejace/tensor-rank/tree/2714a16/bm-asymptotics
+  relationship: builds-on
+  note: Work by the same author on the bound n^2/3 + O(n^(3/2)). Four modules (BoundedGridRegularSeed,
+    ExplicitBlockSpecialization, TangentBlockLinearAlgebra, ThreeByThreeTangentWitness) are copied from
+    it into MaxrankLinearErrorFull. The bound proved here is stronger for n x n x n tensors.
+- id: PALOMAR-2026-12-18-000149
+  relationship: other
+  note: Exact maximal ranks of 4 x 4 x 4 and 4 x 4 x 3 tensors by the same author. It concerns fixed small
+    formats and is independent of the present asymptotic result.
+status:
+  scope: complete-core
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: MaxrankLinearErrorChallenge.maxRank_le_iff
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankLinearErrorChallenge.maxRank_upper_realClosed
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankLinearErrorChallenge.maxRank_upper_algClosed
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankLinearErrorChallenge.maxRank_lower_realClosed
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankLinearErrorChallenge.maxRank_lower_algClosed_charZero
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankLinearErrorChallenge.linearError_realClosed
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankLinearErrorChallenge.linearError_algClosed_charZero
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankLinearErrorChallenge.linearError_upper_algClosed
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankLinearErrorChallenge.maxRank_real_isBigO
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MaxrankLinearErrorChallenge.maxRank_complex_isBigO
+    file: Challenge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - claude-opus-5-5
+    - claude-opus-5-6
+    - claude-sonnet-4-6
+    - gpt-6-astra
+    framework: Claude Code and other coding agents; Lean 4.37.1 with Mathlib v4.37.1
+    tool_setup: AI agents directed by Kristoffer Josefsson developed the block family with the help of
+      computer search, wrote the manuscript and wrote the Lean proofs. Python with FLINT was used to find
+      the seed matrices and to generate the elimination lemmas; Lean checks the generated proofs.
+    prompting_notes: The first version of the construction, of length 3m^2 + 16m, was audited by GPT-6
+      Astra and Claude Sonnet 4.6. The version of length 3m^2 + 10m was then derived, checked by an independent
+      script and formalized. The agents that prepared the shared library and the copied modules are recorded
+      in their repositories.
+  notes: No native_decide, no custom axioms, and no sorry outside Challenge.lean. The list of models covers
+    the work recorded in the project history and may be incomplete for exploratory runs.
+fidelity:
+  divergences: 'Theorem 1.1 of the manuscript is formalized with one gap: the lower bound is proved in
+    Lean over real closed fields and over algebraically closed fields of characteristic zero, but not
+    over algebraically closed fields of odd positive characteristic. The upper bound is formalized over
+    all fields named in the theorem. The ceiling ceil(n/3) appears as (n + 2) / 3 with natural-number
+    division, and the lower bound ceil(n^3/(3n-2)) appears as n^3 <= MaxR * (3n - 2). The bound n^2/3
+    + 10n/3 for n divisible by 3 is the case n = 3m of 3m^2 + 10m and has no separate declaration.'
+review:
+  status: agent-reviewed
+  reviewers:
+  - GPT-6 Astra
+  - Claude Sonnet 4.6
+  notes: Both AI reviewers audited the written proof of the first version, of length 3m^2 + 16m, and found
+    no error in the mathematics; they did not review the final version or the Lean code. The final construction
+    was checked by a separate script (paper/checks10). No review by a human expert outside the project
+    has taken place. A targeted literature search by an AI reviewer found no earlier linear error term;
+    it was not exhaustive, and priority is not claimed.
+alignment:
+  namespace: MaxrankLinearErrorChallenge
+  statements:
+  - source: Definition of the maximal rank (Section 1)
+    lean: MaxrankLinearErrorChallenge.maxRank_le_iff
+    module: Challenge
+    status: proved
+    note: States that maxRank, defined as an infimum of natural numbers, is the least r such that every
+      tensor of the format has rank at most r. Valid over every field and every format. Not a research
+      claim; it certifies the definition used in the other statements.
+  - source: Theorem 1.1, upper bound 3m^2+10m, real closed fields
+    lean: MaxrankLinearErrorChallenge.maxRank_upper_realClosed
+    module: Challenge
+    status: proved
+    note: m = ceil(n/3) is written (n + 2) / 3 with natural-number division. Holds for every n, including
+      n = 0. The case R = the real numbers is an instance.
+  - source: Theorem 1.1, upper bound 3m^2+10m, algebraically closed fields of characteristic different
+      from 2
+    lean: MaxrankLinearErrorChallenge.maxRank_upper_algClosed
+    module: Challenge
+    status: proved
+    note: 'The hypothesis on the characteristic is (2 : K) != 0. The case K = the complex numbers is an
+      instance.'
+  - source: Theorem 1.1, lower bound ceil(n^3/(3n-2)), real closed fields
+    lean: MaxrankLinearErrorChallenge.maxRank_lower_realClosed
+    module: Challenge
+    status: proved
+    note: Known parameter count, stated without division as n^3 <= MaxR * (3n - 2) for n >= 1, where 3n
+      - 2 is a natural number.
+  - source: Theorem 1.1, lower bound ceil(n^3/(3n-2)), algebraically closed fields of characteristic zero
+    lean: MaxrankLinearErrorChallenge.maxRank_lower_algClosed_charZero
+    module: Challenge
+    status: proved
+    note: Known parameter count. The manuscript states it for every algebraically closed field of characteristic
+      different from 2; only characteristic zero is formalized.
+  - source: Theorem 1.1, two-sided form 2n/9 <= MaxR - n^2/3 <= 14n/3 + 8, real closed fields
+    lean: MaxrankLinearErrorChallenge.linearError_realClosed
+    module: Challenge
+    status: proved
+    note: Inequalities between real numbers, for every n.
+  - source: Theorem 1.1, two-sided form, algebraically closed fields of characteristic zero
+    lean: MaxrankLinearErrorChallenge.linearError_algClosed_charZero
+    module: Challenge
+    status: proved
+    note: Inequalities between real numbers, for every n. The left inequality is formalized in characteristic
+      zero only.
+  - source: Theorem 1.1, MaxR <= n^2/3 + 14n/3 + 8, algebraically closed fields of characteristic different
+      from 2
+    lean: MaxrankLinearErrorChallenge.linearError_upper_algClosed
+    module: Challenge
+    status: proved
+    note: Upper bound only.
+  - source: Theorem 1.1, MaxR(n,n,n) = n^2/3 + O(n) over the real numbers
+    lean: MaxrankLinearErrorChallenge.maxRank_real_isBigO
+    module: Challenge
+    status: proved
+    note: Mathlib's Asymptotics.IsBigO along n tending to infinity.
+  - source: Theorem 1.1, MaxR(n,n,n) = n^2/3 + O(n) over the complex numbers
+    lean: MaxrankLinearErrorChallenge.maxRank_complex_isBigO
+    module: Challenge
+    status: proved
+    note: Mathlib's Asymptotics.IsBigO along n tending to infinity.
+acknowledgements: Built with Lean 4, Mathlib and the Palomar Registry template scripts.

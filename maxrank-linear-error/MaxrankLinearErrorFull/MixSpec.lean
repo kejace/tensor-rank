@@ -1,0 +1,7 @@
+module
+
+public import MaxrankLinearErrorFull.MixSpec1
+public import MaxrankLinearErrorFull.MixSpec2
+public import MaxrankLinearErrorFull.MixSpec3
+public import MaxrankLinearErrorFull.MixSpec4
+public import MaxrankLinearErrorFull.MixSpec5
