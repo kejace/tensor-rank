@@ -221,7 +221,7 @@ fidelity:
     division, and the lower bound ceil(n^3/(3n-2)) appears as n^3 <= MaxR * (3n - 2). The bound n^2/3
     + 10n/3 for n divisible by 3 is the case n = 3m of 3m^2 + 10m and has no separate declaration.'
 review:
-  status: agent-reviewed
+  status: unchecked (only an earlier written proof, of length 3m^2 + 16m, was agent-reviewed)
   reviewers:
   - GPT-6 Astra
   - Claude Sonnet 4.6
