@@ -34,7 +34,8 @@ All names are in the namespace `MaxrankLinearErrorChallenge`.
 - The lower bound is not formalized over algebraically closed fields of odd positive characteristic. The manuscript cites the parameter count there.
 - Characteristic two is excluded: three of the five integer matrices in the proof have even determinant.
 - Theorem 1.2 of the manuscript, which lowers the linear coefficient in characteristic zero, is not among the compared statements. Its part (i), with coefficient 10/3 for every n, is proved in `MaxrankLinearErrorFull/MixFinal.lean`. Parts (ii) and (iii), with coefficients 7/3 and 104/45, rest on computations that are not formalized.
-- Section 8 of the manuscript, on the limits of the method, is not in this project.
+- Section 8 of the manuscript, on the limits of the method, is not among the compared statements. The inequality of its Theorem 8.5 is proved in `MaxrankLinearErrorFull/BlockObstruction.lean` (`block_rdz_obstruction`), and Theorem 8.2 in the pinned `TensorRankCore` (`TensorRankCore/Tensor3/RDZLowerBound.lean`).
+- The integer data behind Theorem 1.2(ii) and (iii) are in `paper/data`, with `verify_d12.py` for the case d = 12 and the scripts in `paper/checks-10445` for d = 45.
 
 ## How the Lean proof works
 

@@ -37,8 +37,9 @@ sources:
   author_endorsement: participated
   note: Unpublished companion manuscript, first made public in this repository. The compared declarations
     formalize Theorem 1.1. Theorem 1.2 (sharper linear coefficients 10/3, 7/3 and 104/45 in characteristic
-    zero), its supplement, and Section 8 (limits of the method) are not part of the compared statements.
-    The library here also proves Theorem 1.2(i) (MaxrankLinearErrorFull/MixFinal.lean). Theorem 1.2(ii)
+    zero), proved in the appendices, and Section 8 (limits of the method) are not part of the compared statements.
+    The library here also proves Theorem 1.2(i) (MaxrankLinearErrorFull/MixFinal.lean) and the inequality
+    of Theorem 8.5 (MaxrankLinearErrorFull/BlockObstruction.lean). Theorem 1.2(ii)
     and (iii) rest on computations that are not formalized.
 - title: The asymptotics of maximal rank of three-way tensors
   authors:

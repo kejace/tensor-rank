@@ -1,7 +1,7 @@
 # Independent check of the b=45 (104/45) local certificates — 30 Dec 2026
 
 Source claim: certificate run sharp-on-attack21-b45
-(+ sharp-on-attack21-b45-m2-assembly-seal). Seed: certificates/interior_square.json,
+(+ sharp-on-attack21-b45-m2-assembly-seal). Seed: ../data/d45/interior_square.json,
 sha256 6bfc25efbb49ef901118140eb1a638a0ea57104691021fe48998d3662bacaf74.
 
 `indep_GD.py` is written from the REPORT text only and imports none of their code.

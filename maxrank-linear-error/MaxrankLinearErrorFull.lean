@@ -4,3 +4,4 @@ public import MaxrankLinearErrorFull.Main
 public import MaxrankLinearErrorFull.MainAlg
 public import MaxrankLinearErrorFull.Main10
 public import MaxrankLinearErrorFull.MixFinal
+public import MaxrankLinearErrorFull.BlockObstruction
