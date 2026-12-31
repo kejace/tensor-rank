@@ -87,12 +87,18 @@ related_formalizations:
   relationship: builds-on
   note: Shared library by the same author, pinned at 9cef460d88a906d7e70cb154478abf2ff678fc24. It supplies
     the tensor-rank definitions, the real criterion for regular decompositions of zero, and the first-order
-    transfer between real closed fields.
+    transfer between real closed fields. It also contains Theorem 8.2 of the manuscript (TensorRankCore/Tensor3/RDZLowerBound.lean),
+    which is not among the compared statements.
 - id: https://github.com/kejace/tensor-rank/tree/2714a16/bm-asymptotics
   relationship: builds-on
   note: Work by the same author on the bound n^2/3 + O(n^(3/2)). Four modules (BoundedGridRegularSeed,
     ExplicitBlockSpecialization, TangentBlockLinearAlgebra, ThreeByThreeTangentWitness) are copied from
     it into MaxrankLinearErrorFull. The bound proved here is stronger for n x n x n tensors.
+- id: https://github.com/kejace/tensor-rank/tree/2714a16bf6a447be82222e6a803167214c5ad2bb/maxrank-rdz-asymptotics
+  relationship: other
+  note: Work by the same author on the limits of the method. MaxrankLinearErrorFull/BlockObstruction.lean
+    is copied from it unchanged and proves the inequality of Theorem 8.5 of the manuscript. No compared
+    statement depends on it.
 - id: PALOMAR-2026-12-18-000149
   relationship: other
   note: Exact maximal ranks of 4 x 4 x 4 and 4 x 4 x 3 tensors by the same author. It concerns fixed small
