@@ -348,11 +348,13 @@ Over an algebraically closed field $K$ of any characteristic,
 Theorem~\ref{thm:bm} is proved as follows. View $\Phi_r$ as a morphism of
 affine spaces $\mathbb A^N_K\to\mathbb A^M_K$ with $M=\dim(V_1\ot V_2\ot
 V_3)$. Surjectivity of $d\Phi_r$ at $x$ means that some $M\times M$ minor
-$\Delta$ of the Jacobian matrix of $\Phi_r$ is nonzero at $x$. Over the
-open set $D(\Delta)$ the coordinate ring of $\mathbb A^N_K$ is a standard
-smooth algebra over that of $\mathbb A^M_K$, so $\Phi_r$ is smooth on
-$D(\Delta)$~\cite[Tag~00T7]{Stacks}, hence flat and of finite
-presentation~\cite[Tag~01VF]{Stacks}, hence open~\cite[Tag~01UA]{Stacks}.
+$\Delta$ of the Jacobian matrix of $\Phi_r$ is nonzero at $x$. The open
+set $D(\Delta)\ni x$ is a nonsingular variety, and the differential of
+$\Phi_r$ is surjective at each of its closed points. So the restriction
+$D(\Delta)\to\mathbb A^M_K$ is a smooth morphism of relative dimension
+$N-M$~\cite[III, Proposition~10.4]{Hartshorne}; in particular it is flat,
+which is part of the definition of smoothness there, and it is of finite
+type, hence open~\cite[Th\'eor\`eme~2.4.6]{EGA42}.
 Thus $\Phi_r(D(\Delta))$ contains a Zariski open set $U\ni0$, and for
 $T\ne0$ the line $\{\lambda T\}$ meets $U$ in a nonempty open subset of the
 line. Such a subset is cofinite and $K$ is infinite, so $\lambda T\in U$
@@ -1251,6 +1253,15 @@ Springer, Berlin, 1998.
 The asymptotics of maximal rank of three-way tensors,
 preprint, version~1 (November 2026),
 \href{https://arxiv.org/abs/2611.34052v1}{arXiv:2611.34052v1}.
+\bibitem{EGA42} A. Grothendieck,
+\'El\'ements de g\'eom\'etrie alg\'ebrique IV: \'Etude locale des sch\'emas
+et des morphismes de sch\'emas, seconde partie (r\'edig\'es avec la
+collaboration de J. Dieudonn\'e),
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{24} (1965), 5--231,
+\href{http://www.numdam.org/item/PMIHES_1965__24__5_0/}{numdam:PMIHES\_1965\_\_24\_\_5\_0}.
+\bibitem{Hartshorne} R. Hartshorne,
+\emph{Algebraic Geometry},
+Graduate Texts in Mathematics \textbf{52}, Springer, New York, 1977.
 \bibitem{supp} K. Josefsson, Supplement to this paper: proof of
 Theorem~\ref{thm:crossed}, companion file to this paper,
 December 2026.
@@ -1266,10 +1277,6 @@ The Lean 4 theorem prover and programming language,
 in: \emph{Automated Deduction -- CADE 28},
 Lecture Notes in Computer Science \textbf{12699}, Springer, Cham, 2021,
 pp.~625--635.
-\bibitem{Stacks} The Stacks project authors,
-\emph{The Stacks project},
-\href{https://stacks.math.columbia.edu}{stacks.math.columbia.edu}, 2026.
-
 \bibitem{Strassen1983} V. Strassen,
 Rank and optimal computation of generic tensors,
 \emph{Linear Algebra Appl.} \textbf{52/53} (1983), 645--685.
