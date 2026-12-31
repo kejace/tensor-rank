@@ -89,11 +89,18 @@ related_formalizations:
     the tensor-rank definitions, the real criterion for regular decompositions of zero, and the first-order
     transfer between real closed fields. It also contains Theorem 8.2 of the manuscript (TensorRankCore/Tensor3/RDZLowerBound.lean),
     which is not among the compared statements.
-- id: https://github.com/kejace/tensor-rank/tree/2714a16/bm-asymptotics
+- id: https://github.com/kejace/tensor-rank/tree/2714a16bf6a447be82222e6a803167214c5ad2bb/bm-asymptotics
   relationship: builds-on
-  note: Work by the same author on the bound n^2/3 + O(n^(3/2)). Four modules (BoundedGridRegularSeed,
-    ExplicitBlockSpecialization, TangentBlockLinearAlgebra, ThreeByThreeTangentWitness) are copied from
-    it into MaxrankLinearErrorFull. The bound proved here is stronger for n x n x n tensors.
+  note: Work by the same author on the bound n^2/3 + O(n^(3/2)). TangentBlockLinearAlgebra and ThreeByThreeTangentWitness
+    are copied from it into MaxrankLinearErrorFull, with only import paths changed. BoundedGridRegularSeed
+    and ExplicitBlockSpecialization come from a later working copy of the same project that was not
+    published; this repository is their first public version. The bound proved here is stronger for n
+    x n x n tensors.
+- id: https://github.com/kejace/tensor-rank/tree/2714a16bf6a447be82222e6a803167214c5ad2bb/maxrank-linear-error
+  relationship: builds-on
+  note: Earlier partial version of this project by the same author. DimensionLower and FormatMonotonicity
+    are copied from it unchanged. DimensionLower adapts TensorRankDimensionLower from bm-asymptotics
+    at the same commit.
 - id: https://github.com/kejace/tensor-rank/tree/2714a16bf6a447be82222e6a803167214c5ad2bb/maxrank-rdz-asymptotics
   relationship: other
   note: Work by the same author on the limits of the method. MaxrankLinearErrorFull/BlockObstruction.lean
@@ -216,8 +223,10 @@ automation:
       the seed matrices and to generate the elimination lemmas; Lean checks the generated proofs.
     prompting_notes: The first version of the construction, of length 3m^2 + 16m, was audited by GPT-6
       Astra and Claude Sonnet 4.6. The version of length 3m^2 + 10m was then derived, checked by an independent
-      script and formalized. The agents that prepared the shared library and the copied modules are recorded
-      in their repositories.
+      script and formalized. TensorRankCore and the modules
+      copied from bm-asymptotics were also prepared with AI agents under the author's direction, but
+      their public commits do not record which models were used. The models behind BlockObstruction.lean
+      are listed in maxrank-rdz-asymptotics/formalization.yaml at commit 2714a16bf6a447be82222e6a803167214c5ad2bb.
   notes: No native_decide, no custom axioms, and no sorry outside Challenge.lean. The list of models covers
     the work recorded in the project history and may be incomplete for exploratory runs.
 fidelity:
