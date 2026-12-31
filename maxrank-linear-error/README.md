@@ -49,7 +49,7 @@ All names are in the namespace `MaxrankLinearErrorChallenge`.
 
 ## Provenance
 
-The author and responsible maintainer is Kristoffer Josefsson. AI agents working under the author's direction found the construction and wrote the manuscript and the Lean code; `formalization.yaml` lists the models and the reviews. No human expert outside the project has reviewed it. A targeted literature search found no earlier linear error term, but it was not exhaustive.
+The author and responsible maintainer is Kristoffer Josefsson. AI agents working under the author's direction found the construction and wrote the manuscript and the Lean code; `formalization.yaml` lists the models and the reviews. No human expert outside the project has reviewed it. Literature searches by AI agents, the latest on 31 December 2026, found no earlier linear error term, but they were not exhaustive.
 
 The project uses [tensor-rank-core](https://github.com/kejace/tensor-rank-core), pinned at `9cef460d88a906d7e70cb154478abf2ff678fc24`.
 

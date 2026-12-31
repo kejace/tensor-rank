@@ -235,8 +235,9 @@ review:
   notes: Both AI reviewers audited the written proof of the first version, of length 3m^2 + 16m, and found
     no error in the mathematics; they did not review the final version or the Lean code. The final construction
     was checked by a separate script (paper/checks10). No review by a human expert outside the project
-    has taken place. A targeted literature search by an AI reviewer found no earlier linear error term;
-    it was not exhaustive, and priority is not claimed.
+    has taken place. Literature searches by AI agents, the latest on
+    31 December 2026, found no earlier linear error term; they were not exhaustive, and priority is
+    not claimed.
 alignment:
   namespace: MaxrankLinearErrorChallenge
   statements:
