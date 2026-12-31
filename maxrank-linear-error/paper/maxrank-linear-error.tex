@@ -12,7 +12,6 @@
   pdfauthor={Kristoffer Josefsson},
   pdfsubject={Maximal rank of cubic three-way tensors with linear error term},
   pdfkeywords={tensor rank, maximal rank, Segre varieties, regular decompositions of zero, real closed fields}}
-\IfFileExists{gitrev.tex}{\input{gitrev.tex}}{\def\gitrev{unknown}}
 \raggedbottom
 \definecolor{copper}{RGB}{176,104,56}
 \definecolor{slate}{RGB}{74,88,108}
@@ -44,7 +43,7 @@
 \title{The maximal rank of an \texorpdfstring{$n\times n\times n$}{n x n x n} tensor\\
 is \texorpdfstring{$n^2/3+O(n)$}{n\^{}2/3+O(n)}}
 \author{Kristoffer Josefsson}
-\date{31 December 2026\\{\small commit \gitrev}}
+\date{31 December 2026}
 
 \begin{document}
 \maketitle
@@ -270,11 +269,10 @@ verified in Lean~4 with Mathlib~\cite{Lean4,Mathlib}, using only the
 standard axioms (propositional extensionality, classical choice and
 quotient soundness), with no unproved placeholders and no trusted external
 evaluation.\footnote{Companion Lean~4 formalization at GitHub
-(\href{https://github.com/kejace/tensor-rank}{kejace/tensor-rank},
-revision \gitrev, folder maxrank-linear-error), built on the shared core
+(\href{https://github.com/kejace/tensor-rank/tree/main/maxrank-linear-error}{kejace/tensor-rank},
+folder maxrank-linear-error), built on the shared core
 library
-(\href{https://github.com/kejace/tensor-rank-core/tree/9cef460d88a906d7e70cb154478abf2ff678fc24}{kejace/tensor-rank-core},
-revision 9cef460d88). Theorem~\ref{thm:lower} is proved in the core library,
+(\href{https://github.com/kejace/tensor-rank-core}{kejace/tensor-rank-core}). Theorem~\ref{thm:lower} is proved in the core library,
 the other statements in the first repository.}
 The lower bound of Theorem~\ref{thm:main} is formalized over real closed
 fields and over algebraically closed fields of characteristic zero, and parts~\textup{(ii)} and~\textup{(iii)} of
